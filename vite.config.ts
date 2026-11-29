@@ -102,7 +102,12 @@ export default defineConfig({
   },
   server: {
     headers: {
-      'Cache-Control': 'public, max-age=3600',
+      'Cache-Control': 'no-store',
+    },
+  },
+  preview: {
+    headers: {
+      'Cache-Control': 'no-store',
     },
   },
 })

@@ -14,15 +14,35 @@ export default function Header() {
   const [drawerIndustriesOpen, setDrawerIndustriesOpen] = useState(false);
   const [navbarAboutOpen, setNavbarAboutOpen] = useState(false);
   const [drawerAboutOpen, setDrawerAboutOpen] = useState(false);
+   const [navbarResourcesOpen, setNavbarResourcesOpen] = useState(false);
+  const [drawerResourcesOpen, setDrawerResourcesOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 const location = useLocation();
 
+// Pages where the transparent header should have BLACK text.
+// Exact matches only, so the glossary index gets it but term pages
+// (e.g. /glossary/free-on-board-fob) keep the normal header.
+const darkTextPages = [
+  "/glossary_dict",
+  "/glossary",
+];
+const normalizedPath = location.pathname.replace(/\/+$/, "") || "/";
+const isDarkTextPage = darkTextPages.includes(normalizedPath);
+// Black text only on those pages, and only while the header is transparent
+const useBlackText = isDarkTextPage && !isScrolled;
+
+const navText = useBlackText
+  ? "text-[#02090f] hover:text-[#468189]"
+  : "text-[#f5fbef] hover:text-[#bbd6d1]";
 const goHome = () => {
   if (location.pathname === "/") {
     scrollToSection('home'); // already home, just scroll
   } else {
-    navigate('/'); // go to homepage from any other route
+    navigate('/');
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => scrollToSection('home'), 100);
+    });
   }
 };
 
@@ -48,6 +68,7 @@ useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -60,11 +81,14 @@ useEffect(() => {
       setNavbarServicesOpen(false);
       setNavbarIndustriesOpen(false);
       setNavbarAboutOpen(false);
+      setNavbarResourcesOpen(false);
       setDrawerServicesOpen(false);
       setDrawerIndustriesOpen(false);
       setDrawerAboutOpen(false);
+      setDrawerResourcesOpen(false);
     }
   };
+
 
   return (
     <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
@@ -76,7 +100,7 @@ useEffect(() => {
           <div className="flex-shrink-0 flex items-center gap-2">
             
 <img
-  src="/saudex-logo.svg"
+  src={useBlackText ? "/saudex-logo-light.svg" : "/saudex-logo.svg"}
   onClick={goHome}
   alt="Saudex Global"
   className="h-12 mt-6 ml-4 mb-6 w-[185px] shrink-0 cursor-pointer lg:h-14 lg:w-[215px]"
@@ -84,10 +108,10 @@ useEffect(() => {
 /> </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8 ml-86 ">
+          <nav className="hidden lg:flex items-center space-x-8 ml-50 ">
             <Link
               to="/"
-              className="px-6 py-4 text-[#f5fbef] font-generalsans font-regular text-lg hover:text-[#bbd6d1] tracking-wider transition-colors flex items-center gap-1"
+              className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
             >
               {TEXT.nav.home}
             </Link>
@@ -98,7 +122,7 @@ useEffect(() => {
                 onMouseEnter={() => setNavbarAboutOpen(true)}
                 onMouseLeave={() => setNavbarAboutOpen(false)}
                 onClick={() => scrollToSection('about')}
-                className="px-6 py-4 text-[#f5fbef] font-generalsans font-regular text-lg hover:text-[#bbd6d1] tracking-wider transition-colors flex items-center gap-1"
+                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
               >
                 {TEXT.nav.about}
               </button>
@@ -134,13 +158,14 @@ useEffect(() => {
               )}
             </div>
 
+
             {/* Solutions Dropdown */}
             <div className="relative">
              <button
                 onMouseEnter={() => setNavbarServicesOpen(true)}
                 onMouseLeave={() => setNavbarServicesOpen(false)}
                 onClick={() => scrollToSection('services')}
-                className="px-6 py-4 text-[#f5fbef] font-generalsans font-regular text-lg hover:text-[#bbd6d1] tracking-wider transition-colors flex items-center gap-1"
+                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
               >
                 {TEXT.nav.services}
               </button>
@@ -216,7 +241,7 @@ useEffect(() => {
                 onMouseEnter={() => setNavbarIndustriesOpen(true)}
                 onMouseLeave={() => setNavbarIndustriesOpen(false)}
                 onClick={() => scrollToSection('industries')}
-                className="px-6 py-4 text-[#F5FBEF] font-generalsans font-regular text-lg hover:text-[#bbd6d1] tracking-wider transition-colors flex items-center gap-1"
+                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
               >
                 {TEXT.nav.industries}
                 </button>
@@ -273,8 +298,34 @@ useEffect(() => {
                 </div>
               )}
             </div>
+            {/* Resources Dropdown */}
+            <div className="relative">
+              <button
+                onMouseEnter={() => setNavbarResourcesOpen(true)}
+                onMouseLeave={() => setNavbarResourcesOpen(false)}
+                onClick={() => scrollToSection('resources')}
+                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
+              >
+                Resources
+              </button>
+              {navbarResourcesOpen && (
+                <div
+                  onMouseEnter={() => setNavbarResourcesOpen(true)}
+                  onMouseLeave={() => setNavbarResourcesOpen(false)}
+                  className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
+                >
+                  <Link
+                    to="/glossary_dict/"
+                    onClick={() => setNavbarResourcesOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Shipping Glossary
+                  </Link>
+                </div>
+              )}
+            </div>
              <Link to="/contact/"
-                className="px-6 py-4 text-[#F5FBEF] font-generalsans font-regular text-lg hover:text-[#bbd6d1] tracking-wider transition-colors flex items-center gap-1">
+                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}>
         {TEXT.nav.contact}
       </Link>
           </nav>
@@ -286,8 +337,7 @@ useEffect(() => {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation-menu"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 text-[#F5FBEF] hover:text-[#bbd6d1] transition-colors"
-            >
+className={`p-2 ${navText} transition-colors`}            >
               {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
           </div>
@@ -300,9 +350,10 @@ useEffect(() => {
         className="mobile-menu-backdrop fixed inset-0 bg-[#0A2947]/40 z-[9998]"
         onClick={() => setIsMenuOpen(false)}
       />
-          <div className="mobile-menu-panel fixed top-24 right-8 z-[9999]">
+          <div className="mobile-menu-panel fixed top-24 right-4 z-[9999] sm:right-8">
     <div id="mobile-navigation-menu" ref={menuRef} className="
-  w-[380px]
+  w-[calc(100vw-2rem)]
+  sm:w-[380px]
   max-h-[80vh]
   overflow-y-auto
   rounded-3xl
@@ -316,6 +367,20 @@ useEffect(() => {
               <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans  hover:text-[#f4e9cd] transition-colors text-left block">
                 {TEXT.nav.home}
               </Link>
+              <button
+  onClick={() => setDrawerResourcesOpen(prev => !prev)}
+  className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+>
+  Resources
+  <ChevronDown className={`w-4 h-4 transition-transform ${drawerResourcesOpen ? "rotate-180" : ""}`} />
+</button>
+{drawerResourcesOpen && (
+  <div className="ml-4 flex flex-col space-y-2">
+    <Link to="/glossary_dict/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+       Shipping Glossary
+    </Link>
+  </div>
+)}
              <button
                 onClick={() => setDrawerServicesOpen(prev => !prev)}
                 className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"

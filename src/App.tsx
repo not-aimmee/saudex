@@ -32,6 +32,7 @@ const AboutUs = lazy(() => import("./pages/aboutUs"));
 const Team = lazy(() => import("./pages/Team"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const BeOurPartner = lazy(() => import("./pages/BeOurPartner"));
+const ShippingGlossary = lazy(() => import("./pages/glossary_dict"));
 const NfcCard = lazy(() => import("./pages/cards/nfcCard"));
 const Partnercontact = lazy(async () => {
   await loadWebMcpRuntime();
@@ -105,6 +106,9 @@ function App() {
        <Route path="team" element={<Team/>} />
        <Route path="case-studies" element={<CaseStudies/>} />
        <Route path="careers" element={<Careers/>} />
+       <Route path="glossary_dict" element={<ShippingGlossary/>} />
+       <Route path="glossary" element={<ShippingGlossary/>} />
+       <Route path="glossary/:slug" element={<ShippingGlossary/>} />
        
       </Route>
       <Route element={<SimpleLayout/>}>

@@ -1,0 +1,235 @@
+export type GlossaryTerm = {
+  name: string
+  slug: string
+  letter: string
+}
+
+type Section = {
+  id: string
+  title: string
+  paragraphs?: string[]
+  bullets?: string[]
+}
+
+export type Article = {
+  eyebrow: string
+  summary: string
+  note?: string
+  sections: Section[]
+}
+
+export const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+
+
+
+function createSkeletonArticle(term: GlossaryTerm): Article {
+  const cleanName = term.name.replace(/\s*\([^)]*\)\s*$/, '')
+  const acronym = term.name.match(/\(([^)]+)\)/)?.[1]
+  const label = acronym ? `${cleanName} (${acronym})` : cleanName
+
+  return {
+    eyebrow: 'Freight glossary',
+    summary: `${label} is a term used in international freight, customs or trade documentation. This article template is ready for a concise definition explaining what it means, when it applies and how it affects a shipment.`,
+    note:
+      'Editor’s note: replace this starter copy with the term-specific rule, document, charge or process before publishing.',
+    sections: [
+      {
+        id: 'definition',
+        title: `What is ${cleanName}?`,
+        paragraphs: [
+          `Use this section to define ${label} in plain English. Start with the party, document, fee, place or process involved, then explain its role in moving cargo.`,
+          'Keep the first explanation practical and specific enough that a shipper can recognize the term on a quote, invoice or shipping document.',
+        ],
+      },
+      {
+        id: 'how-it-works',
+        title: `How ${cleanName} works`,
+        paragraphs: [
+          'Describe the process in shipment order: who prepares or applies it, when it is issued, what information is required and what happens next.',
+        ],
+        bullets: [
+          'Who is responsible for it.',
+          'When it applies during a shipment.',
+          'Which documents or data are required.',
+          'What delays, costs or compliance risks to watch for.',
+        ],
+      },
+      {
+        id: 'why-it-matters',
+        title: `Why ${cleanName} matters`,
+        paragraphs: [
+          'Explain the commercial or compliance impact for the importer, exporter, carrier and freight forwarder. Include any timing, cost or liability implications.',
+        ],
+      },
+      {
+        id: 'example',
+        title: `${cleanName} example`,
+        paragraphs: [
+          'Add a short, realistic shipment example with an origin, destination and cargo type. Show exactly where this term appears and what action the shipper takes.',
+        ],
+      },
+      {
+        id: 'key-points',
+        title: 'Key points to remember',
+        bullets: [
+          'Add the most important threshold, deadline or rule.',
+          'Clarify which party is responsible.',
+          'Name the document where the term appears.',
+          'Mention the most common exception or mistake.',
+        ],
+      },
+    ],
+  }
+}
+
+type GlossaryDetailProps = {
+  term: GlossaryTerm
+  allTerms: GlossaryTerm[]
+  navigate: (href: string) => void
+}
+
+export default function GlossaryDetail({
+  term,
+  allTerms,
+  navigate,
+}: GlossaryDetailProps) {
+  const article = createSkeletonArticle(term)
+
+  const currentIndex = allTerms.findIndex((item) => item.slug === term.slug)
+  const related = [1, 2, 3, 4]
+    .map((offset) => allTerms[(Math.max(currentIndex, 0) + offset) % allTerms.length])
+    .filter(Boolean)
+
+  const goTo = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault()
+    navigate(href)
+  }
+
+  return (
+    <main className="min-h-screen bg-[#f1f0ea] text-[#031926]">
+      <section className="border-b border-[#bbd6d1] bg-[#22223b]">
+        <div className="mx-auto max-w-[1180px] px-6 pb-14 pt-10 md:px-10 md:pb-20 md:pt-12">
+          <div className="mt-16 max-w-4xl md:mt-24">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#f4e9cd]">
+              {article.eyebrow}
+            </p>
+            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#F5FBEF] md:text-7xl">
+              {term.name}
+            </h1>
+            <p className="mt-8 max-w-3xl text-xl leading-9 text-[#F5FBEF]/80">
+              {article.summary}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto grid max-w-[1180px] gap-12 px-6 py-12 md:px-10 md:py-20 lg:grid-cols-[220px_minmax(0,720px)] lg:gap-20">
+        <aside className="lg:sticky lg:top-10 lg:h-fit">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#468189]">
+            In this article
+          </p>
+          <nav className="border-l border-[#77aca2]" aria-label="Article contents">
+            {article.sections.map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className="block border-l-2 border-transparent py-2.5 pl-4 text-sm leading-5 text-[#254D58] transition hover:border-[#254D58] hover:bg-[#bbd6d1]/30 hover:text-[#031926]"
+              >
+                {section.title}
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        <article>
+          {article.note && (
+            <div className="mb-14 rounded-md border border-[#bbd6d1] border-l-4 border-l-[#468189] bg-[#F5FBEF] px-6 py-5 text-[15px] leading-7 text-[#254D58]">
+              {article.note}
+            </div>
+          )}
+
+          {article.sections.map((section, index) => (
+            <section
+              id={section.id}
+              key={section.id}
+              className={`scroll-mt-10 ${index ? 'border-t border-[#bbd6d1] pt-12' : ''} mb-14`}
+            >
+              <h2 className="mb-6 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#031926] md:text-4xl">
+                {section.title}
+              </h2>
+              {section.paragraphs?.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="mb-5 text-[17px] leading-8 text-[#254D58]"
+                >
+                  {paragraph}
+                </p>
+              ))}
+              {section.bullets && (
+                <ul className="mt-6 space-y-4">
+                  {section.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="grid grid-cols-[12px_1fr] gap-4 text-[16px] leading-7 text-[#254D58]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-[10px] h-1.5 w-1.5 rounded-full bg-[#468189]"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </article>
+      </div>
+
+      <section className="border-t border-[#bbd6d1] bg-[#bbd6d1]/25">
+        <div className="mx-auto max-w-[1180px] px-6 py-14 md:px-10 md:py-20">
+          <div className="mb-8 flex items-end justify-between gap-6">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#468189]">
+                Keep reading
+              </p>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#031926]">
+                Related terms
+              </h2>
+            </div>
+            <a
+              href="/glossary"
+              onClick={(event) => goTo(event, '/glossary')}
+              className="hidden text-sm font-semibold text-[#254D58] transition hover:text-[#468189] sm:block"
+            >
+              View all terms →
+            </a>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {related.map((relatedTerm) => (
+              <a
+                key={relatedTerm.slug}
+                href={`/glossary/${relatedTerm.slug}`}
+                onClick={(event) => goTo(event, `/glossary/${relatedTerm.slug}`)}
+                className="group flex min-h-28 items-center justify-between gap-5 rounded-md border border-[#bbd6d1] bg-[#F5FBEF] px-6 py-5 text-base font-semibold text-[#031926] transition duration-200 hover:border-[#254D58] hover:bg-[#254D58] hover:text-[#F5FBEF]"
+              >
+                <span>{relatedTerm.name}</span>
+                <span
+                  aria-hidden="true"
+                  className="text-xl text-[#468189] transition group-hover:translate-x-1 group-hover:text-[#F5FBEF]"
+                >
+                  →
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
