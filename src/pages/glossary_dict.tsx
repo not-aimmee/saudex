@@ -499,27 +499,33 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
   const visibleLetters = new Set(filtered.map((term) => term.letter))
 
   return (
-    <main className="min-h-screen bg-[#f1f0ea] text-[#031926]">
-      <section className="border-b border-[#bbd6d1] bg-[#F5FBEF]">
-        <div className="mx-auto max-w-[1240px] px-6 pb-16 pt-20 md:px-10 md:pb-20 md:pt-28">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#468189]">
-            
-          </p>
-          <h1 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-[#02090f] md:text-7xl">
-            Freight and logistics glossary
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-[#254D58]">
-            Plain-English definitions of the shipping, customs and trade terms found on
-            freight quotes, invoices and import paperwork.
-          </p>
+  <main className="min-h-screen bg-white text-[#1f2a37]">
+    <section className="border-b border-[#e5eaf2] bg-[#f5f8ff]">
+      <div className="mx-auto max-w-[1500px] px-6 pb-7 pt-12 text-center md:px-10 md:pb-8 md:pt-24">
+        <h1 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#031926] md:text-5xl">
+          Freight and Logistics Glossary
+        </h1>
+        <p className="mx-auto mt-7 max-w-[1200px] text-lg leading-8 text-[#254D58] md:text-xl">
+          Plain-English definitions of the shipping, customs and trade terms on your
+          freight quotes, invoices and import paperwork. Search for a term or jump to a
+          letter.
+        </p>
 
-          <div className="relative mt-10 max-w-2xl">
-            <label htmlFor="glossary-search" className="sr-only">
-              Search the glossary
-            </label>
-            <svg
+        <div className="relative mx-auto mt-4 max-w-[750px] md:mt-4">
+          <label htmlFor="glossary-search" className="sr-only">
+            Search the glossary
+          </label>
+          <input
+            id="glossary-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search terms, e.g. ISF or demurrage"
+            className="h-[61px] w-full rounded-full border border-[#dde3ee] bg-white pl-5 pr-14 text-[18px] text-[#1f2a37] outline-none placeholder:text-[#6b7280] focus:border-[#004680]"
+          />
+          <svg
               aria-hidden="true"
-              className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#468189]"
+              className="absolute right-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#254D58]"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -528,88 +534,65 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
               <circle cx="11" cy="11" r="7" />
               <path d="m16.5 16.5 4 4" />
             </svg>
-            <input
-              id="glossary-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search a term or abbreviation"
-              className="w-full rounded-sm border border-[#77aca2] bg-white py-4 pl-14 pr-5 text-base text-[#031926] outline-none transition placeholder:text-[#468189]/70 focus:border-[#254D58] focus:ring-2 focus:ring-[#77aca2]/30"
-            />
-          </div>
         </div>
-      </section>
 
-      <nav
-        aria-label="Glossary alphabet"
-        className="sticky top-0 z-10 border-b border-[#bbd6d1] bg-[#f1f0ea]/95 backdrop-blur"
-      >
-        <div className="mx-auto flex max-w-[1240px] gap-1 overflow-x-auto px-6 py-4 md:px-10">
-          {Object.keys(glossary).map((letter) => (
-            <a
-              key={letter}
-              href={`#letter-${letter}`}
-              className={`flex h-9 min-w-9 items-center justify-center rounded-sm text-sm font-semibold transition ${
-                visibleLetters.has(letter)
-                  ? 'text-[#254D58] hover:bg-[#lightMutedTeal] hover:bg-[#bbd6d1]'
-                  : 'pointer-events-none text-[#c9ada7]'
-              }`}
-            >
-              {letter}
-            </a>
-          ))}
-        </div>
-      </nav>
-
-      <section className="mx-auto max-w-[1240px] px-6 py-10 md:px-10 md:py-16">
-        {filtered.length === 0 ? (
-          <div className="border-y border-[#bbd6d1] py-20 text-center">
-            <h2 className="text-2xl font-semibold text-[#031926]">No matching terms</h2>
-            <p className="mt-3 text-[#468189]">Try a different word or abbreviation.</p>
-          </div>
-        ) : (
-          Object.entries(glossary).map(([letter]) => {
-            const terms = filtered.filter((term) => term.letter === letter)
-            if (!terms.length) return null
-
-            return (
-              <div
-                id={`letter-${letter}`}
+        <nav aria-label="Glossary alphabet">
+          <div className="mx-auto mt-8 flex w-full max-w-[1100px] items-center justify-between">
+            {Object.keys(glossary).map((letter) => (
+              <a
                 key={letter}
-                className="grid scroll-mt-24 border-t border-[#bbd6d1] py-9 md:grid-cols-[140px_1fr] md:py-12"
+                href={`#letter-${letter}`}
+                className={`text-sm font-normal sm:text-base md:text-2xl${
+                  visibleLetters.has(letter)
+                    ? 'text-[#1f2a37]'
+                    : 'pointer-events-none text-[#b4b8bf]'
+                }`}
               >
-                <h2 className="mb-6 text-5xl font-semibold tracking-[-0.04em] text-[#9D4810] md:mb-0">
-                  {letter}
-                </h2>
-                <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-                  {terms.map((term) => (
-                    <li key={term.slug} className="border-b border-[#e0ddcf]">
-                      <a
-                        href={`/glossary/${term.slug}`}
-                        onClick={(event) => {
-                          event.preventDefault()
-                          navigate(`/glossary/${term.slug}`)
-                        }}
-                        className="group flex min-h-20 items-center justify-between gap-4 py-4 text-[15px] font-medium leading-6 text-[#031926] transition hover:text-[#9D4810]"
-                      >
-                        <span>{term.name}</span>
-                        <span
-                          aria-hidden="true"
-                          className="text-lg text-[#77aca2] transition group-hover:translate-x-1 group-hover:text-[#9D4810]"
-                        >
-                          →
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })
-        )}
-      </section>
-    </main>
-  )
+                {letter}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-[1464px] px-6 py-[60px]">
+      {filtered.length === 0 ? (
+        <div className="rounded-sm bg-[#f2f5fa] py-20 text-center">
+          <h2 className="text-2xl font-semibold">No matching terms</h2>
+          <p className="mt-3 text-[#4b5563]">Try a different word or abbreviation.</p>
+        </div>
+      ) : (
+        Object.keys(glossary).map((letter) => {
+          const terms = filtered.filter((term) => term.letter === letter)
+          if (!terms.length) return null
+
+          return (
+            <div id={`letter-${letter}`} key={letter} className="mb-12 scroll-mt-6">
+              <h2 className="mb-7 text-3xl font-semibold tracking-[-0.025em] text-[#1f2a37]">{letter}</h2>
+              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {terms.map((term) => (
+                  <li key={term.slug}>
+                    <a
+                      href={`/glossary/${term.slug}`}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        navigate(`/glossary/${term.slug}`)
+                      }}
+                      className="block h-full rounded-[2px] bg-[#f2f5fa] p-[25px] text-[20px] leading-8 text-[#1f2a37] transition-colors duration-200 hover:bg-[#254D58] hover:text-[#F5FBEF]"
+                    >
+                      <span>{term.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })
+      )}
+    </section>
+  </main>
+)
 }
 
 export default function ShippingGlossary() {

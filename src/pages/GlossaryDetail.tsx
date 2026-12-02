@@ -1,3 +1,34 @@
+import { useEffect, useState, type MouseEvent } from 'react'
+
+const letterLoaders: Record<string, () => Promise<{ articles: Record<string, Article> }>> = {
+  A: () => import('./glossary_data/a'),
+  B: () => import('./glossary_data/b'),
+  C: () => import('./glossary_data/c'),
+  D: () => import('./glossary_data/d'),
+  E: () => import('./glossary_data/e'),
+  F: () => import('./glossary_data/f'),
+  G: () => import('./glossary_data/g'),
+  H: () => import('./glossary_data/h'),
+  I: () => import('./glossary_data/i'),
+  J: () => import('./glossary_data/j'),
+  K: () => import('./glossary_data/k'),
+  L: () => import('./glossary_data/l'),
+  M: () => import('./glossary_data/m'),
+  N: () => import('./glossary_data/n'),
+  O: () => import('./glossary_data/o'),
+  P: () => import('./glossary_data/p'),
+  Q: () => import('./glossary_data/q'),
+  R: () => import('./glossary_data/r'),
+  S: () => import('./glossary_data/s'),
+  T: () => import('./glossary_data/t'),
+  U: () => import('./glossary_data/u'),
+  V: () => import('./glossary_data/v'),
+  W: () => import('./glossary_data/w'),
+  X: () => import('./glossary_data/x'),
+  Y: () => import('./glossary_data/y'),
+  Z: () => import('./glossary_data/z'),
+}
+
 export type GlossaryTerm = {
   name: string
   slug: string
@@ -14,8 +45,10 @@ type Section = {
 export type Article = {
   eyebrow: string
   summary: string
+  metaDescription?: string
   note?: string
   sections: Section[]
+  faqs?: { question: string; answer: string }[]
 }
 
 export const slugify = (value: string) =>
@@ -31,7 +64,6 @@ function createSkeletonArticle(term: GlossaryTerm): Article {
   const cleanName = term.name.replace(/\s*\([^)]*\)\s*$/, '')
   const acronym = term.name.match(/\(([^)]+)\)/)?.[1]
   const label = acronym ? `${cleanName} (${acronym})` : cleanName
-
   return {
     eyebrow: 'Freight glossary',
     summary: `${label} is a term used in international freight, customs or trade documentation. This article template is ready for a concise definition explaining what it means, when it applies and how it affects a shipment.`,
@@ -98,21 +130,70 @@ export default function GlossaryDetail({
   allTerms,
   navigate,
 }: GlossaryDetailProps) {
-  const article = createSkeletonArticle(term)
+  const [loaded, setLoaded] = useState<{ slug: string; article: Article } | null>(null)
 
+  useEffect(() => {
+    let cancelled = false
+    const done = (article: Article) => {
+      if (!cancelled) setLoaded({ slug: term.slug, article })
+    }
+    const fallback = () => done(createSkeletonArticle(term))
+
+    const load = letterLoaders[term.letter]
+    if (!load) fallback()
+    else
+      load()
+        .then((mod) => done(mod.articles[term.slug] ?? createSkeletonArticle(term)))
+        .catch(fallback)
+
+    return () => {
+      cancelled = true
+    }
+  }, [term])
+
+  const article =
+    loaded?.slug === term.slug ? loaded.article : createSkeletonArticle(term)
+useEffect(() => {
+  if (!article) return
+
+  const prevTitle = document.title
+  document.title = `${term.name}: Meaning, How It Works & Example | Saudex Global`
+
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+  if (!meta) {
+    meta = document.createElement('meta')
+    meta.name = 'description'
+    document.head.appendChild(meta)
+  }
+  const prevDescription = meta.content
+  meta.content = article.metaDescription ?? article.summary
+
+  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (!canonical) {
+    canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    document.head.appendChild(canonical)
+  }
+  canonical.href = `${window.location.origin}/glossary/${term.slug}`
+
+  return () => {
+    document.title = prevTitle
+    meta!.content = prevDescription
+  }
+}, [article, term.name, term.slug])
   const currentIndex = allTerms.findIndex((item) => item.slug === term.slug)
   const related = [1, 2, 3, 4]
     .map((offset) => allTerms[(Math.max(currentIndex, 0) + offset) % allTerms.length])
     .filter(Boolean)
 
-  const goTo = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const goTo = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault()
     navigate(href)
   }
 
   return (
-    <main className="min-h-screen bg-[#f1f0ea] text-[#031926]">
-      <section className="border-b border-[#bbd6d1] bg-[#22223b]">
+    <main className="min-h-screen bg-[#F5FBEF] text-[#031926]">
+      <section className="border-b border-[#bbd6d1] bg-[#254D58]">
         <div className="mx-auto max-w-[1180px] px-6 pb-14 pt-10 md:px-10 md:pb-20 md:pt-12">
           <div className="mt-16 max-w-4xl md:mt-24">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#f4e9cd]">
@@ -143,6 +224,14 @@ export default function GlossaryDetail({
                 {section.title}
               </a>
             ))}
+            {article.faqs && article.faqs.length > 0 && (
+  <a
+    href="#faq"
+    className="block border-l-2 border-transparent py-2.5 pl-4 text-sm leading-5 text-[#254D58] transition hover:border-[#9D4810] hover:text-[#9D4810]"
+  >
+    Frequently asked questions
+  </a>
+)}
           </nav>
         </aside>
 
@@ -188,6 +277,22 @@ export default function GlossaryDetail({
               )}
             </section>
           ))}
+
+          {article.faqs && article.faqs.length > 0 && (
+  <section id="faq" className="scroll-mt-10 border-t border-[#bbd6d1] pt-12 mb-14">
+    <h2 className="mb-6 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#031926] md:text-4xl">
+      Frequently asked questions
+    </h2>
+    <div className="space-y-8">
+      {article.faqs.map((faq) => (
+        <div key={faq.question}>
+          <h3 className="mb-2 text-xl font-semibold text-[#031926]">{faq.question}</h3>
+          <p className="text-[17px] leading-8 text-[#254D58]">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
         </article>
       </div>
 

@@ -1,0 +1,56 @@
+import type { Article } from '../GlossaryDetail'
+
+export const articles: Record<string, Article> = {
+  'xml': {
+    eyebrow: 'Freight glossary',
+    metaDescription: 'XML is a data format used to exchange shipping and customs information between systems. Learn how it works in freight.',
+    summary: 'XML (Extensible Markup Language) is a structured text format that lets shipping, customs and logistics systems exchange data automatically.',
+    sections: [
+      { id: 'definition', title: 'What is XML?',
+        paragraphs: ['XML stores information in labelled fields so one computer system can read data produced by another. In freight, it can carry bookings, shipping instructions, tracking updates, invoices and customs declarations.'] },
+      { id: 'how-it-works', title: 'How XML works',
+        paragraphs: ["A sending system creates an XML message according to the receiving system\'s schema, and the receiving system validates and processes it."],
+        bullets: ["Who is responsible: the sender\'s software creates the file; the receiving system validates it.",
+             'When it applies: when data is sent electronically, such as for bookings, documents or customs filings.',
+             'Data may include: parties, cargo, HS codes, values and dates.',
+             'Watch for: incorrect formats, missing required fields and version mismatches.'] },
+      { id: 'why-it-matters', title: 'Why XML matters',
+        paragraphs: ['Clean electronic data can speed bookings and clearance and reduce errors caused by manual re-entry.'] },
+      { id: 'example', title: 'XML example',
+        paragraphs: ["A forwarder\'s system sends a carrier an XML booking message with origin, destination, container type and cargo details. The carrier replies with a confirmation containing a booking number."] },
+      { id: 'key-points', title: 'Key points to remember',
+        bullets: ["XML must follow the receiving system\'s schema.",
+            'The sending party is responsible for accurate data.',
+            'It is used in system messages and integrations, not only printed documents.',
+            'Missing required fields can cause a message to be rejected.'] },
+    ],
+    faqs: [{ question: 'Where is XML used in freight?',
+      answer: 'It is used in integrations between shipping, customs and logistics systems to exchange structured data.' }]
+  },
+  'x-ray-screening': {
+    eyebrow: 'Freight glossary',
+    metaDescription: 'X-ray screening scans cargo and containers for security and customs checks without opening them. Learn how it works and what to expect.',
+    summary: 'X-ray screening is a non-intrusive inspection method that scans cargo, containers or parcels to check their contents without unpacking them.',
+    sections: [
+      { id: 'definition', title: 'What is X-Ray Screening?',
+        paragraphs: ['Customs and security authorities use X-ray or similar scanners to inspect containers, trucks, air cargo and parcels. Images can help identify undeclared items or security threats. Air cargo is commonly screened before loading on aircraft.'] },
+      { id: 'how-it-works', title: 'How X-Ray Screening works',
+        paragraphs: ['Authorities or approved facilities scan cargo and compare the resulting image with shipment declarations and documents.'],
+        bullets: ['Who is responsible: customs, airport security or an approved screening facility performs the scan; shippers provide access and accurate declarations.',
+             'When it applies: at export, import, airport cargo acceptance or when a shipment is selected for screening.',
+             'Documents may include: declaration, invoice, packing list and transport document.',
+             'Watch for: queues, follow-up physical inspections and handling or storage fees.'] },
+      { id: 'why-it-matters', title: 'Why X-Ray Screening matters',
+        paragraphs: ["Scanning is faster than unloading a container, but unclear images or mismatched documents may lead to a full inspection. Accurate descriptions and orderly packing can help."] },
+      { id: 'example', title: 'X-Ray Screening example',
+        paragraphs: ["A container of mixed electronics arriving at Dammam is selected for scanning. The image matches the packing list, so customs releases it without opening the doors."] },
+      { id: 'key-points', title: 'Key points to remember',
+        bullets: ['It checks cargo without unpacking it.',
+            'Authorities decide when screening is required.',
+            'Scan results may be compared with customs declarations.',
+            'Differences between declared and actual goods can trigger physical inspection.'] },
+    ],
+    faqs: [{ question: 'Does X-ray screening always mean a container will be opened?',
+      answer: 'No. A scan is non-intrusive, but authorities may order a physical inspection if the image or documents require further checks.' }]
+  },
+}
