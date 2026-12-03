@@ -25,6 +25,7 @@ const routes = [
   "/services/supply-chain/",
   "/services/warehousing/",
   "/about-us/",
+  "/shipping-glossary/",
   "/careers/",
   "/be-our-partner/",
   "/privacy-policy/",

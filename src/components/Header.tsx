@@ -24,7 +24,7 @@ const location = useLocation();
 // Exact matches only, so the glossary index gets it but term pages
 // (e.g. /glossary/free-on-board-fob) keep the normal header.
 const darkTextPages = [
-  "/glossary_dict",
+  "/shipping-glossary",
   "/glossary",
 ];
 const normalizedPath = location.pathname.replace(/\/+$/, "") || "/";
@@ -108,7 +108,7 @@ useEffect(() => {
 /> </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8 ml-50 ">
+          <nav className="hidden lg:flex items-center space-x-4 ml-65 ">
             <Link
               to="/"
               className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
@@ -315,7 +315,7 @@ useEffect(() => {
                   className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
                 >
                   <Link
-                    to="/glossary_dict/"
+                    to="/shipping-glossary/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -376,7 +376,7 @@ className={`p-2 ${navText} transition-colors`}            >
 </button>
 {drawerResourcesOpen && (
   <div className="ml-4 flex flex-col space-y-2">
-    <Link to="/glossary_dict/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
        Shipping Glossary
     </Link>
   </div>

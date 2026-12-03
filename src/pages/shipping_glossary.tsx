@@ -506,12 +506,10 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
           Freight and Logistics Glossary
         </h1>
         <p className="mx-auto mt-7 max-w-[1200px] text-lg leading-8 text-[#254D58] md:text-xl">
-          Plain-English definitions of the shipping, customs and trade terms on your
-          freight quotes, invoices and import paperwork. Search for a term or jump to a
-          letter.
+          Easy-to-understand explanations of shipping, customs, and trade terms found on your freight quotes, invoices, and import documents. Search for a term or browse alphabetically.
         </p>
 
-        <div className="relative mx-auto mt-4 max-w-[750px] md:mt-4">
+        <div className="relative mx-auto mt-8 max-w-[750px] md:mt-8">
           <label htmlFor="glossary-search" className="sr-only">
             Search the glossary
           </label>
@@ -556,7 +554,7 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
       </div>
     </section>
 
-    <section className="mx-auto max-w-[1464px] px-6 py-[60px]">
+    <section className="mx-auto max-w-[1464px] px-6 py-[36px]">
       {filtered.length === 0 ? (
         <div className="rounded-sm bg-[#f2f5fa] py-20 text-center">
           <h2 className="text-2xl font-semibold">No matching terms</h2>
@@ -568,7 +566,7 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
           if (!terms.length) return null
 
           return (
-            <div id={`letter-${letter}`} key={letter} className="mb-12 scroll-mt-6">
+            <div id={`letter-${letter}`} key={letter} className="mb-10 scroll-mt-6">
               <h2 className="mb-7 text-3xl font-semibold tracking-[-0.025em] text-[#1f2a37]">{letter}</h2>
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {terms.map((term) => (
@@ -579,7 +577,7 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
                         event.preventDefault()
                         navigate(`/glossary/${term.slug}`)
                       }}
-                      className="block h-full rounded-[2px] bg-[#f2f5fa] p-[25px] text-[20px] leading-8 text-[#1f2a37] transition-colors duration-200 hover:bg-[#254D58] hover:text-[#F5FBEF]"
+                      className="group flex min-h-[70px] items-center justify-between gap-4 rounded-md  bg-[#f2f5fa] px-6 py-4 text-[15px] leading-8 text-[#1f2a37] transition-colors duration-200 hover:bg-[#254D58] hover:text-[#F5FBEF]"
                     >
                       <span>{term.name}</span>
                     </a>
