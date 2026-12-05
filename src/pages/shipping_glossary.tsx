@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import GlossaryDetail, { slugify, type GlossaryTerm } from './GlossaryDetail'
 
 const glossary: Record<string, string[]> = {
@@ -476,20 +476,89 @@ const allTerms: GlossaryTerm[] = Object.entries(glossary).flatMap(([letter, term
   terms.map((name) => ({ name, letter, slug: slugify(name) })),
 )
 
+// Remembers the index page's scroll position and search text, so coming back from a
+// term page (browser back button or the "Freight glossary" link) returns to the same spot.
+const INDEX_STATE_KEY = 'glossary-index-state'
+type IndexState = { y: number; query: string }
+const isIndexPath = (path: string) => /^\/(glossary|glossary_dict|shipping-glossary)\/?$/.test(path)
+let restoreNextIndexVisit = false
+
+function readIndexState(): IndexState {
+  try {
+    const raw = sessionStorage.getItem(INDEX_STATE_KEY)
+    if (raw) return { y: 0, query: '', ...JSON.parse(raw) }
+  } catch {
+    /* storage unavailable */
+  }
+  return { y: 0, query: '' }
+}
+
+function writeIndexState(patch: Partial<IndexState>) {
+  try {
+    sessionStorage.setItem(INDEX_STATE_KEY, JSON.stringify({ ...readIndexState(), ...patch }))
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 function usePathname() {
   const { pathname } = useLocation()
   const routerNavigate = useNavigate()
 
   const navigate = (href: string) => {
+    const toIndex = isIndexPath(href)
+    const fromIndex = isIndexPath(pathname)
+    if (fromIndex && !toIndex) writeIndexState({ y: window.scrollY })
+    if (toIndex && !fromIndex) restoreNextIndexVisit = true
     routerNavigate(href)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (!toIndex) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }
 
   return { pathname, navigate }
 }
 
 function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
-  const [query, setQuery] = useState('')
+  const navigationType = useNavigationType()
+  const shouldRestore = useRef(navigationType === 'POP' || restoreNextIndexVisit)
+  const [query, setQuery] = useState(() =>
+    shouldRestore.current ? readIndexState().query : '',
+  )
+
+  useLayoutEffect(() => {
+    restoreNextIndexVisit = false
+    if (!shouldRestore.current) {
+      writeIndexState({ y: 0, query: '' })
+      return undefined
+    }
+    const { y } = readIndexState()
+    if (y <= 0) return undefined
+
+    // Stop the browser's own scroll restoration from fighting ours.
+    const previousRestoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+
+    // Keep re-applying the saved position for a short while. Anything else that scrolls to
+    // the top after this component mounts (a global scroll-to-top, smooth scrolling, the page
+    // not being tall enough yet) gets overridden. We give up as soon as the user scrolls.
+    const restore = () => {
+      if (Math.abs(window.scrollY - y) > 2) {
+        window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })
+      }
+    }
+    restore()
+    const interval = window.setInterval(restore, 50)
+    const stop = () => window.clearInterval(interval)
+    const timer = window.setTimeout(stop, 1200)
+    const userEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const
+    userEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }))
+
+    return () => {
+      stop()
+      window.clearTimeout(timer)
+      userEvents.forEach((name) => window.removeEventListener(name, stop))
+      window.history.scrollRestoration = previousRestoration
+    }
+  }, [])
   const normalizedQuery = query.trim().toLowerCase()
   const filtered = useMemo(
     () =>
@@ -517,8 +586,11 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
             id="glossary-search"
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search terms, e.g. ISF or demurrage"
+            onChange={(event) => {
+                setQuery(event.target.value)
+                writeIndexState({ query: event.target.value })
+              }}
+            placeholder="e.g. Trade Net, Bill of Lading"
             className="h-[61px] w-full rounded-full border border-[#dde3ee] bg-white pl-5 pr-14 text-[18px] text-[#1f2a37] outline-none placeholder:text-[#6b7280] focus:border-[#004680]"
           />
           <svg
@@ -540,7 +612,7 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
               <a
                 key={letter}
                 href={`#letter-${letter}`}
-                className={`text-sm font-normal sm:text-base md:text-2xl${
+                className={`text-sm font-normal sm:text-base md:text-2xl ${
                   visibleLetters.has(letter)
                     ? 'text-[#1f2a37]'
                     : 'pointer-events-none text-[#b4b8bf]'
@@ -554,7 +626,7 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
       </div>
     </section>
 
-    <section className="mx-auto max-w-[1464px] px-6 py-[36px]">
+    <section className="mx-auto max-w-[1200px] px-6 py-[36px]">
       {filtered.length === 0 ? (
         <div className="rounded-sm bg-[#f2f5fa] py-20 text-center">
           <h2 className="text-2xl font-semibold">No matching terms</h2>

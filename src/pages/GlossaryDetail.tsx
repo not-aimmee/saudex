@@ -192,7 +192,7 @@ useEffect(() => {
   }
 
   return (
-    <main className="min-h-screen bg-[#F5FBEF] text-[#031926]">
+    <main className="min-h-screen  text-[#031926]">
       <section className="border-b border-[#bbd6d1] bg-[#254D58]">
         <div className="mx-auto max-w-[1180px] px-6 pb-14 pt-10 md:px-10 md:pb-20 md:pt-12">
           <div className="mt-16 max-w-4xl md:mt-24">
