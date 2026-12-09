@@ -1,0 +1,512 @@
+import type { Article } from '../GlossaryDetail'
+
+export const articles: Record<string, Article> = {
+  "verified-gross-mass-vgm": {
+    "eyebrow": "Freight glossary",
+    "title": "Verified Gross Mass (VGM): SOLAS Rule, Method 1 vs Method 2, Deadlines and How to Submit | Saudex Global",
+    "metaDescription": "VGM is the verified total weight of a packed container required before it is loaded on a vessel. Learn the SOLAS requirement, the two methods, who is responsible, how to submit VGM and the consequences of missing it.",
+    "summary": "Verified Gross Mass (VGM) is the verified total weight of a packed container, which the shipper must provide to the carrier and terminal before the container is loaded on a vessel.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Verified Gross Mass?",
+        "paragraphs": [
+          "Since 1 July 2016, the SOLAS convention has required a verified weight for every packed export container loaded on a vessel. The aim is to prevent accidents caused by misdeclared container weights. The VGM includes the cargo, packaging, dunnage and securing materials, plus the container's tare weight."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Verified Gross Mass works",
+        "subsections": [
+          {
+            "title": "Who is responsible",
+            "paragraphs": [
+              "The shipper named on the bill of lading is responsible for providing the VGM, even if a forwarder or packer submits it on its behalf."
+            ]
+          },
+          {
+            "title": "Two methods",
+            "bullets": [
+              "Method 1: weigh the packed and sealed container, using calibrated and certified equipment.",
+              "Method 2: weigh all packages and cargo items, add the weight of pallets, dunnage and securing material and the container's tare weight, using a certified process."
+            ],
+            "paragraphs": [
+              "Some countries and carriers have rules on which method is allowed for certain cargo, and may require approvals for Method 2. Check local requirements."
+            ]
+          },
+          {
+            "title": "What a VGM submission includes",
+            "bullets": [
+              "Container number and booking reference",
+              "Verified weight in kilograms",
+              "The method used",
+              "Name and signature (or electronic authorisation) of the responsible person",
+              "Date and weighing details, as required"
+            ]
+          },
+          {
+            "title": "Step by step",
+            "steps": [
+              "Weigh the packed container (Method 1) or calculate using certified weights (Method 2).",
+              "Record the result and the method.",
+              "Submit the VGM to the carrier or terminal electronically or through the portal.",
+              "Meet the carrier's VGM cut-off.",
+              "Make sure the VGM matches the information in the shipping instructions."
+            ]
+          },
+          {
+            "title": "Consequences of missing or wrong VGM",
+            "bullets": [
+              "The container will not be loaded, and may be rolled.",
+              "Storage and handling fees.",
+              "Possible fines in some countries.",
+              "Safety risks if weights are wrong."
+            ]
+          },
+          {
+            "title": "VGM vs gross weight on documents",
+            "paragraphs": [
+              "The VGM is the verified weight of the whole packed container. The gross cargo weight shown on the packing list or bill of lading may differ, as it does not include the container's tare weight or other items."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "VGM applies to containers loaded in ports worldwide, including Singapore, Malaysia, the Gulf, India and China. Local authorities may set tolerances for differences between declared and measured weights and rules on weighing facilities."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Verified Gross Mass matters",
+        "paragraphs": [
+          "Accurate weights protect crews, vessels and cargo. Missing the cut-off causes delays, so build VGM into your export checklist."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Verified Gross Mass example",
+        "paragraphs": [
+          "An exporter packs a container, drives it over a certified weighbridge and submits a VGM through the carrier's portal before the cut-off. The terminal accepts the container for loading."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Mandatory under SOLAS since July 2016.",
+          "Shipper's responsibility.",
+          "Method 1 weighs the packed container; Method 2 adds up weights.",
+          "Submit before the carrier's cut-off.",
+          "Different from the cargo gross weight on documents.",
+          "No VGM means no loading."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is VGM?",
+        "answer": "The verified weight of a packed container before loading."
+      },
+      {
+        "question": "Who provides VGM?",
+        "answer": "The shipper named on the bill of lading."
+      },
+      {
+        "question": "What are the VGM methods?",
+        "answer": "Method 1 weighs the packed container; Method 2 weighs components and adds tare."
+      },
+      {
+        "question": "Is VGM the same as the B/L weight?",
+        "answer": "Not necessarily; VGM includes the container's weight."
+      },
+      {
+        "question": "What if I miss the VGM deadline?",
+        "answer": "The container may not be loaded."
+      }
+    ],
+    "related": [
+      "Tare Weight",
+      "Gross Weight and Net Weight",
+      "Cargo Cut-Off",
+      "Shipping Instructions (SI)",
+      "Overweight Surcharge",
+      "Dry Container"
+    ],
+    "cta": "Exporting by container and want hassle-free VGM and cut-off management? Contact Saudex Global."
+  },
+  "vessel": {
+    "eyebrow": "Freight glossary",
+    "title": "Vessel in Shipping: Meaning, Types of Cargo Vessels, How to Read Vessel Name and Voyage Number | Saudex Global",
+    "metaDescription": "A vessel is a ship used to carry cargo by water. Learn the main types of cargo vessels, how vessel names and voyage numbers appear on documents, and how to track your vessel.",
+    "summary": "A vessel is a ship or boat used to carry cargo or passengers by water.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is a Vessel?",
+        "paragraphs": [
+          "In shipping, \"vessel\" is the general term for a ship. Vessels are described by type, size and capacity. The vessel's name and the voyage number identify a specific sailing and appear on the booking confirmation, bill of lading and other documents."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How a Vessel works",
+        "subsections": [
+          {
+            "title": "Main types of cargo vessels",
+            "bullets": [
+              "Container ships: carry standard containers on routes worldwide. Size ranges from small feeders to ultra large vessels.",
+              "Bulk carriers: carry dry bulk such as grain, coal and ore. Sizes include Handysize, Supramax, Panamax and Capesize.",
+              "Tankers: carry liquid cargo such as oil, chemicals and gas.",
+              "General cargo and multipurpose vessels: carry break bulk and project cargo.",
+              "Ro-Ro vessels: carry vehicles and rolling cargo.",
+              "Reefer vessels: carry refrigerated cargo, though most reefers now travel in containers."
+            ]
+          },
+          {
+            "title": "Information about a vessel",
+            "bullets": [
+              "Name and IMO number: the IMO number is a unique permanent identifier for each ship.",
+              "Flag state: the country where the ship is registered.",
+              "Capacity: TEU for container ships, deadweight tonnage for bulk carriers.",
+              "Operator and owner: the company that runs and owns it."
+            ]
+          },
+          {
+            "title": "Vessel name and voyage number",
+            "paragraphs": [
+              "A voyage number identifies a particular trip by a vessel on a service. On documents, you may see \"MV Example / 123E\". These details help you track the cargo."
+            ]
+          },
+          {
+            "title": "How to track a vessel",
+            "steps": [
+              "Take the vessel name or IMO number from the booking or B/L.",
+              "Check the carrier's tracking tool, your forwarder's system or vessel tracking websites.",
+              "Monitor ETA changes, port calls and delays."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Vessels calling in Singapore, Malaysia, the Gulf and India follow port-specific rules on arrival notices, documents and security. Your agent or forwarder normally handles these."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why a Vessel matters",
+        "paragraphs": [
+          "Knowing the vessel helps you track cargo, understand schedules and check details on documents. Differences in vessel names or voyages between booking and B/L can cause problems for L/Cs and customs."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Vessel example",
+        "paragraphs": [
+          "A booking shows vessel name and voyage number for a container ship leaving Singapore. The shipper tracks the vessel's progress and sees an updated ETA for Jebel Ali."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "A ship that carries cargo by water.",
+          "Types include container, bulk, tanker, Ro-Ro and general cargo.",
+          "Vessel name and voyage number identify the sailing.",
+          "IMO number is a unique identifier.",
+          "Use tracking tools to monitor progress.",
+          "Match vessel details across documents."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a vessel in shipping?",
+        "answer": "A ship used to carry cargo by water."
+      },
+      {
+        "question": "What is a voyage number?",
+        "answer": "A code that identifies a specific sailing."
+      },
+      {
+        "question": "What is an IMO number?",
+        "answer": "A unique, permanent identification number for a ship."
+      },
+      {
+        "question": "How do I track my vessel?",
+        "answer": "Use the carrier's tracking tool or vessel tracking sites with the name or IMO number."
+      },
+      {
+        "question": "Does the vessel name appear on the B/L?",
+        "answer": "Yes, along with the voyage number."
+      }
+    ],
+    "related": [
+      "Voyage Number",
+      "Mother Vessel",
+      "Feeder Vessel",
+      "Bulk Cargo",
+      "Ro-Ro Shipping",
+      "Bill of Lading (B/L)"
+    ],
+    "cta": "Want tracking updates and proactive alerts on your shipments? Contact Saudex Global."
+  },
+  "value-added-services-vas": {
+    "eyebrow": "Freight glossary",
+    "title": "Value-Added Services (VAS) in Logistics: Examples, Benefits and Pricing | Saudex Global",
+    "metaDescription": "Value-added services are extra logistics services such as kitting, labelling, repacking and quality checks. Learn common examples, when to use them, how they are priced and how they speed up delivery.",
+    "summary": "Value-added services (VAS) are extra services beyond basic transport and storage that prepare goods for sale, use or delivery, such as kitting, labelling, repacking and quality checks.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What are Value-Added Services (VAS)?",
+        "paragraphs": [
+          "Warehouses and 3PLs offer VAS to take on tasks that businesses would otherwise do themselves. These services are performed while goods are in storage or before dispatch. They can shorten lead times, reduce handling steps and make products ready for customers."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Value-Added Services (VAS) work",
+        "subsections": [
+          {
+            "title": "Common examples",
+            "bullets": [
+              "Kitting and bundling: grouping different items into one kit or pack.",
+              "Labelling and relabelling: adding barcodes, price tags, language labels or regulatory marks.",
+              "Repacking and packaging: changing packaging, inserting leaflets or creating retail-ready packs.",
+              "Quality inspection: checking goods on arrival or before dispatch.",
+              "Sorting and grading: separating goods by size, quality or destination.",
+              "Light assembly or customisation: simple assembly, engraving or personalisation.",
+              "Returns processing: inspection, refurbishment and restocking.",
+              "Co-packing: packing goods for retail or promotions.",
+              "Cross-docking and consolidation: combining shipments for efficient delivery."
+            ]
+          },
+          {
+            "title": "Step by step",
+            "steps": [
+              "Define the service needed, with clear specifications and samples.",
+              "Agree the process, quality standards and pricing with the provider.",
+              "Send inventory and any materials, such as labels or packaging, to the warehouse.",
+              "The warehouse performs the service according to instructions.",
+              "Quality checks are carried out and records kept.",
+              "Goods are stored or dispatched, with updated inventory records."
+            ]
+          },
+          {
+            "title": "How VAS is priced",
+            "bullets": [
+              "Per unit, such as per label or per kit",
+              "Per hour of labour",
+              "Per project or batch",
+              "Plus materials, if the provider supplies them"
+            ]
+          },
+          {
+            "title": "Compliance considerations",
+            "bullets": [
+              "Labels may need to meet local legal requirements, such as ingredients, origin and language.",
+              "Some goods, such as food, require licensed or certified facilities.",
+              "Relabelling may need customs approval in some cases, such as when goods are in bonded storage.",
+              "Keep records for traceability."
+            ]
+          },
+          {
+            "title": "Benefits",
+            "bullets": [
+              "Faster time to market",
+              "Fewer handling steps and lower overall cost",
+              "Flexibility to serve different markets or customers from the same stock",
+              "Consistent quality and presentation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Value-Added Services (VAS) matter",
+        "paragraphs": [
+          "VAS can make logistics a competitive advantage, for example by letting you hold generic stock and customise it to local needs just before sale. They can also reduce the cost and delay of doing these tasks at the factory or later in the chain."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Value-Added Services (VAS) example",
+        "paragraphs": [
+          "An importer stores unlabelled goods in a regional warehouse. When an order arrives from a specific market, the warehouse applies the local-language labels and packs the goods for dispatch."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Extra services beyond transport and storage.",
+          "Include kitting, labelling, repacking, inspection and light assembly.",
+          "Priced per unit, per hour or per project.",
+          "Check compliance rules for labelling and licensing.",
+          "Reduce handling steps and speed up delivery.",
+          "Keep records for traceability."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What are value-added services in logistics?",
+        "answer": "Extra services such as kitting, labelling and repacking provided by warehouses or 3PLs."
+      },
+      {
+        "question": "How are VAS priced?",
+        "answer": "Per unit, per hour or per project."
+      },
+      {
+        "question": "Can a warehouse relabel goods?",
+        "answer": "Often, subject to regulations and any licensing or customs conditions."
+      },
+      {
+        "question": "Why use VAS?",
+        "answer": "To save time, reduce handling and prepare goods for different markets."
+      },
+      {
+        "question": "Is kitting the same as assembly?",
+        "answer": "Kitting groups items; assembly joins them together."
+      }
+    ],
+    "related": [
+      "Kitting",
+      "Warehousing",
+      "Third-Party Logistics (3PL)",
+      "Fulfilment",
+      "SKU (Stock Keeping Unit)",
+      "Bonded Warehouse"
+    ]
+  },
+  "volumetric-weight-dimensional-weight": {
+    "eyebrow": "Freight glossary",
+    "title": "Volumetric Weight (Dimensional Weight): Formula, Calculator Guide and Examples | Saudex Global",
+    "metaDescription": "Volumetric weight is the weight calculated from a package's size, used to price air and courier freight. Learn the formula, worked examples and how to reduce it.",
+    "summary": "Volumetric weight, also called dimensional weight, is a weight calculated from a package's dimensions, used by carriers to charge for space when the cargo is light but bulky.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Volumetric Weight (Dimensional Weight)?",
+        "paragraphs": [
+          "Aircraft and trucks fill up by space before they reach their weight limit when the cargo is light and bulky, such as pillows, foam or empty cartons. To make sure carriers are paid for the space used, they compare the actual weight with the volumetric weight and charge on the greater of the two. That greater figure is called the chargeable weight."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Volumetric Weight (Dimensional Weight) works",
+        "subsections": [
+          {
+            "title": "The formula"
+          },
+          {
+            "title": "Volumetric weight (kg) = length × width × height (cm) ÷ divisor",
+            "bullets": [
+              "Air freight: the standard divisor is 6,000, which is the equivalent of 167 kg per cubic metre.",
+              "Couriers and express: often use 5,000, which is the equivalent of 200 kg per cubic metre, though carriers differ.",
+              "Inches and pounds: carriers use equivalent divisors, such as 139 or 166 for cubic inches per pound, depending on the carrier."
+            ],
+            "paragraphs": [
+              "For multiple pieces, calculate each piece, then add them."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Worked example",
+        "paragraphs": [
+          "A carton measures 60 × 50 × 40 cm and weighs 12 kg."
+        ],
+        "bullets": [
+          "Volume: 60 × 50 × 40 = 120,000 cubic centimetres",
+          "Volumetric weight at a divisor of 6,000: 120,000 ÷ 6,000 = 20 kg",
+          "Actual weight: 12 kg",
+          "Chargeable weight: 20 kg, the greater of the two With a courier divisor of 5,000, the volumetric weight would be 24 kg."
+        ],
+        "subsections": [
+          {
+            "title": "Where it applies",
+            "bullets": [
+              "Air freight and express shipments",
+              "Courier parcels",
+              "Some road freight and LTL, using equivalents such as loading metres",
+              "Sea freight uses a different concept, the revenue ton (one tonne or one cubic metre, whichever is greater)"
+            ]
+          },
+          {
+            "title": "How to reduce it",
+            "steps": [
+              "Use right-sized cartons to avoid empty space.",
+              "Compress or vacuum-pack soft goods where possible.",
+              "Ship products flat or nested.",
+              "Palletise efficiently.",
+              "Consolidate several small packages into one load, if allowed.",
+              "Compare carriers with different divisors."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Volumetric Weight (Dimensional Weight) matters",
+        "paragraphs": [
+          "A light carton can cost much more than expected if it is large. Using volumetric weight in your quotes avoids surprises and lets you decide whether to change packaging or use ocean freight instead. It also affects weight break pricing in air freight."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Volumetric Weight (Dimensional Weight) example",
+        "paragraphs": [
+          "A shipment has 10 cartons, each 60 × 50 × 40 cm and 12 kg. Actual weight is 120 kg. Volumetric weight is 10 × 20 kg, which is 200 kg. At a rate per kilogram, the chargeable weight is 200 kg, so the shipper pays for 80 kg more than the actual weight."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Based on dimensions, not actual weight.",
+          "Air freight usually divides cubic centimetres by 6,000.",
+          "Couriers often use 5,000.",
+          "Chargeable weight is the greater of actual and volumetric.",
+          "Efficient packing lowers cost.",
+          "Sea freight uses revenue tons instead."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is volumetric weight?",
+        "answer": "A weight calculated from the size of a package, used for pricing."
+      },
+      {
+        "question": "How do I calculate volumetric weight?",
+        "answer": "Length × width × height in cm, divided by 6,000 for air freight or the carrier's divisor."
+      },
+      {
+        "question": "What is chargeable weight?",
+        "answer": "The greater of actual weight and volumetric weight."
+      },
+      {
+        "question": "Does volumetric weight apply to sea freight?",
+        "answer": "Sea freight uses cubic metres or revenue tons."
+      },
+      {
+        "question": "Why do couriers use 5,000?",
+        "answer": "They set a lower divisor, which charges more for bulky packages."
+      }
+    ],
+    "related": [
+      "Chargeable Weight",
+      "Air Freight",
+      "Express Freight",
+      "Weight Break",
+      "Revenue Ton",
+      "Gross Weight and Net Weight"
+    ]
+  },
+}

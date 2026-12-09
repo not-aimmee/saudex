@@ -29,10 +29,41 @@ const letterLoaders: Record<string, () => Promise<{ articles: Record<string, Art
   Z: () => import('./glossary_data/z'),
 }
 
+const expandedLetterLoaders: Record<string, () => Promise<{ articles: Record<string, Article> }>> = {
+  A: () => import('./glossary_data/expanded_a'),
+  B: () => import('./glossary_data/expanded_b'),
+  D: () => import('./glossary_data/expanded_d'),
+  E: () => import('./glossary_data/expanded_e'),
+  F: () => import('./glossary_data/expanded_f'),
+  G: () => import('./glossary_data/expanded_g'),
+  H: () => import('./glossary_data/expanded_h'),
+  I: () => import('./glossary_data/expanded_i'),
+  J: () => import('./glossary_data/expanded_j'),
+  K: () => import('./glossary_data/expanded_k'),
+  L: () => import('./glossary_data/expanded_l'),
+  M: () => import('./glossary_data/expanded_m'),
+  N: () => import('./glossary_data/expanded_n'),
+  O: () => import('./glossary_data/expanded_o'),
+  P: () => import('./glossary_data/expanded_p'),
+  Q: () => import('./glossary_data/expanded_q'),
+  R: () => import('./glossary_data/expanded_r'),
+  S: () => import('./glossary_data/expanded_s'),
+  T: () => import('./glossary_data/expanded_t'),
+  U: () => import('./glossary_data/expanded_u'),
+  V: () => import('./glossary_data/expanded_v'),
+  W: () => import('./glossary_data/expanded_w'),
+}
+
 export type GlossaryTerm = {
   name: string
   slug: string
   letter: string
+}
+type Subsection = {
+  title: string
+  paragraphs?: string[]
+  bullets?: string[]
+  steps?: string[]
 }
 
 type Section = {
@@ -40,15 +71,20 @@ type Section = {
   title: string
   paragraphs?: string[]
   bullets?: string[]
+  steps?: string[]            // new
+  subsections?: Subsection[]  // new
 }
 
 export type Article = {
   eyebrow: string
+  title?: string              // new: the PDF "Title tag"
   summary: string
   metaDescription?: string
   note?: string
   sections: Section[]
   faqs?: { question: string; answer: string }[]
+  cta?: string
+  related?: string[]          // new: term names, as written in shipping_glossary.tsx
 }
 
 export const slugify = (value: string) =>
@@ -124,7 +160,33 @@ type GlossaryDetailProps = {
   allTerms: GlossaryTerm[]
   navigate: (href: string) => void
 }
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-6 space-y-4">
+      {items.map((item) => (
+        <li key={item} className="grid grid-cols-[12px_1fr] gap-4 text-[16px] leading-7 text-[#254D58]">
+          <span aria-hidden="true" className="mt-[10px] h-1.5 w-1.5 rounded-full bg-[#468189]" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
+function StepList({ items }: { items: string[] }) {
+  return (
+    <ol className="mt-6 space-y-4">
+      {items.map((item, i) => (
+        <li key={item} className="grid grid-cols-[28px_1fr] gap-4 text-[16px] leading-7 text-[#254D58]">
+          <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#254D58] text-xs font-semibold text-[#F5FBEF]">
+            {i + 1}
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
 export default function GlossaryDetail({
   term,
   allTerms,
@@ -140,7 +202,18 @@ export default function GlossaryDetail({
     const fallback = () => done(createSkeletonArticle(term))
 
     const load = letterLoaders[term.letter]
+    const loadExpanded = expandedLetterLoaders[term.letter]
     if (!load) fallback()
+    else if (loadExpanded)
+      Promise.all([load(), loadExpanded()])
+        .then(([mod, expanded]) =>
+          done(
+            expanded.articles[term.slug] ??
+              mod.articles[term.slug] ??
+              createSkeletonArticle(term),
+          ),
+        )
+        .catch(fallback)
     else
       load()
         .then((mod) => done(mod.articles[term.slug] ?? createSkeletonArticle(term)))
@@ -157,7 +230,7 @@ useEffect(() => {
   if (!article) return
 
   const prevTitle = document.title
-  document.title = `${term.name}: Meaning, How It Works & Example | Saudex Global`
+document.title = article.title ?? `${term.name}: Meaning, How It Works & Example | Saudex Global`
 
   let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
   if (!meta) {
@@ -182,9 +255,15 @@ useEffect(() => {
   }
 }, [article, term.name, term.slug])
   const currentIndex = allTerms.findIndex((item) => item.slug === term.slug)
-  const related = [1, 2, 3, 4]
-    .map((offset) => allTerms[(Math.max(currentIndex, 0) + offset) % allTerms.length])
-    .filter(Boolean)
+  const named = (article.related ?? [])
+  .map((name) => allTerms.find((t) => t.name === name))
+  .filter((t): t is GlossaryTerm => !!t && t.slug !== term.slug)
+
+const related = named.length
+  ? named.slice(0, 6)
+  : [1, 2, 3, 4]
+      .map((offset) => allTerms[(Math.max(currentIndex, 0) + offset) % allTerms.length])
+      .filter(Boolean)
 
   const goTo = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault()
@@ -259,22 +338,18 @@ useEffect(() => {
                   {paragraph}
                 </p>
               ))}
-              {section.bullets && (
-                <ul className="mt-6 space-y-4">
-                  {section.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="grid grid-cols-[12px_1fr] gap-4 text-[16px] leading-7 text-[#254D58]"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-[10px] h-1.5 w-1.5 rounded-full bg-[#468189]"
-                      />
-                      <span>{bullet}</span>
-                    </li>
+              {section.bullets && <BulletList items={section.bullets} />}
+              {section.steps && <StepList items={section.steps} />}
+              {section.subsections?.map((sub) => (
+                <div key={sub.title} className="mt-10">
+                  <h3 className="mb-4 text-xl font-semibold text-[#031926]">{sub.title}</h3>
+                  {sub.paragraphs?.map((p) => (
+                    <p key={p} className="mb-5 text-[17px] leading-8 text-[#254D58]">{p}</p>
                   ))}
-                </ul>
-              )}
+                  {sub.bullets && <BulletList items={sub.bullets} />}
+                  {sub.steps && <StepList items={sub.steps} />}
+                </div>
+              ))}
             </section>
           ))}
 
@@ -293,6 +368,11 @@ useEffect(() => {
     </div>
   </section>
 )}
+         {article.cta && (
+           <div className="mb-14 rounded-md border border-[#bbd6d1] border-l-4 border-l-[#468189] bg-[#F5FBEF] px-6 py-5 text-[16px] leading-7 text-[#254D58]">
+             {article.cta}
+           </div>
+         )}
         </article>
       </div>
 
@@ -321,7 +401,7 @@ useEffect(() => {
                 key={relatedTerm.slug}
                 href={`/glossary/${relatedTerm.slug}`}
                 onClick={(event) => goTo(event, `/glossary/${relatedTerm.slug}`)}
-                className="group flex min-h-28 items-center justify-between gap-5 rounded-md border border-[#bbd6d1] bg-[#F5FBEF] px-6 py-5 text-base font-semibold text-[#031926] transition duration-200 hover:border-[#254D58] hover:bg-[#254D58] hover:text-[#F5FBEF]"
+                className="group flex min-h-28 items-center justify-between gap-5 rounded-md border border-[#bbd6d1] bg-white px-6 py-5 text-base font-semibold text-[#031926] transition duration-200 hover:border-[#254D58] hover:bg-[#254D58] hover:text-[#F5FBEF]"
               >
                 <span>{relatedTerm.name}</span>
                 <span

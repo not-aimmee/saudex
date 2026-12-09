@@ -472,8 +472,20 @@ const glossary: Record<string, string[]> = {
   ],
 }
 
+const slugOverrides: Record<string, string> = {
+  'Bill of Lading (B/L)': 'bill-of-lading-bl',
+  'Letter of Credit (L/C)': 'letter-of-credit-lc',
+  'OS&D (Over, Short and Damaged)': 'osd-over-short-and-damaged',
+  "Buyer's Agent": 'buyers-agent',
+  'Pickup and Delivery (P&D)': 'pickup-and-delivery-pd',
+  'Delivery Order (D/O)': 'delivery-order-do',
+  'Telegraphic Transfer (T/T)': 'telegraphic-transfer-tt',
+  'Documents against Payment (D/P)': 'documents-against-payment-dp',
+  'Documents against Acceptance (D/A)': 'documents-against-acceptance-da',
+}
+
 const allTerms: GlossaryTerm[] = Object.entries(glossary).flatMap(([letter, terms]) =>
-  terms.map((name) => ({ name, letter, slug: slugify(name) })),
+  terms.map((name) => ({ name, letter, slug: slugOverrides[name] ?? slugify(name) })),
 )
 
 // Remembers the index page's scroll position and search text, so coming back from a
@@ -671,7 +683,8 @@ export default function ShippingGlossary() {
 
   if (detailSlug) {
     const term =
-      allTerms.find((item) => item.slug === detailSlug) ?? {
+      allTerms.find((item) => item.slug === detailSlug) ??
+      allTerms.find((item) => slugify(item.name) === detailSlug) ?? {
         name: detailSlug.replaceAll('-', ' '),
         slug: detailSlug,
         letter: detailSlug.charAt(0).toUpperCase(),
