@@ -1559,4 +1559,161 @@ export const articles: Record<string, Article> = {
       "National Single Window"
     ]
   },
+  "e-commerce-shipping": {
+    "eyebrow": "Freight glossary",
+    "title": "E-Commerce Shipping: Cross-Border Options, Costs, Duties and Taxes, Returns and How to Ship Online Orders to the Gulf, Asia and Beyond | Saudex Global",
+    "metaDescription": "E-commerce shipping is how online orders reach customers. Learn domestic and cross-border options, courier vs postal vs freight, how costs are calculated, delivered duty paid vs delivered at place, customs data, returns, cash on delivery in the Gulf and how to choose a shipping model.",
+    "summary": "E-commerce shipping is the process of delivering online orders from sellers to customers, including packing, carriage, customs clearance and returns.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is E-Commerce Shipping?",
+        "paragraphs": [
+          "Customers expect fast, tracked and affordable delivery, so shipping strongly affects conversion and satisfaction. Cross-border e-commerce adds complexity: international carriers, customs, duty and tax, longer delivery times and more complicated returns."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How E-Commerce Shipping works",
+        "subsections": [
+          {
+            "title": "Shipping models",
+            "bullets": [
+              "Direct from seller or supplier: parcels ship individually, often by international courier or postal service.",
+              "Consolidated cross-border: parcels are sent in bulk to the destination country and handed to local carriers.",
+              "Local fulfilment: stock is stored in a warehouse in or near the destination market, and orders are shipped locally.",
+              "Marketplace fulfilment programmes: the platform stores and ships inventory."
+            ]
+          },
+          {
+            "title": "Carrier options",
+            "bullets": [
+              "Express couriers: fast, tracked, higher cost.",
+              "Postal services: lower cost, longer and less predictable delivery.",
+              "Specialist e-commerce carriers: designed for cross-border parcels.",
+              "Freight and consolidation: for pallets and bulk inventory moves to local warehouses."
+            ]
+          },
+          {
+            "title": "How costs are calculated",
+            "bullets": [
+              "Weight and dimensions: actual or volumetric weight, whichever is greater.",
+              "Distance and zone: origin and destination.",
+              "Service level: speed and tracking.",
+              "Surcharges: fuel, remote area, peak season and customs processing.",
+              "Duties and taxes: import duty and VAT, GST or sales tax.",
+              "Returns: return shipping and handling."
+            ]
+          },
+          {
+            "title": "Duties and taxes at checkout",
+            "bullets": [
+              "DAP (delivered at place): the customer pays duty and tax on delivery, which can surprise customers and lead to refusals.",
+              "DDP (delivered duty paid): the seller or platform collects duty and tax upfront and pays customs, giving a better customer experience but requiring the right registrations and systems."
+            ],
+            "paragraphs": [
+              "Rules for low-value parcels have changed in many markets in recent years, so check the latest thresholds and requirements."
+            ]
+          },
+          {
+            "title": "Customs data",
+            "paragraphs": [
+              "Accurate product descriptions, HS codes, values and country of origin help parcels clear quickly. Missing or vague data causes delays, holds and extra charges. Restricted goods, such as batteries, liquids and some cosmetics, may need special handling or may be prohibited."
+            ]
+          },
+          {
+            "title": "Returns",
+            "paragraphs": [
+              "Cross-border returns are costly. Options include local return centres, prepaid return labels, refunding without return for low-value items or recycling. Check customs treatment of returned goods, which may allow duty relief if conditions are met."
+            ]
+          },
+          {
+            "title": "Payment and delivery preferences in the Gulf and Asia",
+            "paragraphs": [
+              "In some markets, particularly in the Gulf, cash on delivery remains popular, which affects cash handling, failed deliveries and returns. Local address formats and delivery windows also vary. Consider local partners and customer expectations."
+            ]
+          },
+          {
+            "title": "Step by step: choosing a shipping model",
+            "steps": [
+              "Analyse your markets, order volumes, product types and margins.",
+              "Compare direct shipping, consolidated cross-border and local fulfilment.",
+              "Decide how to handle duties and taxes at checkout.",
+              "Select carriers and partners with good coverage and tracking.",
+              "Set clear delivery times, return policies and customer communication.",
+              "Monitor delivery performance, failed deliveries and costs.",
+              "Adjust as volumes grow."
+            ]
+          },
+          {
+            "title": "Common mistakes",
+            "bullets": [
+              "Not showing duty and tax costs clearly",
+              "Underestimating volumetric weight",
+              "Shipping restricted goods without checking rules",
+              "Poor address data",
+              "No plan for returns"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why E-Commerce Shipping matters",
+        "paragraphs": [
+          "It is often the largest cost and biggest customer experience driver in online selling. A well-designed shipping model protects margins and builds trust."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "E-Commerce Shipping example",
+        "paragraphs": [
+          "A seller stocks products in a regional warehouse. When a customer places an order, a local carrier delivers it in two days, with duties handled upfront."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Includes packing, carriage, customs and returns.",
+          "Models range from direct shipping to local fulfilment.",
+          "Costs depend on weight, distance, service and duties.",
+          "DDP gives a smoother customer experience.",
+          "Accurate customs data prevents delays.",
+          "Plan returns and local preferences."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is e-commerce shipping?",
+        "answer": "Delivering online orders to customers."
+      },
+      {
+        "question": "How do I ship internationally?",
+        "answer": "Use couriers, postal services or consolidated and local fulfilment models."
+      },
+      {
+        "question": "Who pays customs duty?",
+        "answer": "The buyer under DAP; the seller under DDP."
+      },
+      {
+        "question": "What is cash on delivery?",
+        "answer": "Payment when the parcel arrives, common in some markets."
+      },
+      {
+        "question": "How can I reduce shipping costs?",
+        "answer": "Optimise packaging, consolidate and use regional stock."
+      }
+    ],
+    "cta": "Selling online to customers in Asia, the Gulf and beyond? Contact Saudex Global for fulfilment, freight and delivery solutions.",
+    "related": [
+      "Fulfilment",
+      "Drop Shipping",
+      "Courier Shipping",
+      "Zone Skipping",
+      "Delivered Duty Paid (DDP)",
+      "De Minimis"
+    ]
+  },
 }

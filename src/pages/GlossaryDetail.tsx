@@ -52,6 +52,9 @@ const expandedLetterLoaders: Record<string, () => Promise<{ articles: Record<str
   U: () => import('./glossary_data/expanded_u'),
   V: () => import('./glossary_data/expanded_v'),
   W: () => import('./glossary_data/expanded_w'),
+  X: () => import('./glossary_data/expanded_x'),
+  Y: () => import('./glossary_data/expanded_y'),
+  Z: () => import('./glossary_data/expanded_z'),
 }
 
 export type GlossaryTerm = {

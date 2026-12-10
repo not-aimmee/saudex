@@ -953,4 +953,164 @@ export const articles: Record<string, Article> = {
       "Manifest"
     ]
   },
+  "vehicle-shipping": {
+    "eyebrow": "Freight glossary",
+    "title": "Vehicle Shipping: How to Ship a Car Overseas, Ro-Ro vs Container, Costs, Documents and Import Rules for the Gulf, Africa and Asia | Saudex Global",
+    "metaDescription": "Vehicle shipping is the transport of cars, motorbikes and other vehicles by sea or air. Learn how to ship a car overseas step by step, Ro-Ro vs container, cost factors, documents, insurance, preparing the vehicle, import rules and restrictions for destinations in the Gulf, Africa and Asia.",
+    "summary": "Vehicle shipping is the transport of cars, motorbikes and other vehicles between countries, usually by sea on Ro-Ro vessels or in containers.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Vehicle Shipping?",
+        "paragraphs": [
+          "People and companies ship vehicles when relocating, selling or exporting used cars and moving fleets or machinery. The choice of method, documents and import rules at the destination determine cost and time. Many countries restrict used vehicle imports by age, emissions, safety standards or steering position, so check the rules before you ship."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Vehicle Shipping works",
+        "subsections": [
+          {
+            "title": "Main methods",
+            "bullets": [
+              "Ro-Ro (roll-on/roll-off): the vehicle is driven onto a specialised vessel. Usually cheaper and common for standard cars, but personal items are normally not allowed inside.",
+              "Container shipping: the vehicle is loaded and secured in a container, often a 20-foot or 40-foot. It gives more protection and can allow shipping of parts or personal effects where permitted.",
+              "Shared container: two or more vehicles share a 40-foot container to cut cost.",
+              "Air freight: for rare or high-value vehicles, very costly."
+            ]
+          },
+          {
+            "title": "Step by step: how to ship a car overseas",
+            "steps": [
+              "Check import rules at the destination: age limits, emissions, safety standards, steering position, taxes and registration.",
+              "Choose the method: Ro-Ro or container, based on cost, protection and destination port facilities.",
+              "Get quotes from forwarders, including origin and destination charges.",
+              "Prepare documents: ownership and registration papers, ID, invoice or bill of sale and export or deregistration documents.",
+              "Prepare the vehicle: clean it, remove personal items for Ro-Ro, keep fuel low, record condition with photos.",
+              "Book and deliver the vehicle to the port or loading point.",
+              "Complete export clearance and obtain the bill of lading.",
+              "Arrange import clearance and pay duties and taxes at destination.",
+              "Collect and register the vehicle locally, as required."
+            ]
+          },
+          {
+            "title": "Cost factors",
+            "bullets": [
+              "Vehicle size and weight",
+              "Ro-Ro or container method",
+              "Origin and destination ports and routing",
+              "Origin and destination charges, such as terminal handling and documentation",
+              "Insurance",
+              "Duties, taxes and registration at destination",
+              "Storage and demurrage if delays occur"
+            ]
+          },
+          {
+            "title": "Documents commonly required",
+            "bullets": [
+              "Original registration or title",
+              "Proof of identity and, for owners, proof of ownership",
+              "Invoice or sale agreement",
+              "Export or deregistration certificate",
+              "Bill of lading",
+              "Import documents, inspection certificates or conformity approvals, as required",
+              "Insurance certificate"
+            ]
+          },
+          {
+            "title": "Insurance",
+            "paragraphs": [
+              "Insure the vehicle for its full value against loss and damage in transit, including loading and unloading. Check whether personal items inside are covered, as they are often excluded."
+            ]
+          },
+          {
+            "title": "Import restrictions and standards",
+            "paragraphs": [
+              "Many destination countries have rules on:",
+              "Gulf and African markets often have specific vehicle regulations, so confirm before shipping."
+            ],
+            "bullets": [
+              "Age of vehicle: maximum age limits for used imports.",
+              "Emissions and safety standards: conformity with local specifications.",
+              "Left- or right-hand drive: some countries restrict certain steering positions.",
+              "Taxes and duties: can be high on vehicles."
+            ]
+          },
+          {
+            "title": "Common mistakes",
+            "bullets": [
+              "Shipping a vehicle that cannot be legally imported",
+              "Underestimating duties and taxes",
+              "Leaving personal items in a Ro-Ro vehicle",
+              "Missing export deregistration steps",
+              "Not documenting existing damage"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Vehicles shipped from Singapore, Malaysia and Asia to the Gulf, Africa and other regions need careful planning of documents and import approvals. A forwarder with vehicle shipping experience can help with routing and paperwork."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Vehicle Shipping matters",
+        "paragraphs": [
+          "Vehicles are high-value, regulated goods, and mistakes can be expensive. Planning around import rules and documentation saves time and cost."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Vehicle Shipping example",
+        "paragraphs": [
+          "An owner ships a car to the Gulf by Ro-Ro. It confirms the destination's import rules, prepares the registration and export documents, photographs the car, delivers it to the port and arranges clearance and registration on arrival."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Ro-Ro is usually cheaper; containers protect better.",
+          "Check destination import rules before shipping.",
+          "Prepare ownership, export and import documents.",
+          "Insure for full value.",
+          "Budget for duties, taxes and charges at both ends.",
+          "Photograph the vehicle before shipping."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I ship a car overseas?",
+        "answer": "Check import rules, choose Ro-Ro or container, prepare documents and book with a forwarder."
+      },
+      {
+        "question": "Is Ro-Ro cheaper than a container?",
+        "answer": "Often, for standard vehicles."
+      },
+      {
+        "question": "Can I put personal items in my car?",
+        "answer": "Usually not on Ro-Ro; check for containers."
+      },
+      {
+        "question": "What documents do I need?",
+        "answer": "Registration, ID, invoice, export and import documents."
+      },
+      {
+        "question": "Can I import any used car?",
+        "answer": "Many countries restrict age and standards."
+      }
+    ],
+    "cta": "Shipping a vehicle from Asia to the Gulf, Africa or beyond? Contact Saudex Global for Ro-Ro and container options.",
+    "related": [
+      "Ro-Ro Shipping",
+      "Dry Container",
+      "Import Permit (Import License)",
+      "Marine Insurance",
+      "Prohibited and Restricted Goods",
+      "Bill of Lading (B/L)"
+    ]
+  },
 }

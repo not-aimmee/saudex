@@ -125,6 +125,7 @@ const glossary: Record<string, string[]> = {
     'Dwell Time',
   ],
   E: [
+    'E-Commerce Shipping',
     'Electronic Data Interchange (EDI)',
     'Embargo',
     'End-User Certificate',
@@ -435,6 +436,7 @@ const glossary: Record<string, string[]> = {
   V: [
     'Value-Added Services (VAS)',
     'Value Added Tax (VAT) and Goods and Services Tax (GST)',
+    'Vehicle Shipping (How to Ship a Car Overseas)',
     'Vendor',
     'Vendor Managed Inventory (VMI)',
     'Verified Gross Mass (VGM)',
@@ -482,6 +484,7 @@ const slugOverrides: Record<string, string> = {
   'Telegraphic Transfer (T/T)': 'telegraphic-transfer-tt',
   'Documents against Payment (D/P)': 'documents-against-payment-dp',
   'Documents against Acceptance (D/A)': 'documents-against-acceptance-da',
+  'Vehicle Shipping (How to Ship a Car Overseas)': 'vehicle-shipping',
 }
 
 const allTerms: GlossaryTerm[] = Object.entries(glossary).flatMap(([letter, terms]) =>
