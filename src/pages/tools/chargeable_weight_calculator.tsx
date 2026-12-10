@@ -103,7 +103,6 @@ const TERMS: [string, string][] = [
 /* ------------------------------------------------------------------ */
 const css = `
 .cw-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.cw-root h1,.cw-root h2{font-family:"Sentient",serif;font-weight:400}
 .cw-root *{box-sizing:border-box}
 .cw-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cw-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -111,7 +110,7 @@ const css = `
 .cw-crumbs a{color:${C.lightMutedTeal};text-decoration:none}
 .cw-crumbs a:hover{text-decoration:underline}
 .cw-crumbs span.sep{margin:0 8px;opacity:.6}
-.cw-h1{font-size:clamp(36px,4.4vw,48px);line-height:1.12;font-weight:400;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
+.cw-h1{font-family:"Sentient",serif;font-size:clamp(36px,4.4vw,48px);line-height:1.12;font-weight:400;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
 .cw-lede{font-size:18px;max-width:760px;margin:0;color:${C.lightMutedTeal}}
 .cw-card{background:transparent;border:0;border-radius:0}
 .cw-calc{margin-top:48px;padding:0}
@@ -161,7 +160,7 @@ const css = `
 .cw-note{margin:18px 0 0;font-size:13px;color:${C.teal}}
 .cw-body{padding:56px 0 24px}
 .cw-prose{max-width:780px}
-.cw-prose h2{font-size:clamp(28px,2.6vw,34px);line-height:1.2;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
+.cw-prose h2{font-family:"Sentient",serif;font-size:clamp(28px,2.6vw,34px);line-height:1.2;font-weight:400;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
 .cw-prose h2:first-child{margin-top:0}
 .cw-prose p{margin:0 0 14px;font-size:16px}
 .cw-prose a{color:${C.chocolateBrown};font-weight:600}
@@ -171,7 +170,7 @@ const css = `
 .cw-term b{display:block;color:${C.darkTeal};margin-bottom:4px;font-size:15px}
 .cw-term span{font-size:14px;line-height:1.5;display:block}
 .cw-faqs{margin-top:56px;max-width:860px}
-.cw-faqs h2{font-size:clamp(28px,2.6vw,34px);margin:0 0 6px;color:${C.inkBlack}}
+.cw-faqs h2{font-family:"Sentient",serif;font-size:clamp(28px,2.6vw,34px);font-weight:400;margin:0 0 6px;color:${C.inkBlack}}
 .cw-faq{border-bottom:1px solid ${C.almondSilk}}
 .cw-faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-size:17px;color:${C.inkBlack};position:relative}
 .cw-faq summary::-webkit-details-marker{display:none}
@@ -185,7 +184,7 @@ const css = `
 .cw-more span{font-size:14.5px}
 .cw-cta{margin:64px 0 0;background:${C.inkBlack};color:${C.ivory};padding:44px 0}
 .cw-cta .cw-wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.cw-cta h2{margin:0 0 6px;font-size:clamp(28px,2.6vw,34px);color:${C.ivory}}
+.cw-cta h2{font-family:"Sentient",serif;margin:0 0 6px;font-size:clamp(28px,2.6vw,34px);font-weight:400;color:${C.ivory}}
 .cw-cta p{margin:0;color:${C.lightMutedTeal};max-width:620px}
 .cw-cta .cw-btn{border-color:${C.vanillaCream};color:${C.vanillaCream};text-decoration:none;display:inline-block}
 .cw-cta .cw-btn:hover{background:${C.vanillaCream};color:${C.inkBlack}}
@@ -271,10 +270,10 @@ export default function ChargeableWeightCalculatorPage() {
       if (d === "5000") setDivisor(5000);
       if (r) {
         const parsed: Row[] = r
-          .split("~")
+          .split(r.includes("~") ? "~" : "_")
           .slice(0, MAX_ROWS)
           .map((chunk, i) => {
-            const [l = "", ww = "", h = "", pcs = "", wt = ""] = chunk.split(",").map(clean);
+            const [l = "", ww = "", h = "", pcs = "", wt = ""] = chunk.split(r.includes(",") ? "," : "x").map(clean);
             return { id: i + 1, l, w: ww, h, pcs, wt };
           });
         if (parsed.length) {
@@ -291,12 +290,15 @@ export default function ChargeableWeightCalculatorPage() {
   /* keep the address bar in sync so the link is always shareable */
   const shareUrl = useMemo(() => {
     if (typeof window === "undefined") return "";
+    // Compact link: defaults are left out, so an untouched calculator has no query string at all.
     const p = new URLSearchParams();
-    p.set("u", lenUnit);
-    p.set("w", wtUnit);
-    p.set("d", String(divisor));
-    p.set("r", rows.map((x) => [x.l, x.w, x.h, x.pcs, x.wt].join(",")).join("~"));
-    return `${window.location.origin}${window.location.pathname}?${p.toString()}`;
+    if (lenUnit !== "cm") p.set("u", lenUnit);
+    if (wtUnit !== "kg") p.set("w", wtUnit);
+    if (divisor !== 6000) p.set("d", String(divisor));
+    const rs = rows.map((x) => [x.l, x.w, x.h, x.pcs, x.wt].join("x")).join("_");
+    if (rs !== "120x80x100x4x85") p.set("r", rs);
+    const qs = p.toString();
+    return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
   }, [lenUnit, wtUnit, divisor, rows]);
 
   useEffect(() => {

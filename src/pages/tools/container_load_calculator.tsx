@@ -171,8 +171,7 @@ const FAQS: { q: string; a: string }[] = [
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 const css = `
-.cl-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.cl-root h1,.cl-root h2{font-family:"Sentient",serif;font-weight:400}
+.cl-root{background:${C.parchment};color:${C.spaceIndigo};font-family:inherit;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cl-root *{box-sizing:border-box}
 .cl-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cl-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -180,8 +179,8 @@ const css = `
 .cl-crumbs a{color:${C.lightMutedTeal};text-decoration:none}
 .cl-crumbs a:hover{text-decoration:underline}
 .cl-crumbs .sep{margin:0 8px;opacity:.6}
-.cl-h1{font-size:clamp(36px,4.4vw,48px);line-height:1.12;font-weight:400;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
-.cl-lede{font-size:18px;max-width:780px;margin:0;color:${C.lightMutedTeal}}
+.cl-h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:700;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
+.cl-lede{font-size:clamp(16px,2vw,19px);max-width:780px;margin:0;color:${C.lightMutedTeal}}
 .cl-lede a{color:${C.vanillaCream}}
 .cl-card{background:transparent;border:0;border-radius:0}
 .cl-calc{margin-top:48px;padding:0}
@@ -224,9 +223,9 @@ select.cl-in{appearance:auto}
 .cl-note{margin:18px 0 0;font-size:13px;color:${C.teal}}
 .cl-body{padding:56px 0 24px}
 .cl-prose{max-width:780px}
-.cl-prose h2,.cl-sec h2{font-size:clamp(28px,2.6vw,34px);line-height:1.2;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
+.cl-prose h2,.cl-sec h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
 .cl-prose h2:first-child,.cl-sec h2:first-child{margin-top:0}
-.cl-prose p,.cl-sec p{margin:0 0 14px;font-size:16px}
+.cl-prose p,.cl-sec p{margin:0 0 14px;font-size:17px}
 .cl-prose a,.cl-sec a{color:${C.chocolateBrown};font-weight:600}
 .cl-sec{margin-bottom:48px}
 .cl-tw{overflow-x:auto;border:1px solid ${C.lightMutedTeal};border-radius:12px;background:#fff;margin:12px 0}
@@ -241,13 +240,13 @@ select.cl-in{appearance:auto}
 .cl-pts li{background:${C.ivory};border:1px solid ${C.lightMutedTeal};border-radius:10px;padding:14px 16px;font-size:15px}
 .cl-pts b{color:${C.darkTeal}}
 .cl-faqs{margin-top:56px;max-width:860px}
-.cl-faqs h2{font-size:clamp(28px,2.6vw,34px);margin:0 0 6px;color:${C.inkBlack}}
+.cl-faqs h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;color:${C.inkBlack}}
 .cl-faq{border-bottom:1px solid ${C.almondSilk}}
 .cl-faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-size:17px;color:${C.inkBlack};position:relative}
 .cl-faq summary::-webkit-details-marker{display:none}
 .cl-faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400;color:${C.chocolateBrown}}
 .cl-faq[open] summary::after{content:"−"}
-.cl-faq p{margin:0 0 18px;font-size:16px;max-width:760px}
+.cl-faq p{margin:0 0 18px;font-size:16.5px;max-width:760px}
 .cl-more{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .cl-more a{display:block;text-decoration:none;color:${C.spaceIndigo};background:${C.ivory};border:1px solid ${C.lightMutedTeal};border-radius:12px;padding:18px 20px;transition:border-color .15s}
 .cl-more a:hover{border-color:${C.teal}}
@@ -255,7 +254,7 @@ select.cl-in{appearance:auto}
 .cl-more span{font-size:14.5px}
 .cl-cta{margin:64px 0 0;background:${C.inkBlack};color:${C.ivory};padding:44px 0}
 .cl-cta .cl-wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.cl-cta h2{margin:0 0 6px;font-size:clamp(28px,2.6vw,34px);color:${C.ivory}}
+.cl-cta h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,28px);color:${C.ivory}}
 .cl-cta p{margin:0;color:${C.lightMutedTeal};max-width:620px}
 .cl-cta .cl-btn{border-color:${C.vanillaCream};color:${C.vanillaCream}}
 .cl-cta .cl-btn:hover{background:${C.vanillaCream};color:${C.inkBlack}}
@@ -354,6 +353,24 @@ export default function ContainerLoadCalculatorPage() {
       const p = new URLSearchParams(window.location.search);
       const g = (k: string) => clean(p.get(k) ?? "");
       if (p.get("m") === "pallets") setMode("pallets");
+      // compact formats: c = L x W x H x qty x weight ; p = footprint x height x qty x tiers x weight ; s = custom L x W
+      const c = p.get("c");
+      if (c) {
+        const [a = "", b = "", h = "", q = "", w = ""] = c.split("x").map(clean);
+        setCL(a); setCW(b); setCH(h); setCQty(q); setCWt(w);
+      }
+      const pp = p.get("p");
+      if (pp) {
+        const [f0 = "", h = "", q = "", t = "", w = ""] = pp.split("x");
+        if (["GMA", "EUR", "ISO", "ASIA", "CUSTOM"].includes(f0)) setFp(f0);
+        setPH(clean(h)); setPQty(clean(q)); setPWt(clean(w));
+        if (["1", "2", "3"].includes(t)) setPTiers(t);
+      }
+      const s = p.get("s");
+      if (s) {
+        const [a = "", b = ""] = s.split("x").map(clean);
+        setPL(a); setPW(b);
+      }
       if (p.get("u") === "in") setLenUnit("in");
       if (p.get("w") === "lb") setWtUnit("lb");
       if (p.get("cl")) setCL(g("cl"));
@@ -379,12 +396,21 @@ export default function ContainerLoadCalculatorPage() {
 
   const shareUrl = useMemo(() => {
     if (typeof window === "undefined") return "";
-    const p = new URLSearchParams({
-      m: mode, u: lenUnit, w: wtUnit,
-      cl: cL, cw: cW, ch: cH, cq: cQty, cg: cWt,
-      fp, pl: pL, pw: pW, ph: pH, pq: pQty, pt: pTiers, pg: pWt,
-    });
-    return `${window.location.origin}${window.location.pathname}?${p.toString()}`;
+    // Compact link: only the active mode is written and defaults are left out.
+    const p = new URLSearchParams();
+    if (mode === "pallets") p.set("m", "pallets");
+    if (lenUnit !== "cm") p.set("u", lenUnit);
+    if (wtUnit !== "kg") p.set("w", wtUnit);
+    if (mode === "cartons") {
+      const cs = [cL, cW, cH, cQty, cWt].join("x");
+      if (cs !== "60x40x40x500x18") p.set("c", cs);
+    } else {
+      const ps = [fp, pH, pQty, pTiers, pWt].join("x");
+      if (ps !== "GMAx150x24x1x600") p.set("p", ps);
+      if (fp === "CUSTOM") p.set("s", `${pL}x${pW}`);
+    }
+    const qs = p.toString();
+    return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
   }, [mode, lenUnit, wtUnit, cL, cW, cH, cQty, cWt, fp, pL, pW, pH, pQty, pTiers, pWt]);
 
   useEffect(() => {

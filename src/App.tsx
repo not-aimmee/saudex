@@ -3,7 +3,7 @@ import SimpleLayout from "./assets/simple_layout";
 import Hero from "./components/Home";
 import DeferredSection from "./components/DeferredSection";
 import Cookies from "./components/cookies";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useParams } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { loadWebMcpRuntime } from "./webmcpRuntime";
 const Services = lazy(() => import("./components/Services"));
@@ -31,10 +31,13 @@ const Careers = lazy(() => import("./pages/careers"));
 const AboutUs = lazy(() => import("./pages/aboutUs"));
 const ContainerLoadCalculator = lazy(() => import("./pages/tools/container_load_calculator"));
 const ChargeableWeightCalculator = lazy(() => import("./pages/tools/chargeable_weight_calculator"));
+const AirportCodesPage = lazy(() => import("./pages/tools/airport_codes"));
+const CommodityGuidesPage = lazy(() => import("./pages/resources/commodity"));
+const CommodityGuidePage = lazy(() => import("./pages/resources/commodity_guide"));
 const Team = lazy(() => import("./pages/Team"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const BeOurPartner = lazy(() => import("./pages/BeOurPartner"));
-const ShippingGlossary = lazy(() => import("./pages/shipping_glossary"));
+const ShippingGlossary = lazy(() => import("./pages/resources/shipping_glossary"));
 const NfcCard = lazy(() => import("./pages/cards/nfcCard"));
 const Partnercontact = lazy(async () => {
   await loadWebMcpRuntime();
@@ -44,6 +47,11 @@ const Contact = lazy(async () => {
   await loadWebMcpRuntime();
   return import("./components/Contact");
 });
+
+function CommodityGuideRoute() {
+  const { slug } = useParams();
+  return <CommodityGuidePage slug={slug} />;
+}
 
 function App() {
   return (
@@ -108,6 +116,10 @@ function App() {
        <Route path="team" element={<Team/>} />
        <Route path="case-studies" element={<CaseStudies/>} />
        <Route path="careers" element={<Careers/>} />
+       <Route path="commodity">
+        <Route index element={<CommodityGuidesPage/>} />
+        <Route path=":slug" element={<CommodityGuideRoute/>} />
+       </Route>
        <Route path="shipping-glossary" element={<ShippingGlossary/>} />
        <Route path="shipping_glossary" element={<ShippingGlossary/>} />
        <Route path="glossary" element={<ShippingGlossary/>} />
@@ -115,6 +127,7 @@ function App() {
        <Route path="tools">
         <Route path="chargeable_weight_calculator" element={<ChargeableWeightCalculator/>} />
         <Route path="container_load_calculator" element={<ContainerLoadCalculator/>} />
+        <Route path="airport_codes" element={<AirportCodesPage/>} />
        </Route>
       </Route>
       <Route element={<SimpleLayout/>}>

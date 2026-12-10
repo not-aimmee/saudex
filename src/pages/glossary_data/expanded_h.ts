@@ -1,4 +1,4 @@
-import type { Article } from '../GlossaryDetail'
+import type { Article } from '../resources/GlossaryDetail'
 
 export const articles: Record<string, Article> = {
   "harmonized-system-code-hs-code": {

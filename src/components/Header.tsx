@@ -318,6 +318,13 @@ useEffect(() => {
                   className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
                 >
                   <Link
+                    to="/tools/airport_codes/"
+                    onClick={() => setNavbarToolsOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Airport Codes (IATA/TCAO)
+                  </Link>
+                  <Link
                     to="/tools/chargeable_weight_calculator/"
                     onClick={() => setNavbarToolsOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
@@ -356,6 +363,13 @@ useEffect(() => {
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     Shipping Glossary
+                  </Link>
+                  <Link
+                    to="/commodity/"
+                    onClick={() => setNavbarResourcesOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Commodity Shipping Guides
                   </Link>
                 </div>
               )}
@@ -414,6 +428,9 @@ className={`p-2 ${navText} transition-colors`}            >
   <div className="ml-4 flex flex-col space-y-2">
     <Link to="/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
        Shipping Glossary
+    </Link>
+     <Link to="/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+       Commodity Shipping Guides
     </Link>
   </div>
 )}
@@ -500,6 +517,13 @@ className={`p-2 ${navText} transition-colors`}            >
 </button>
 {drawerToolsOpen && (
   <div className="ml-4 flex flex-col space-y-2">
+    <Link
+      to="/tools/airport_codes/"
+      onClick={() => setIsMenuOpen(false)}
+      className="text-[#F5FBEF] font-generalsans text-left"
+    >
+      Airport Codes (IATA/TCAO)
+    </Link>
     <Link
       to="/tools/chargeable_weight_calculator/"
       onClick={() => setIsMenuOpen(false)}
