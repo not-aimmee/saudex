@@ -171,8 +171,7 @@ const FAQS: { q: string; a: string }[] = [
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 const css = `
-.cl-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.cl-root h1,.cl-root h2{font-family:"Sentient",serif;font-weight:400}
+.cl-root{background:${C.parchment};color:${C.spaceIndigo};font-family:inherit;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cl-root *{box-sizing:border-box}
 .cl-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cl-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -180,8 +179,8 @@ const css = `
 .cl-crumbs a{color:${C.lightMutedTeal};text-decoration:none}
 .cl-crumbs a:hover{text-decoration:underline}
 .cl-crumbs .sep{margin:0 8px;opacity:.6}
-.cl-h1{font-size:clamp(36px,4.4vw,48px);line-height:1.12;font-weight:400;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
-.cl-lede{font-size:18px;max-width:780px;margin:0;color:${C.lightMutedTeal}}
+.cl-h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:700;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
+.cl-lede{font-size:clamp(16px,2vw,19px);max-width:780px;margin:0;color:${C.lightMutedTeal}}
 .cl-lede a{color:${C.vanillaCream}}
 .cl-card{background:transparent;border:0;border-radius:0}
 .cl-calc{margin-top:48px;padding:0}
@@ -224,9 +223,9 @@ select.cl-in{appearance:auto}
 .cl-note{margin:18px 0 0;font-size:13px;color:${C.teal}}
 .cl-body{padding:56px 0 24px}
 .cl-prose{max-width:780px}
-.cl-prose h2,.cl-sec h2{font-size:clamp(28px,2.6vw,34px);line-height:1.2;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
+.cl-prose h2,.cl-sec h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
 .cl-prose h2:first-child,.cl-sec h2:first-child{margin-top:0}
-.cl-prose p,.cl-sec p{margin:0 0 14px;font-size:16px}
+.cl-prose p,.cl-sec p{margin:0 0 14px;font-size:17px}
 .cl-prose a,.cl-sec a{color:${C.chocolateBrown};font-weight:600}
 .cl-sec{margin-bottom:48px}
 .cl-tw{overflow-x:auto;border:1px solid ${C.lightMutedTeal};border-radius:12px;background:#fff;margin:12px 0}
@@ -241,13 +240,13 @@ select.cl-in{appearance:auto}
 .cl-pts li{background:${C.ivory};border:1px solid ${C.lightMutedTeal};border-radius:10px;padding:14px 16px;font-size:15px}
 .cl-pts b{color:${C.darkTeal}}
 .cl-faqs{margin-top:56px;max-width:860px}
-.cl-faqs h2{font-size:clamp(28px,2.6vw,34px);margin:0 0 6px;color:${C.inkBlack}}
+.cl-faqs h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;color:${C.inkBlack}}
 .cl-faq{border-bottom:1px solid ${C.almondSilk}}
 .cl-faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-size:17px;color:${C.inkBlack};position:relative}
 .cl-faq summary::-webkit-details-marker{display:none}
 .cl-faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400;color:${C.chocolateBrown}}
 .cl-faq[open] summary::after{content:"−"}
-.cl-faq p{margin:0 0 18px;font-size:16px;max-width:760px}
+.cl-faq p{margin:0 0 18px;font-size:16.5px;max-width:760px}
 .cl-more{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .cl-more a{display:block;text-decoration:none;color:${C.spaceIndigo};background:${C.ivory};border:1px solid ${C.lightMutedTeal};border-radius:12px;padding:18px 20px;transition:border-color .15s}
 .cl-more a:hover{border-color:${C.teal}}
@@ -255,7 +254,7 @@ select.cl-in{appearance:auto}
 .cl-more span{font-size:14.5px}
 .cl-cta{margin:64px 0 0;background:${C.inkBlack};color:${C.ivory};padding:44px 0}
 .cl-cta .cl-wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.cl-cta h2{margin:0 0 6px;font-size:clamp(28px,2.6vw,34px);color:${C.ivory}}
+.cl-cta h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,28px);color:${C.ivory}}
 .cl-cta p{margin:0;color:${C.lightMutedTeal};max-width:620px}
 .cl-cta .cl-btn{border-color:${C.vanillaCream};color:${C.vanillaCream}}
 .cl-cta .cl-btn:hover{background:${C.vanillaCream};color:${C.inkBlack}}
@@ -294,7 +293,7 @@ function Num(props: { label: string; value: string; onChange: (v: string) => voi
   return (
     <label className="cl-field">
       <span className="cl-lab">{props.label}</span>
-      <input className="cl-in" inputMode={props.int ? "numeric" : "decimal"} value={props.value}
+      <input className="cl-in" name={props.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")} id={props.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")} inputMode={props.int ? "numeric" : "decimal"} value={props.value}
         onChange={(e) => props.onChange(props.int ? e.target.value.replace(/[^0-9]/g, "") : e.target.value)} />
     </label>
   );
@@ -549,7 +548,7 @@ export default function ContainerLoadCalculatorPage() {
             <div className="cl-inputs">
               <label className="cl-field">
                 <span className="cl-lab">Pallet footprint</span>
-                <select className="cl-in" value={fp} onChange={(e) => setFp(e.target.value)}>
+                <select className="cl-in" name="pallet-footprint" id="pallet-footprint" value={fp} onChange={(e) => setFp(e.target.value)}>
                   {PALLETS.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
                   <option value="CUSTOM">Custom size</option>
                 </select>
@@ -563,7 +562,7 @@ export default function ContainerLoadCalculatorPage() {
               <Num label={`Loaded height incl. pallet (${lbl})`} value={pH} onChange={(v) => setPH(clean(v))} />
               <label className="cl-field">
                 <span className="cl-lab">Tiers (stacked high)</span>
-                <select className="cl-in" value={pTiers} onChange={(e) => setPTiers(e.target.value)}>
+                <select className="cl-in" name="tiers" id="tiers" value={pTiers} onChange={(e) => setPTiers(e.target.value)}>
                   <option value="1">1 (single stacked)</option>
                   <option value="2">2 (double stacked)</option>
                   <option value="3">3</option>

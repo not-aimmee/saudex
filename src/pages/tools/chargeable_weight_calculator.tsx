@@ -102,8 +102,7 @@ const TERMS: [string, string][] = [
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 const css = `
-.cw-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.cw-root h1,.cw-root h2{font-family:"Sentient",serif;font-weight:400}
+.cw-root{background:${C.parchment};color:${C.spaceIndigo};font-family:inherit;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cw-root *{box-sizing:border-box}
 .cw-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cw-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -111,8 +110,8 @@ const css = `
 .cw-crumbs a{color:${C.lightMutedTeal};text-decoration:none}
 .cw-crumbs a:hover{text-decoration:underline}
 .cw-crumbs span.sep{margin:0 8px;opacity:.6}
-.cw-h1{font-size:clamp(36px,4.4vw,48px);line-height:1.12;font-weight:400;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
-.cw-lede{font-size:18px;max-width:760px;margin:0;color:${C.lightMutedTeal}}
+.cw-h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:700;margin:0 0 16px;max-width:860px;letter-spacing:-.015em;color:${C.ivory}}
+.cw-lede{font-size:clamp(16px,2vw,19px);max-width:760px;margin:0;color:${C.lightMutedTeal}}
 .cw-card{background:transparent;border:0;border-radius:0}
 .cw-calc{margin-top:48px;padding:0}
 .cw-opts{display:flex;flex-wrap:wrap;gap:18px 28px;margin-bottom:22px}
@@ -161,9 +160,9 @@ const css = `
 .cw-note{margin:18px 0 0;font-size:13px;color:${C.teal}}
 .cw-body{padding:56px 0 24px}
 .cw-prose{max-width:780px}
-.cw-prose h2{font-size:clamp(28px,2.6vw,34px);line-height:1.2;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
+.cw-prose h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:44px 0 12px;color:${C.inkBlack};letter-spacing:-.01em}
 .cw-prose h2:first-child{margin-top:0}
-.cw-prose p{margin:0 0 14px;font-size:16px}
+.cw-prose p{margin:0 0 14px;font-size:17px}
 .cw-prose a{color:${C.chocolateBrown};font-weight:600}
 .cw-callout{margin:18px 0;padding:16px 20px;border-left:4px solid ${C.teal};background:${C.ivory};border-radius:0 10px 10px 0;font-size:16px}
 .cw-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
@@ -171,13 +170,13 @@ const css = `
 .cw-term b{display:block;color:${C.darkTeal};margin-bottom:4px;font-size:15px}
 .cw-term span{font-size:14px;line-height:1.5;display:block}
 .cw-faqs{margin-top:56px;max-width:860px}
-.cw-faqs h2{font-size:clamp(28px,2.6vw,34px);margin:0 0 6px;color:${C.inkBlack}}
+.cw-faqs h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;color:${C.inkBlack}}
 .cw-faq{border-bottom:1px solid ${C.almondSilk}}
 .cw-faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-size:17px;color:${C.inkBlack};position:relative}
 .cw-faq summary::-webkit-details-marker{display:none}
 .cw-faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400;color:${C.chocolateBrown};transition:transform .2s}
 .cw-faq[open] summary::after{content:"−"}
-.cw-faq p{margin:0 0 18px;font-size:16px;max-width:760px}
+.cw-faq p{margin:0 0 18px;font-size:16.5px;max-width:760px}
 .cw-more{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .cw-more a{display:block;text-decoration:none;color:${C.spaceIndigo};background:${C.ivory};border:1px solid ${C.lightMutedTeal};border-radius:12px;padding:18px 20px;transition:border-color .15s,transform .15s}
 .cw-more a:hover{border-color:${C.teal}}
@@ -185,7 +184,7 @@ const css = `
 .cw-more span{font-size:14.5px}
 .cw-cta{margin:64px 0 0;background:${C.inkBlack};color:${C.ivory};padding:44px 0}
 .cw-cta .cw-wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.cw-cta h2{margin:0 0 6px;font-size:clamp(28px,2.6vw,34px);color:${C.ivory}}
+.cw-cta h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,28px);color:${C.ivory}}
 .cw-cta p{margin:0;color:${C.lightMutedTeal};max-width:620px}
 .cw-cta .cw-btn{border-color:${C.vanillaCream};color:${C.vanillaCream};text-decoration:none;display:inline-block}
 .cw-cta .cw-btn:hover{background:${C.vanillaCream};color:${C.inkBlack}}
@@ -456,18 +455,18 @@ export default function ChargeableWeightCalculatorPage() {
               ).map(([k, lab]) => (
                 <label className="cw-cell" key={k}>
                   <span className="m">{lab}</span>
-                  <input className="cw-in" inputMode="decimal" aria-label={`${lab}, size ${i + 1}`} value={r[k]}
+                  <input className="cw-in" name={`${k}-${r.id}`} id={`${k}-${r.id}`} inputMode="decimal" aria-label={`${lab}, size ${i + 1}`} value={r[k]}
                     onChange={(e) => setCell(r.id, k, e.target.value)} />
                 </label>
               ))}
               <label className="cw-cell">
                 <span className="m">Pieces</span>
-                <input className="cw-in" inputMode="numeric" aria-label={`Pieces, size ${i + 1}`} value={r.pcs}
+                <input className="cw-in" name={`pcs-${r.id}`} id={`pcs-${r.id}`} inputMode="numeric" aria-label={`Pieces, size ${i + 1}`} value={r.pcs}
                   onChange={(e) => setCell(r.id, "pcs", e.target.value.replace(/\./g, ""))} />
               </label>
               <label className="cw-cell wide">
                 <span className="m">Gross weight / piece ({wtLab})</span>
-                <input className="cw-in" inputMode="decimal" aria-label={`Gross weight per piece, size ${i + 1}`} value={r.wt}
+                <input className="cw-in" name={`wt-${r.id}`} id={`wt-${r.id}`} inputMode="decimal" aria-label={`Gross weight per piece, size ${i + 1}`} value={r.wt}
                   onChange={(e) => setCell(r.id, "wt", e.target.value)} />
               </label>
               <div className="cw-cell">
