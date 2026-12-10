@@ -29,6 +29,8 @@ const TermsOfService = lazy(() => import("./pages/terms_of_service"));
 const Freight = lazy(() => import("./pages/services/freight"));
 const Careers = lazy(() => import("./pages/careers"));
 const AboutUs = lazy(() => import("./pages/aboutUs"));
+const ContainerLoadCalculator = lazy(() => import("./pages/tools/container_load_calculator"));
+const ChargeableWeightCalculator = lazy(() => import("./pages/tools/chargeable_weight_calculator"));
 const Team = lazy(() => import("./pages/Team"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const BeOurPartner = lazy(() => import("./pages/BeOurPartner"));
@@ -110,7 +112,10 @@ function App() {
        <Route path="shipping_glossary" element={<ShippingGlossary/>} />
        <Route path="glossary" element={<ShippingGlossary/>} />
        <Route path="glossary/:slug" element={<ShippingGlossary/>} />
-       
+       <Route path="tools">
+        <Route path="chargeable_weight_calculator" element={<ChargeableWeightCalculator/>} />
+        <Route path="container_load_calculator" element={<ContainerLoadCalculator/>} />
+       </Route>
       </Route>
       <Route element={<SimpleLayout/>}>
        <Route path="privacy_policy" element ={<PrivacyPolicy/>} />

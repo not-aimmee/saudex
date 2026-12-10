@@ -1012,4 +1012,157 @@ export const articles: Record<string, Article> = {
       "Trade Finance"
     ]
   },
+  "outbound-logistics": {
+    "eyebrow": "Freight glossary",
+    "title": "Outbound Logistics: Meaning, Process, Order Fulfilment, Delivery Options, Costs and KPIs | Saudex Global",
+    "metaDescription": "Outbound logistics covers delivering finished goods from a company to its customers. Learn the steps from order to delivery, packing and shipping, carrier selection, export documents, delivery options, costs, KPIs such as OTIF and how to improve outbound performance.",
+    "summary": "Outbound logistics is the process of storing, shipping and delivering finished products from a business to its customers.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Outbound Logistics?",
+        "paragraphs": [
+          "It starts when a customer places an order and ends when the goods are delivered. It includes order processing, picking, packing, transport, customs clearance for export, delivery and returns. Outbound logistics directly affects customer satisfaction, so speed, accuracy and reliability are important."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Outbound Logistics works",
+        "subsections": [
+          {
+            "title": "Typical process",
+            "steps": [
+              "Order receipt and processing: the order is checked, confirmed and sent to the warehouse.",
+              "Inventory allocation: stock is reserved for the order.",
+              "Picking: items are collected from storage.",
+              "Packing: goods are packed securely and labelled.",
+              "Documentation: invoices, packing lists and export documents are prepared.",
+              "Dispatch and transport: goods are handed to a carrier or delivered by the company's fleet.",
+              "Delivery: goods reach the customer, with a proof of delivery.",
+              "After-sales and returns: returns, claims and customer service."
+            ]
+          },
+          {
+            "title": "Delivery options",
+            "bullets": [
+              "Parcel and courier: for small shipments.",
+              "LTL and FTL trucking: for pallets and larger loads.",
+              "Ocean and air freight: for international shipments.",
+              "Direct delivery to customers or retailers",
+              "Click-and-collect and pickup points Choose based on speed, cost, size and customer expectations."
+            ]
+          },
+          {
+            "title": "Export considerations",
+            "bullets": [
+              "Incoterms and who arranges transport",
+              "Export declarations and licences",
+              "Customs documents and certificates",
+              "Duties and taxes at destination",
+              "Packaging, labelling and marks suitable for international transport",
+              "Insurance"
+            ]
+          },
+          {
+            "title": "Costs",
+            "bullets": [
+              "Warehouse picking and packing",
+              "Packaging materials",
+              "Freight and delivery",
+              "Insurance",
+              "Export clearance and documentation",
+              "Returns and claims"
+            ]
+          },
+          {
+            "title": "KPIs for outbound logistics",
+            "bullets": [
+              "On-time in full (OTIF): share of orders delivered on time and complete.",
+              "Order accuracy: orders picked and shipped correctly.",
+              "Order cycle time: from order to dispatch or delivery.",
+              "Cost per order or per unit shipped.",
+              "Damage and claims rate.",
+              "Return rate.",
+              "Customer satisfaction."
+            ]
+          },
+          {
+            "title": "How to improve outbound logistics",
+            "steps": [
+              "Keep accurate inventory records to avoid backorders.",
+              "Streamline picking and packing processes.",
+              "Use reliable carriers and compare rates regularly.",
+              "Provide tracking and proactive updates.",
+              "Prepare export documents in advance.",
+              "Review returns and complaints to find root causes.",
+              "Consider regional warehouses for faster delivery."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Companies exporting from Singapore, Malaysia, India and the Gulf need to coordinate export customs, carriers and destination clearance. Local delivery options and customer expectations differ by market."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Outbound Logistics matters",
+        "paragraphs": [
+          "It is how customers experience your service. Reliable outbound logistics supports growth and repeat business."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Outbound Logistics example",
+        "paragraphs": [
+          "A manufacturer receives an export order, picks and packs the goods, files an export declaration, books freight and tracks the shipment to the customer's warehouse."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Moves finished goods to customers.",
+          "Includes picking, packing, transport and delivery.",
+          "Export adds customs, Incoterms and documents.",
+          "Track OTIF, accuracy and cost.",
+          "Communication and tracking matter.",
+          "Opposite of inbound logistics."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is outbound logistics?",
+        "answer": "Moving finished goods to customers."
+      },
+      {
+        "question": "What is OTIF?",
+        "answer": "On time, in full delivery performance."
+      },
+      {
+        "question": "How does outbound differ from inbound?",
+        "answer": "Outbound sends goods to customers; inbound receives from suppliers."
+      },
+      {
+        "question": "Does outbound logistics include returns?",
+        "answer": "Returns are usually handled as reverse logistics."
+      },
+      {
+        "question": "How can I reduce outbound cost?",
+        "answer": "Compare carriers, consolidate and optimise packing."
+      }
+    ],
+    "cta": "Exporting from Singapore, Malaysia or India? Contact Saudex Global for freight, documentation and delivery support.",
+    "related": [
+      "Inbound Logistics",
+      "Fulfilment",
+      "Reverse Logistics",
+      "Export Declaration",
+      "First-Mile and Last-Mile Delivery",
+      "Warehousing"
+    ]
+  },
 }

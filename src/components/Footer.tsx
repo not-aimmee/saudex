@@ -54,6 +54,8 @@ export default function Footer() {
     { label: 'About Us', to: '/about-us/' },
     { label: 'Careers', to: '/careers/' },
     { label: 'Be Our Partner', to: '/be-our-partner/' },
+    { label: 'Resources', to:'/shipping-glossary/'},
+    { label: 'Tools', to:'/tools/chargeable_weight_calculator/'},
   ];
 
   const locations = ['Singapore','Malaysia', 'Saudi Arabia', 'United Arab Emirates' ];

@@ -1124,4 +1124,439 @@ export const articles: Record<string, Article> = {
       "Trade Finance"
     ]
   },
+  "estimated-time-of-arrival-eta": {
+    "eyebrow": "Freight glossary",
+    "title": "ETA (Estimated Time of Arrival) in Shipping: ETA vs ATA, Why ETAs Change and How to Plan Around Them | Saudex Global",
+    "metaDescription": "ETA is the expected date and time a vessel, flight or truck will arrive. Learn ETA vs ATA, ETB and related terms, why ETAs change, how ETA affects customs filing, free time, trucking and warehouse plans, and how to plan around schedule changes.",
+    "summary": "Estimated Time of Arrival (ETA) is the expected date and time when a vessel, aircraft or vehicle will arrive at its destination.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is ETA?",
+        "paragraphs": [
+          "An ETA is a forecast, not a guarantee. Carriers calculate it from the schedule, current position, speed, weather and port conditions, and they update it as circumstances change. Shippers and consignees use ETA to plan clearance, trucking and warehouse receiving."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How ETA works",
+        "subsections": [
+          {
+            "title": "Related terms",
+            "bullets": [
+              "ETA: estimated time of arrival.",
+              "ATA: actual time of arrival.",
+              "ETD and ATD: estimated and actual time of departure.",
+              "ETB: estimated time of berthing, when the vessel is expected to dock.",
+              "ETS: estimated time of sailing.",
+              "Discharge date: when containers are unloaded, which often starts free time."
+            ]
+          },
+          {
+            "title": "Why ETAs change",
+            "bullets": [
+              "Weather and sea conditions",
+              "Port congestion and berth availability",
+              "Earlier delays on the voyage",
+              "Schedule adjustments or blank sailings",
+              "Vessel breakdowns or diversions",
+              "Customs, labour or security disruptions",
+              "For air freight: flight delays and cargo offloading"
+            ]
+          },
+          {
+            "title": "What ETA affects",
+            "bullets": [
+              "Customs filings and pre-clearance: many countries expect data before arrival.",
+              "Free time and demurrage: usually start from discharge, not ETA.",
+              "Trucking and appointments: need to match the actual arrival and release.",
+              "Warehouse receiving and labour planning.",
+              "Customer promises and production schedules."
+            ]
+          },
+          {
+            "title": "Step by step: using ETA in planning",
+            "steps": [
+              "Take the ETA from the booking and update it from tracking.",
+              "Prepare customs documents and permits before the ETA.",
+              "Pay charges and obtain the delivery order as soon as possible.",
+              "Book trucking after confirming the discharge date.",
+              "Add buffer days for delays, especially in busy seasons.",
+              "Monitor ETA changes and inform stakeholders early."
+            ]
+          },
+          {
+            "title": "Tips for importers",
+            "bullets": [
+              "Do not rely on the original schedule; check updates regularly.",
+              "Ask your forwarder for the latest ETA and discharge forecast.",
+              "Build buffer into customer commitments.",
+              "Watch for ETA changes that affect letter of credit dates or customs deadlines."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "On routes to and from Singapore, Malaysia, the Gulf and India, transhipment and port congestion can move ETAs significantly. Keep in touch with your forwarder, who can verify with the carrier and agents."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why ETA matters",
+        "paragraphs": [
+          "It drives many decisions, but it is only an estimate. Understanding its limits protects you from missed deadlines and extra charges."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "ETA example",
+        "paragraphs": [
+          "A vessel's ETA at the destination port is 10 March. Heavy congestion delays it, and the ETA is updated to 13 March. The consignee adjusts its trucking and warehouse plans."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Expected arrival time, not a guarantee.",
+          "ATA is the actual arrival.",
+          "ETAs change with weather, congestion and delays.",
+          "Free time usually starts at discharge.",
+          "Plan with buffers and monitor updates.",
+          "Prepare documents before arrival."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does ETA mean in shipping?",
+        "answer": "Estimated time of arrival."
+      },
+      {
+        "question": "What is the difference between ETA and ATA?",
+        "answer": "ETA is expected; ATA is actual."
+      },
+      {
+        "question": "Why does the ETA keep changing?",
+        "answer": "Because of delays, congestion and schedule changes."
+      },
+      {
+        "question": "Does ETA start free time?",
+        "answer": "Usually free time starts at discharge."
+      },
+      {
+        "question": "How accurate are ETAs?",
+        "answer": "They are estimates and can move, especially on long routes."
+      }
+    ],
+    "cta": "Want reliable ETAs and proactive updates? Contact Saudex Global for tracking and planning support.",
+    "related": [
+      "Estimated Time of Departure (ETD)",
+      "Transit Time",
+      "Tracking and Tracing",
+      "Arrival Notice",
+      "Free Time",
+      "Port Congestion"
+    ]
+  },
+  "estimated-time-of-departure-etd": {
+    "eyebrow": "Freight glossary",
+    "title": "ETD (Estimated Time of Departure) in Shipping: ETD vs ATD, Cut-Offs and Why Departures Change | Saudex Global",
+    "metaDescription": "ETD is the expected date and time a vessel, flight or truck will leave its origin. Learn ETD vs ATD and ETS, how ETD relates to cargo cut-offs, VGM and document deadlines, why departures change and how to plan production and delivery around ETD.",
+    "summary": "Estimated Time of Departure (ETD) is the expected date and time at which a vessel, aircraft or vehicle will leave its origin.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is ETD?",
+        "paragraphs": [
+          "ETD helps shippers plan when to deliver cargo and complete documents. Carriers publish ETDs in schedules and booking confirmations, and they update them when conditions change. It is an estimate until the actual departure (ATD) occurs."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How ETD works",
+        "subsections": [
+          {
+            "title": "ETD and cut-offs",
+            "paragraphs": [
+              "Cut-off times are set relative to the ETD. Typical cut-offs include:",
+              "Cut-offs can be earlier for dangerous goods, reefers and special cargo."
+            ],
+            "bullets": [
+              "Cargo cut-off: when the container must be gated in at the terminal.",
+              "VGM cut-off: deadline for verified gross mass.",
+              "Shipping instruction (SI) cut-off: deadline for B/L data.",
+              "Customs cut-off: deadline for export clearance, where relevant."
+            ]
+          },
+          {
+            "title": "Why ETDs change",
+            "bullets": [
+              "Delays on the previous voyage or at the previous port",
+              "Port congestion and berth waiting",
+              "Weather",
+              "Vessel operational problems",
+              "Carrier schedule changes or blank sailings",
+              "Cargo and loading delays"
+            ]
+          },
+          {
+            "title": "Related terms",
+            "bullets": [
+              "ETD: estimated time of departure.",
+              "ATD: actual time of departure.",
+              "ETS: estimated time of sailing, often used interchangeably with ETD.",
+              "ETA: estimated time of arrival."
+            ]
+          },
+          {
+            "title": "Step by step: working around ETD",
+            "steps": [
+              "Get the ETD and all cut-offs from the booking confirmation.",
+              "Plan production, packing and trucking to meet cargo cut-offs with margin.",
+              "Prepare export clearance, VGM and shipping instructions early.",
+              "Monitor ETD changes, and re-check cut-offs when ETD changes.",
+              "Inform your buyer of any shift in shipment date, especially under L/C.",
+              "If a vessel is delayed or blanked, discuss options with the carrier."
+            ]
+          },
+          {
+            "title": "Planning tips",
+            "bullets": [
+              "Do not plan to deliver on the last day of the cut-off.",
+              "Allow for trucking delays and terminal queues.",
+              "Check whether the terminal has special hours on weekends and holidays.",
+              "For letters of credit, ensure the expected shipment date falls within the allowed period, with buffer for delays."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "At busy hubs in Singapore, Malaysia, the Gulf and India, terminals can face queues near cut-off. Early gate-in reduces risk, but it may start storage charges, so check terms."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why ETD matters",
+        "paragraphs": [
+          "It sets the timeline for the entire export process. Missing cut-offs or ignoring changes can lead to rolled cargo and missed delivery dates."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "ETD example",
+        "paragraphs": [
+          "A shipper receives a booking with an ETD of 15 March and a cargo cut-off on 12 March. It plans to gate in on 11 March to leave a safety margin."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Expected departure time, not guaranteed.",
+          "ATD is the actual departure.",
+          "Cut-offs depend on the ETD.",
+          "ETDs can change with delays and schedule updates.",
+          "Plan with buffer and monitor changes.",
+          "Keep buyers informed, especially with L/Cs."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does ETD mean?",
+        "answer": "Estimated time of departure."
+      },
+      {
+        "question": "What is the difference between ETD and ATD?",
+        "answer": "ETD is expected; ATD is actual."
+      },
+      {
+        "question": "Is ETD the same as the cut-off?",
+        "answer": "No. Cut-offs come before ETD."
+      },
+      {
+        "question": "Why did my ETD change?",
+        "answer": "Because of delays, congestion or schedule changes."
+      },
+      {
+        "question": "What if the ETD moves after I gate in?",
+        "answer": "Ask the carrier about the new schedule and any storage charges."
+      }
+    ],
+    "cta": "Want help planning export timelines and meeting cut-offs? Contact Saudex Global.",
+    "related": [
+      "Estimated Time of Arrival (ETA)",
+      "Cargo Cut-Off",
+      "Booking Confirmation",
+      "Rollover",
+      "Shut Out",
+      "Verified Gross Mass (VGM)"
+    ]
+  },
+  "electronic-data-interchange-edi": {
+    "eyebrow": "Freight glossary",
+    "title": "EDI (Electronic Data Interchange) in Logistics: EDIFACT Messages, VERMAS, CODECO, IFTMIN and EDI vs API | Saudex Global",
+    "metaDescription": "EDI is the structured electronic exchange of business documents between systems. Learn how EDI works in shipping and customs, common logistics messages such as IFTMIN, IFTSTA, CODECO and VERMAS, EDIFACT vs X12, benefits, implementation and EDI vs API.",
+    "summary": "Electronic Data Interchange (EDI) is the structured electronic exchange of business documents between computer systems.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is EDI?",
+        "paragraphs": [
+          "EDI replaces paper and email with standard messages that systems can read automatically. In logistics, EDI is used for bookings, shipping instructions, bills of lading, status updates, customs declarations and invoices. It reduces manual data entry, errors and delays."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How EDI works",
+        "subsections": [
+          {
+            "title": "EDI standards",
+            "bullets": [
+              "UN/EDIFACT: an international standard widely used in shipping and customs.",
+              "ANSI X12: used mainly in North America.",
+              "XML and API-based formats: newer approaches, often used alongside or instead of traditional EDI."
+            ]
+          },
+          {
+            "title": "Common EDIFACT messages in logistics",
+            "bullets": [
+              "IFTMBF or IFTMIN: booking or transport instruction messages.",
+              "IFTMCS: transport instruction contract status.",
+              "IFTSTA: transport status messages, such as tracking events.",
+              "COPARN: container announcement or release order.",
+              "COARRI: container discharge and loading report.",
+              "CODECO: container gate-in and gate-out report.",
+              "BAPLIE: vessel stowage plan.",
+              "VERMAS: verified gross mass message.",
+              "CUSCAR: customs cargo report or manifest.",
+              "CUSDEC: customs declaration.",
+              "INVOIC: commercial invoice."
+            ]
+          },
+          {
+            "title": "Step by step: how EDI exchange works",
+            "steps": [
+              "Partners agree on message types, formats and data content.",
+              "They connect systems directly or through a network, value-added network or platform.",
+              "The sender's system creates a standard message from its data.",
+              "The message is sent securely and received by the partner's system.",
+              "The receiving system validates and processes the message automatically.",
+              "Acknowledgements confirm receipt or flag errors."
+            ]
+          },
+          {
+            "title": "Benefits",
+            "bullets": [
+              "Faster processing and fewer manual tasks",
+              "Higher accuracy and fewer re-keying errors",
+              "Real-time or near real-time updates",
+              "Lower cost and paper use",
+              "Better visibility and planning",
+              "Support for customs and regulatory requirements"
+            ]
+          },
+          {
+            "title": "EDI vs API",
+            "bullets": [
+              "EDI: batch-based or message-based, widely established, structured with strict standards.",
+              "API: real-time, flexible and web-based, often easier to integrate with modern systems."
+            ],
+            "paragraphs": [
+              "Many companies use both, depending on partner capability."
+            ]
+          },
+          {
+            "title": "Implementation tips",
+            "steps": [
+              "Identify which documents and partners to connect.",
+              "Choose standards and message versions with your partners.",
+              "Map your internal data to the messages.",
+              "Test with partners before going live.",
+              "Monitor errors and exceptions.",
+              "Keep documentation and update when requirements change."
+            ]
+          },
+          {
+            "title": "Common challenges",
+            "bullets": [
+              "Different versions and interpretations of standards",
+              "Data quality issues",
+              "Cost and complexity of integration for smaller companies",
+              "Dependence on partners' readiness",
+              "Security and data protection"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Customs and port systems in Singapore, Malaysia, the Gulf and India use electronic messaging to receive manifests and declarations. Carriers and large shippers use EDI or APIs for bookings and status updates. Smaller businesses often access these through forwarders or platforms."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why EDI matters",
+        "paragraphs": [
+          "It makes modern logistics possible at scale. Accurate, timely data reduces delays and cost."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "EDI example",
+        "paragraphs": [
+          "A shipper's system sends a booking message to a carrier. The carrier responds with a confirmation and later sends status messages about gate-in, loading and discharge."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Structured electronic exchange of business documents.",
+          "Standards include EDIFACT and X12.",
+          "Common messages cover bookings, status, gate events and VGM.",
+          "Reduces errors and speeds processing.",
+          "Works alongside APIs.",
+          "Requires agreement and testing with partners."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is EDI?",
+        "answer": "Electronic exchange of standard business documents between systems."
+      },
+      {
+        "question": "What is VERMAS?",
+        "answer": "The EDI message used to send verified gross mass."
+      },
+      {
+        "question": "What is the difference between EDI and API?",
+        "answer": "EDI is standardised message exchange; APIs are flexible web interfaces."
+      },
+      {
+        "question": "Do small businesses need EDI?",
+        "answer": "Often through a forwarder or platform rather than direct integration."
+      },
+      {
+        "question": "Which standard should I use?",
+        "answer": "The one your partners support, often EDIFACT in shipping."
+      }
+    ],
+    "cta": "Want a forwarder that handles electronic bookings, tracking and customs data smoothly? Contact Saudex Global.",
+    "related": [
+      "Tracking and Tracing",
+      "Supply Chain Visibility",
+      "Verified Gross Mass (VGM)",
+      "Manifest",
+      "Gate-In and Gate-Out",
+      "National Single Window"
+    ]
+  },
 }

@@ -3144,4 +3144,162 @@ export const articles: Record<string, Article> = {
       "Drayage"
     ]
   },
+  "drop-shipping": {
+    "eyebrow": "Freight glossary",
+    "title": "Drop Shipping: How It Works, Cross-Border Duties and Taxes, Risks, Supplier Selection and Logistics for Sellers | Saudex Global",
+    "metaDescription": "Drop shipping is a model where the seller does not hold stock and the supplier ships orders directly to the customer. Learn how it works, the pros and cons, cross-border customs, duty and tax issues, delivery times, returns and how to choose reliable suppliers.",
+    "summary": "Drop shipping is a retail model in which the seller does not hold stock; the supplier ships orders directly to the customer.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Drop Shipping?",
+        "paragraphs": [
+          "The seller markets the product and takes the customer's order and payment. It then places the order with a supplier, who packs and ships the goods straight to the buyer. The seller never handles the goods. This reduces the need for inventory and warehouse space, but it also reduces control over quality, delivery time and customer experience."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Drop Shipping works",
+        "subsections": [
+          {
+            "title": "Step by step",
+            "steps": [
+              "The seller lists products from a supplier on its website or marketplace.",
+              "A customer places an order and pays the seller.",
+              "The seller sends the order details to the supplier and pays the supplier's price.",
+              "The supplier packs the goods and ships them to the customer, often in neutral or branded packaging.",
+              "The customer receives the goods, and tracking information is shared.",
+              "Returns, refunds and customer service are handled by the seller, often with the supplier's help."
+            ]
+          },
+          {
+            "title": "Benefits",
+            "bullets": [
+              "Low upfront investment and no inventory risk",
+              "Wide product range without storing goods",
+              "Easy to test products and markets",
+              "Flexible location"
+            ]
+          },
+          {
+            "title": "Challenges",
+            "bullets": [
+              "Lower margins: competition and supplier pricing",
+              "Long or inconsistent delivery times, especially cross-border",
+              "Quality control: you rely on the supplier to pick, pack and ship correctly",
+              "Stock availability: items may sell out without notice",
+              "Returns and refunds: can be complex and costly",
+              "Customer service: the seller is accountable for problems"
+            ]
+          },
+          {
+            "title": "Cross-border customs, duty and tax",
+            "paragraphs": [
+              "When the supplier ships internationally to the customer, customs rules apply to each parcel.",
+              "Be clear on who pays duties and taxes, and say so at checkout to avoid surprises for customers."
+            ],
+            "bullets": [
+              "Duty and tax: the buyer may have to pay import duty and VAT, GST or sales tax, or the seller may need to prepay them under delivered-duty-paid arrangements.",
+              "Low-value rules: many countries have changed or ended duty-free thresholds for low-value parcels, so costs and requirements have increased in recent years.",
+              "Registration: overseas sellers may need to register for tax in the destination country, depending on sales levels and local rules.",
+              "Accurate declarations: invoices and descriptions must be correct, with proper HS codes where required.",
+              "Restricted goods: check import restrictions and product standards."
+            ]
+          },
+          {
+            "title": "How to choose a supplier",
+            "steps": [
+              "Verify the supplier's business registration and track record.",
+              "Order samples and test delivery times and packaging.",
+              "Check stock levels, order cut-off times and shipping options.",
+              "Agree on quality standards, returns handling and communication.",
+              "Ask about tracking, packaging, branding and invoices.",
+              "Start with a few products and review performance."
+            ]
+          },
+          {
+            "title": "Logistics options",
+            "bullets": [
+              "Supplier ships directly: the standard model.",
+              "Pre-shipping stock to a local warehouse or fulfilment centre: faster delivery and easier duty management, but needs inventory.",
+              "Using a forwarder or consolidator: combining supplier shipments to reduce cost and improve tracking."
+            ]
+          },
+          {
+            "title": "Common mistakes",
+            "bullets": [
+              "Not understanding duty and tax implications",
+              "Promising delivery times the supplier cannot meet",
+              "Using unreliable suppliers",
+              "Not having clear return policies",
+              "Ignoring product safety and labelling rules"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Cross-border drop shipping to and from Singapore, Malaysia, the Gulf, India, Europe and the US is affected by differing parcel rules and consumer protection laws. Check each destination's customs, tax and consumer rules before you promise delivery times and prices."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Drop Shipping matters",
+        "paragraphs": [
+          "It lowers the barrier to starting an online business, but it requires strong supplier management and customs knowledge when selling across borders."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Drop Shipping example",
+        "paragraphs": [
+          "A seller in Singapore sells gadgets online. When a customer in the Gulf orders, the seller sends the order to a supplier in Asia, who ships it directly to the customer with tracking."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "The supplier ships directly to the customer.",
+          "Low inventory risk but less control.",
+          "Cross-border duty and tax rules matter.",
+          "Choose and test suppliers carefully.",
+          "Be clear on delivery times and returns.",
+          "Consider local stock for faster delivery."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is drop shipping?",
+        "answer": "A model where the supplier ships orders directly to the customer."
+      },
+      {
+        "question": "Who pays customs duty?",
+        "answer": "The buyer or the seller, depending on the terms; state it clearly."
+      },
+      {
+        "question": "Is drop shipping profitable?",
+        "answer": "Margins can be small, so costs and returns matter."
+      },
+      {
+        "question": "Can I drop ship across borders?",
+        "answer": "Yes, but customs and tax rules apply."
+      },
+      {
+        "question": "How do I find reliable suppliers?",
+        "answer": "Verify, sample and test before scaling."
+      }
+    ],
+    "cta": "Selling online across Asia and the Gulf and need dependable fulfilment and delivery? Contact Saudex Global.",
+    "related": [
+      "Fulfilment",
+      "De Minimis",
+      "Courier Shipping",
+      "First-Mile and Last-Mile Delivery",
+      "Delivered Duty Paid (DDP)",
+      "Reverse Logistics"
+    ]
+  },
 }

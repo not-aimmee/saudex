@@ -1958,4 +1958,305 @@ export const articles: Record<string, Article> = {
       "Wharfage"
     ]
   },
+  "tracking-and-tracing": {
+    "eyebrow": "Freight glossary",
+    "title": "Tracking and Tracing Shipments: Container Numbers, B/L and AWB Tracking, Why Status Updates Lag and How to Track Cargo | Saudex Global",
+    "metaDescription": "Tracking follows a shipment's current location; tracing reviews its history. Learn how to track a container, bill of lading or air waybill, how a container number is structured, where tracking data comes from, why updates lag and how to use alerts.",
+    "summary": "Tracking is monitoring the current location and status of a shipment, while tracing is reviewing its past movements and events.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What are Tracking and Tracing?",
+        "paragraphs": [
+          "Tracking answers \"where is my cargo now?\" Tracing answers \"where has it been and what happened?\" Shippers, consignees and forwarders use both to plan deliveries, manage delays and handle claims. They rely on identifiers such as a booking number, bill of lading number, container number or air waybill number."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Tracking and Tracing work",
+        "subsections": [
+          {
+            "title": "Common identifiers",
+            "bullets": [
+              "Container number: an ISO 6346 code with four letters (three-letter owner code plus the letter U), six digits and a check digit, for example ABCU 123456 7.",
+              "Bill of lading number: issued by the carrier or forwarder.",
+              "Booking number: reference for the reservation.",
+              "Air waybill number: an 11-digit number, starting with the airline prefix.",
+              "Vessel name and voyage number: identify the ship and voyage.",
+              "Truck, parcel or consignment numbers: for road and courier shipments."
+            ]
+          },
+          {
+            "title": "Where tracking data comes from",
+            "bullets": [
+              "Carrier and terminal systems: gate-in, loading, discharge and gate-out events.",
+              "EDI and APIs: electronic messages between partners.",
+              "AIS: vessel position data transmitted by ships.",
+              "GPS and IoT devices: location, temperature and door sensors on containers or cargo.",
+              "Airline and handler systems: flight and cargo status events.",
+              "Customs and port community systems: clearance status.",
+              "Manual updates from agents and drivers."
+            ]
+          },
+          {
+            "title": "Typical milestones",
+            "bullets": [
+              "Booking confirmed and cargo ready",
+              "Container gated in and loaded on the vessel",
+              "Vessel departed and estimated arrival updated",
+              "Transhipment events",
+              "Vessel arrived and container discharged",
+              "Customs cleared or on hold",
+              "Container gated out and delivered",
+              "Empty returned"
+            ]
+          },
+          {
+            "title": "Why tracking updates can lag or look wrong",
+            "bullets": [
+              "Data feeds are updated at set times, not instantly.",
+              "Different carriers and terminals report events differently.",
+              "Vessel schedules change, so estimated dates move.",
+              "Containers in transhipment may show no movement for days.",
+              "Wrong or incomplete identifiers return no results.",
+              "Customs or terminal holds may not be visible to the public."
+            ]
+          },
+          {
+            "title": "Step by step: how to track a shipment",
+            "steps": [
+              "Take the reference numbers from your booking or bill of lading.",
+              "Enter the container, B/L or AWB number on the carrier's tracking page or your forwarder's portal.",
+              "Check the latest event, the vessel or flight, and the estimated arrival.",
+              "Set up email or message alerts if available.",
+              "Compare with the arrival notice and customs status.",
+              "Contact your forwarder if there is no update or an unexpected delay."
+            ]
+          },
+          {
+            "title": "Benefits of good tracking",
+            "bullets": [
+              "Better planning of customs clearance, trucking and warehouse receiving",
+              "Early warning of delays",
+              "Fewer demurrage and detention charges",
+              "Evidence for claims",
+              "Better communication with customers"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Shipments between Singapore, Malaysia, the Gulf, India and other markets pass through many terminals and agents, so visibility depends on partner systems. A forwarder that consolidates data into a single view can save time."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Tracking and Tracing matter",
+        "paragraphs": [
+          "Customers expect to know where their goods are. Tracking turns uncertainty into information, and tracing supports investigations when something goes wrong."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Tracking and Tracing example",
+        "paragraphs": [
+          "A consignee enters a container number on the carrier's website and sees that the vessel has arrived and the container has been discharged. It prepares customs clearance and books trucking."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Tracking is current status; tracing is history.",
+          "Use container, B/L, booking or AWB numbers.",
+          "Data comes from carriers, terminals, AIS, EDI and devices.",
+          "Updates can lag, so check regularly.",
+          "Alerts help with exceptions.",
+          "A forwarder can consolidate tracking information."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I track a container?",
+        "answer": "Enter the container, B/L or booking number on the carrier's tracking page."
+      },
+      {
+        "question": "What is the format of a container number?",
+        "answer": "Four letters, six digits and a check digit."
+      },
+      {
+        "question": "Why does my container show no movement?",
+        "answer": "It may be in transhipment, awaiting loading or the data feed may be delayed."
+      },
+      {
+        "question": "What is the difference between tracking and tracing?",
+        "answer": "Tracking is where it is now; tracing is where it has been."
+      },
+      {
+        "question": "Can I get alerts?",
+        "answer": "Many carriers and forwarders offer notifications."
+      }
+    ],
+    "cta": "Want clear tracking updates and proactive delay alerts on every shipment? Contact Saudex Global.",
+    "related": [
+      "Supply Chain Visibility",
+      "Electronic Data Interchange (EDI)",
+      "Estimated Time of Arrival (ETA)",
+      "Voyage Number",
+      "Air Waybill (AWB)",
+      "Container"
+    ]
+  },
+  "transit-time": {
+    "eyebrow": "Freight glossary",
+    "title": "Transit Time in Shipping: Port-to-Port vs Door-to-Door, Typical Sea and Air Transit Times and What Affects Them | Saudex Global",
+    "metaDescription": "Transit time is how long cargo takes to travel from origin to destination. Learn port-to-port vs door-to-door transit time, how it differs from lead time, typical ranges for sea and air freight on Asia, Gulf and India lanes, what affects it and how to plan buffers.",
+    "summary": "Transit time is the time taken for cargo to travel from its origin to its destination.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Transit Time?",
+        "paragraphs": [
+          "Transit time depends on the mode, route and service. It may be measured from departure to arrival at the port or airport (port-to-port or airport-to-airport) or from pickup to final delivery (door-to-door). It does not include time spent producing the goods or preparing documents, which is part of total lead time."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Transit Time works",
+        "subsections": [
+          {
+            "title": "Port-to-port vs door-to-door",
+            "bullets": [
+              "Port-to-port: from loading at the origin port to discharge at the destination port.",
+              "Door-to-door: includes pickup, origin handling, main transit, customs clearance and delivery."
+            ],
+            "paragraphs": [
+              "Quoted ocean transit times are usually port-to-port, so allow extra days for the rest."
+            ]
+          },
+          {
+            "title": "Transit time vs lead time",
+            "bullets": [
+              "Transit time: movement of the goods.",
+              "Lead time: total time from order to receipt, including production, inspection, transit, clearance and delivery."
+            ]
+          },
+          {
+            "title": "Typical ranges (illustrative)",
+            "paragraphs": [
+              "Actual times depend on the service, routing and conditions.",
+              "Always confirm with your forwarder or carrier."
+            ],
+            "bullets": [
+              "Sea freight, Singapore to major Gulf ports: often around one to three weeks port to port, depending on direct or transhipment services.",
+              "Sea freight, Singapore to major Indian ports: often about one to two weeks.",
+              "Sea freight, Asia to Europe: several weeks, longer if routes are diverted.",
+              "Air freight: typically one to a few days airport to airport, plus handling and clearance.",
+              "Road freight, Singapore and Malaysia: hours to a day or two, depending on border processing."
+            ]
+          },
+          {
+            "title": "What affects transit time",
+            "bullets": [
+              "Direct vs transhipment routing",
+              "Service frequency and connections",
+              "Vessel speed and route, including diversions",
+              "Port congestion and berth waiting",
+              "Weather and seasonal factors",
+              "Customs clearance and inspections",
+              "Inland transport and delivery distance",
+              "Consolidation, as in LCL, which adds time"
+            ]
+          },
+          {
+            "title": "How to plan",
+            "steps": [
+              "Ask for both port-to-port and door-to-door estimates.",
+              "Add time for origin handling, customs, destination handling and delivery.",
+              "Choose services that match your timing needs, such as direct vs transhipment.",
+              "Add a buffer for delays, especially for critical shipments.",
+              "Track the shipment and update your customers.",
+              "Review actual transit times to improve future planning."
+            ]
+          },
+          {
+            "title": "Reducing transit time",
+            "bullets": [
+              "Use direct services or faster carriers",
+              "Choose air or sea-air for urgent cargo",
+              "Pre-clear customs and prepare documents early",
+              "Avoid peak congestion periods",
+              "Choose FCL over LCL to avoid consolidation delays"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Transit times between Singapore, Malaysia, the Gulf and India are affected by hub connections and port conditions. Compare schedules and transhipment options, and consider reliability, not just speed."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Transit Time matters",
+        "paragraphs": [
+          "It affects inventory levels, cash flow and customer service. Reliable transit times are as valuable as fast ones, because predictability allows tighter planning."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Transit Time example",
+        "paragraphs": [
+          "A shipper books a service with a quoted port-to-port transit of 14 days. It adds time for origin handling, customs clearance and delivery, and expects a door-to-door time of about three weeks."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Time cargo spends moving from origin to destination.",
+          "Port-to-port differs from door-to-door.",
+          "Not the same as lead time.",
+          "Affected by routing, congestion and weather.",
+          "Add buffers for delays.",
+          "Reliability matters as much as speed."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is transit time?",
+        "answer": "The time cargo takes to move from origin to destination."
+      },
+      {
+        "question": "Is transit time guaranteed?",
+        "answer": "Usually not; it is an estimate."
+      },
+      {
+        "question": "What is the difference between transit time and lead time?",
+        "answer": "Lead time includes production and other steps before and after transit."
+      },
+      {
+        "question": "How long does sea freight take?",
+        "answer": "It depends on the route; ask for the carrier's schedule."
+      },
+      {
+        "question": "Which is faster, sea or air?",
+        "answer": "Air is much faster but costs more."
+      }
+    ],
+    "cta": "Want realistic transit times and a reliable service from Singapore or Malaysia to the Gulf or India? Contact Saudex Global.",
+    "related": [
+      "Lead Time",
+      "Estimated Time of Arrival (ETA)",
+      "Air Freight",
+      "Ocean Freight",
+      "Dwell Time",
+      "Port Congestion"
+    ]
+  },
 }

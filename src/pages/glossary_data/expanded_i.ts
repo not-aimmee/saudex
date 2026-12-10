@@ -2293,4 +2293,306 @@ export const articles: Record<string, Article> = {
       "Singapore Customs"
     ]
   },
+  "inbound-logistics": {
+    "eyebrow": "Freight glossary",
+    "title": "Inbound Logistics: Meaning, Process, Receiving, ASN, Dock Scheduling, Costs and KPIs | Saudex Global",
+    "metaDescription": "Inbound logistics covers moving goods from suppliers into a company's warehouse or factory. Learn the steps from purchase order to put-away, advance shipping notices, dock scheduling, customs, inspection at receiving, costs, KPIs and how to improve inbound performance.",
+    "summary": "Inbound logistics is the process of receiving, transporting and storing materials and goods that come from suppliers into a business.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Inbound Logistics?",
+        "paragraphs": [
+          "It includes everything from placing an order with a supplier to putting the goods away in storage or sending them into production. Inbound logistics covers transport, customs clearance (for imports), receiving, inspection and storage. It is the opposite of outbound logistics, which moves finished goods to customers."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Inbound Logistics works",
+        "subsections": [
+          {
+            "title": "Typical process",
+            "steps": [
+              "Purchase order: the buyer orders goods and agrees terms, including Incoterms.",
+              "Supplier preparation: goods are produced or picked, packed and prepared for shipment.",
+              "Advance shipping notice (ASN): the supplier sends shipment details, such as items, quantities and expected arrival.",
+              "Transport: goods move by road, sea, air or rail, with customs clearance if international.",
+              "Dock scheduling: the receiving warehouse schedules unloading slots.",
+              "Receiving: goods are unloaded, counted and checked against the PO and ASN.",
+              "Inspection and quality checks: damaged or non-conforming items are recorded.",
+              "Put-away: goods are stored in the correct location or moved to production.",
+              "Goods receipt and invoicing: the system records receipt, and the supplier invoice is matched and paid."
+            ]
+          },
+          {
+            "title": "Key elements",
+            "bullets": [
+              "Supplier management: reliable delivery and communication.",
+              "Transport planning: choosing modes, carriers and routes.",
+              "Customs and compliance: documents, duties and permits for imports.",
+              "Warehouse operations: receiving, storage and inventory control.",
+              "Information systems: visibility of orders and shipments."
+            ]
+          },
+          {
+            "title": "Incoterms and responsibility",
+            "paragraphs": [
+              "The Incoterms in the purchase contract decide who arranges transport, insurance and customs, and where risk passes. Buyers who manage their own freight under FOB or FCA have more control but more responsibility than under DAP."
+            ]
+          },
+          {
+            "title": "Costs",
+            "bullets": [
+              "Freight and handling",
+              "Insurance",
+              "Customs duties and taxes",
+              "Warehousing and receiving labour",
+              "Inspection and rework",
+              "Demurrage, detention and storage if delays occur"
+            ]
+          },
+          {
+            "title": "KPIs for inbound logistics",
+            "bullets": [
+              "On-time delivery rate from suppliers",
+              "Dock-to-stock time (from arrival to availability)",
+              "Receiving accuracy",
+              "Damage and discrepancy rates",
+              "Inbound freight cost per unit or per shipment",
+              "Supplier lead time reliability"
+            ]
+          },
+          {
+            "title": "How to improve inbound logistics",
+            "steps": [
+              "Share forecasts with suppliers and agree clear delivery windows.",
+              "Require ASNs and accurate documentation.",
+              "Use dock appointment systems to reduce waiting.",
+              "Prepare customs documents and permits early.",
+              "Consolidate shipments where possible.",
+              "Track shipments for visibility.",
+              "Inspect and record discrepancies at receiving.",
+              "Review supplier and carrier performance regularly."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Importers in Singapore, Malaysia, the Gulf and India face varied customs procedures and port conditions. Reliable forwarders and customs brokers help ensure goods flow smoothly into warehouses."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Inbound Logistics matters",
+        "paragraphs": [
+          "Inbound problems stop production and sales. Good inbound logistics keeps stock available at low cost."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Inbound Logistics example",
+        "paragraphs": [
+          "A manufacturer imports components. The supplier sends an ASN, the goods clear customs, the warehouse receives and inspects them, and they are put away in time for production."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Supplier to buyer flow of goods.",
+          "Includes transport, customs, receiving and storage.",
+          "ASN and dock scheduling improve efficiency.",
+          "Incoterms define responsibilities.",
+          "Track KPIs such as dock-to-stock time.",
+          "Opposite of outbound logistics."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is inbound logistics?",
+        "answer": "Moving goods from suppliers into your business."
+      },
+      {
+        "question": "What is an ASN?",
+        "answer": "An advance shipping notice from the supplier."
+      },
+      {
+        "question": "What is dock-to-stock time?",
+        "answer": "Time from arrival at the dock to availability in stock."
+      },
+      {
+        "question": "How do Incoterms affect inbound logistics?",
+        "answer": "They decide who arranges transport and bears risk."
+      },
+      {
+        "question": "How can I reduce inbound cost?",
+        "answer": "Consolidate, plan early and avoid delays."
+      }
+    ],
+    "cta": "Need reliable inbound freight, clearance and delivery for your imports? Contact Saudex Global.",
+    "related": [
+      "Outbound Logistics",
+      "Warehousing",
+      "Supply Chain Management (SCM)",
+      "Incoterms",
+      "Customs Clearance",
+      "Supplier"
+    ]
+  },
+  "international-procurement": {
+    "eyebrow": "Freight glossary",
+    "title": "International Procurement: Process, Source-to-Pay, Total Cost of Ownership, Risks and Best Practice for Cross-Border Buying | Saudex Global",
+    "metaDescription": "International procurement is buying goods or services from suppliers abroad. Learn the source-to-pay process, total cost of ownership, Incoterms and payment choices, currency risk, compliance, tenders and e-procurement, and best practice for buying across borders.",
+    "summary": "International procurement is the process of buying goods or services from suppliers in other countries.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is International Procurement?",
+        "paragraphs": [
+          "It covers the full cycle from identifying needs and suppliers to receiving goods and paying invoices. Compared with domestic buying, it adds complexity: customs, transport, currency, legal differences, longer lead times and different business practices. Done well, it can reduce cost, improve quality and increase supply security."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How International Procurement works",
+        "paragraphs": [
+          "The source-to-pay process"
+        ],
+        "steps": [
+          "Needs identification: define requirements, specifications and budgets.",
+          "Market research and supplier identification: find potential suppliers worldwide.",
+          "RFI, RFQ or tender: request information, quotations or formal bids.",
+          "Evaluation and negotiation: compare offers on total cost, quality, risk and service.",
+          "Supplier qualification and contracts: check capability and compliance, then agree terms.",
+          "Purchase order and order management: place orders and monitor progress.",
+          "Logistics and customs: arrange transport, insurance and import clearance.",
+          "Receiving and inspection: check goods on arrival.",
+          "Invoice, payment and reconciliation: pay under agreed terms.",
+          "Performance review: assess suppliers and continuous improvement."
+        ],
+        "subsections": [
+          {
+            "title": "Total cost of ownership",
+            "paragraphs": [
+              "The lowest unit price does not always give the lowest cost. Total cost of ownership includes:"
+            ],
+            "bullets": [
+              "Purchase price",
+              "Freight, insurance and handling",
+              "Customs duty and taxes",
+              "Quality control and inspection",
+              "Inventory holding cost due to longer lead times",
+              "Currency and financing cost",
+              "Risk of delay, defects and disruption",
+              "Compliance and administration"
+            ]
+          },
+          {
+            "title": "Terms and payment choices",
+            "bullets": [
+              "Incoterms: define who handles transport, risk and customs.",
+              "Payment methods: advance payment, letters of credit, documentary collection or open account, depending on risk and trust.",
+              "Currency: choose a currency and consider hedging.",
+              "Contracts: governing law, dispute resolution and warranty."
+            ]
+          },
+          {
+            "title": "Risks",
+            "bullets": [
+              "Supplier reliability and quality",
+              "Transport delays and disruptions",
+              "Currency fluctuations",
+              "Regulatory and tariff changes",
+              "Sanctions, anti-bribery and ethical issues",
+              "Intellectual property protection"
+            ]
+          },
+          {
+            "title": "Tenders and e-procurement",
+            "paragraphs": [
+              "Large buyers and government bodies often use formal tenders. E-procurement systems manage supplier registration, bidding, ordering and payment electronically. Suppliers may need to register, meet qualification requirements and comply with specific rules."
+            ]
+          },
+          {
+            "title": "Best practice",
+            "steps": [
+              "Define clear specifications and evaluation criteria.",
+              "Use multiple qualified suppliers for important items.",
+              "Compare on total cost, not unit price.",
+              "Build compliance checks into supplier selection.",
+              "Use clear contracts and Incoterms.",
+              "Plan logistics early, with realistic lead times.",
+              "Monitor performance and risk."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Buyers in the Gulf, India and Southeast Asia often source from global suppliers while meeting local content rules, standards and certification requirements. Check local rules for government procurement and product standards."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why International Procurement matters",
+        "paragraphs": [
+          "It can unlock better prices and capabilities, but poor planning leads to hidden costs and risks. A structured process and strong partners make it work."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "International Procurement example",
+        "paragraphs": [
+          "A buyer in the Gulf issues an RFQ to suppliers in Asia, compares total landed cost, qualifies the best supplier, places an order on FOB terms, arranges shipping and pays by letter of credit."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Buying from suppliers in other countries.",
+          "Follow a source-to-pay process.",
+          "Compare total cost of ownership.",
+          "Choose Incoterms and payment methods to manage risk.",
+          "Consider currency, compliance and logistics.",
+          "Qualify suppliers and monitor performance."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is international procurement?",
+        "answer": "Buying goods or services from foreign suppliers."
+      },
+      {
+        "question": "What is total cost of ownership?",
+        "answer": "The full cost of buying and using a product, not just the price."
+      },
+      {
+        "question": "Which payment method is best?",
+        "answer": "It depends on trust and risk; consider L/C for new suppliers."
+      },
+      {
+        "question": "How do I reduce risk?",
+        "answer": "Qualify suppliers, use contracts and insure shipments."
+      },
+      {
+        "question": "What is a tender?",
+        "answer": "A formal process for suppliers to submit bids."
+      }
+    ],
+    "cta": "Buying from Asian suppliers for Gulf, Indian or Southeast Asian markets? Contact Saudex Global for sourcing logistics and landed cost support.",
+    "related": [
+      "Global Sourcing",
+      "Supplier Qualification",
+      "Request for Quotation (RFQ)",
+      "Purchase Order (PO)",
+      "Landed Cost",
+      "Incoterms"
+    ]
+  },
 }

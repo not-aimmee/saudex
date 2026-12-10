@@ -1527,4 +1527,310 @@ export const articles: Record<string, Article> = {
       "Revenue Ton"
     ]
   },
+  "laytime": {
+    "eyebrow": "Freight glossary",
+    "title": "Laytime in Chartering: Meaning, Laytime Calculation, Demurrage and Despatch, SHINC and SHEX and Notice of Readiness | Saudex Global",
+    "metaDescription": "Laytime is the time allowed in a charter party for loading or discharging a vessel. Learn how laytime starts, how it is calculated, terms such as SHINC, SHEX and weather working days, demurrage and despatch, and a worked laytime example.",
+    "summary": "Laytime is the period agreed in a charter party during which a charterer may load or discharge a vessel without paying extra.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Laytime?",
+        "paragraphs": [
+          "Laytime is a key concept in voyage chartering, especially for bulk cargo. The shipowner provides the vessel, and the charterer agrees to load and discharge within a set time. If the charterer takes longer, it pays demurrage. If it finishes early, the owner may pay despatch."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Laytime works",
+        "paragraphs": [
+          "When laytime starts Laytime usually begins after a valid notice of readiness (NOR) is given and accepted, and after any notice time stated in the charter party. The vessel must normally be an \"arrived ship\" at the place named in the contract. The exact rules depend on the charter party and the law that applies."
+        ],
+        "subsections": [
+          {
+            "title": "Common laytime terms",
+            "bullets": [
+              "Running hours or consecutive days: time counts continuously, including weekends and holidays.",
+              "Weather working days (WWD): time counts only on days when weather allows work.",
+              "SHINC: Sundays and holidays included.",
+              "SHEX: Sundays and holidays excluded.",
+              "Reversible laytime: laytime for loading and discharging is added together and used as one pool.",
+              "Fixed laytime: a set number of hours or days.",
+              "Rate-based laytime: calculated from the cargo quantity divided by an agreed loading or discharging rate."
+            ]
+          },
+          {
+            "title": "Demurrage and despatch",
+            "bullets": [
+              "Demurrage: an agreed daily rate payable by the charterer for time used beyond laytime.",
+              "Despatch: a reward, often half the demurrage rate, for finishing before laytime ends."
+            ],
+            "paragraphs": [
+              "In many charters, once a vessel is on demurrage, it stays on demurrage regardless of exceptions, unless the contract says otherwise."
+            ]
+          },
+          {
+            "title": "Documents used",
+            "bullets": [
+              "Charter party",
+              "Notice of readiness",
+              "Statement of facts: a record of events and times at the port",
+              "Time sheet and laytime calculation",
+              "Cargo documents, such as bills of lading"
+            ]
+          },
+          {
+            "title": "Worked example",
+            "paragraphs": [
+              "A charter party allows 3 days for loading, SHINC. The vessel gives NOR and laytime starts. Loading takes 4 days and 6 hours."
+            ],
+            "bullets": [
+              "Laytime allowed: 3 days",
+              "Time used: 4 days and 6 hours",
+              "Excess time: 1 day and 6 hours",
+              "If demurrage is USD 20,000 per day, demurrage = 1.25 × 20,000 = USD 25,000"
+            ]
+          },
+          {
+            "title": "Step by step: managing laytime",
+            "steps": [
+              "Understand the laytime terms in the charter party before agreeing them.",
+              "Plan cargo readiness and port operations to meet laytime.",
+              "Check the validity of the NOR and the start time of laytime.",
+              "Keep accurate records of times and events.",
+              "Prepare the laytime calculation promptly after completion.",
+              "Address disputes with evidence from the statement of facts."
+            ]
+          },
+          {
+            "title": "Common disputes",
+            "bullets": [
+              "Whether the notice of readiness was valid",
+              "Whether the vessel had arrived",
+              "Exceptions for weather, strikes and holidays",
+              "Interruptions to loading and discharging",
+              "Interpretation of ambiguous charter party clauses"
+            ]
+          },
+          {
+            "title": "Laytime vs container free time",
+            "paragraphs": [
+              "Laytime applies to chartered vessels. Free time and demurrage for containers are separate concepts, though similar in principle: allowed time followed by daily charges."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Bulk and commodity trades involving the Gulf, India and Southeast Asia often use voyage charters with laytime terms. Local port practices, working hours and holidays affect laytime, so check them."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Laytime matters",
+        "paragraphs": [
+          "Time on a vessel is costly. Clear laytime terms and careful records avoid large demurrage claims."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Laytime example",
+        "paragraphs": [
+          "A charterer loads a bulk cargo in four days and six hours when three days were allowed. It pays demurrage on the extra time."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Time allowed for loading or discharging a chartered vessel.",
+          "Starts after a valid notice of readiness.",
+          "Terms such as SHINC and SHEX affect counting.",
+          "Excess time leads to demurrage; early finish may earn despatch.",
+          "Keep detailed records.",
+          "Different from container free time."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is laytime?",
+        "answer": "The time allowed to load or discharge a chartered vessel."
+      },
+      {
+        "question": "What is demurrage in chartering?",
+        "answer": "Payment for time used beyond laytime."
+      },
+      {
+        "question": "What is despatch?",
+        "answer": "A reward for finishing early."
+      },
+      {
+        "question": "What does SHEX mean?",
+        "answer": "Sundays and holidays excluded."
+      },
+      {
+        "question": "What is a statement of facts?",
+        "answer": "A record of times and events at the port."
+      }
+    ],
+    "cta": "Shipping bulk or project cargo and want help planning port operations and schedules? Contact Saudex Global.",
+    "related": [
+      "Notice of Readiness (NOR)",
+      "Demurrage",
+      "Bulk Cargo",
+      "Dead Freight",
+      "Vessel",
+      "Port"
+    ]
+  },
+  "last-free-day-lfd": {
+    "eyebrow": "Freight glossary",
+    "title": "Last Free Day (LFD): How It Is Calculated, LFD for Pickup vs Return, Demurrage Rates and How to Avoid Charges | Saudex Global",
+    "metaDescription": "The last free day is the final day a container can stay at the terminal, or be held outside it, without charges. Learn how LFD is calculated for demurrage and detention, how weekends and holidays count, an example, how to find your LFD and how to avoid charges.",
+    "summary": "The last free day (LFD) is the final day a container can remain at the terminal, or be used outside it, without incurring demurrage or detention.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is the Last Free Day?",
+        "paragraphs": [
+          "Carriers and terminals give a set number of free days. The last free day is the final day of that free period. After it, daily charges begin. There can be more than one LFD for a container:"
+        ],
+        "bullets": [
+          "LFD for pickup (demurrage): the last day to collect a full import container from the terminal.",
+          "LFD for return (detention): the last day to return the empty container.",
+          "LFD for storage: a terminal's own free period, separate from the carrier's."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How the Last Free Day works",
+        "subsections": [
+          {
+            "title": "How LFD is calculated",
+            "paragraphs": [
+              "LFD depends on the start date and number of free days.",
+              "LFD = start date + number of free days − 1 (if the first day counts as day one)."
+            ],
+            "bullets": [
+              "Start date: usually the discharge date of the container from the vessel, though some carriers count from the day after discharge.",
+              "Free days: as stated in the carrier's tariff, contract or booking terms.",
+              "Weekends and holidays: may or may not count, depending on the rules."
+            ]
+          },
+          {
+            "title": "Worked example",
+            "paragraphs": [
+              "A container is discharged on Monday 3 March with five free days, with weekends counting."
+            ],
+            "bullets": [
+              "Day 1: Monday 3 March",
+              "Day 2: Tuesday 4 March",
+              "Day 3: Wednesday 5 March",
+              "Day 4: Thursday 6 March",
+              "Day 5: Friday 7 March The LFD is Friday 7 March. Charges begin on Saturday 8 March. If weekends do not count, the LFD would be later."
+            ]
+          },
+          {
+            "title": "How to find your LFD",
+            "steps": [
+              "Check the arrival notice and the carrier's website or portal.",
+              "Ask your forwarder or customs broker.",
+              "Check the terminal's website or the port community system.",
+              "Confirm whether the date refers to demurrage, detention or terminal storage.",
+              "Check for any changes if the vessel's discharge date moves."
+            ]
+          },
+          {
+            "title": "Typical charges after the LFD",
+            "paragraphs": [
+              "Demurrage and detention are charged per day, often at rising rates over time. Terminal storage may also be charged per day. The rates are set in the carrier's tariff or contract."
+            ]
+          },
+          {
+            "title": "How to avoid charges",
+            "bullets": [
+              "Prepare customs documents and permits before arrival.",
+              "Pay charges and obtain the delivery order early.",
+              "Book trucking and warehouse receiving in advance.",
+              "Consider pre-pull if the warehouse is not ready.",
+              "Ask for extra free days in contracts.",
+              "Track discharge and update your plans if the schedule changes.",
+              "Return empty containers promptly, and keep proof of return."
+            ]
+          },
+          {
+            "title": "Disputes",
+            "paragraphs": [
+              "If delays are caused by the carrier, the terminal or the authorities, you may be able to ask for an extension or waiver. Keep evidence, such as emails, timestamps and customs notices."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Practices for counting free days and holidays differ by port and carrier. At busy hubs in Singapore, Malaysia, the Gulf and India, check local rules for weekends and public holidays."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why the Last Free Day matters",
+        "paragraphs": [
+          "It is the key date for avoiding costly charges. Knowing it from the start lets you plan clearance, trucking and unloading."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Last Free Day example",
+        "paragraphs": [
+          "An importer sees an LFD of 7 March on its arrival notice. It clears customs by 5 March and collects the container on 6 March, avoiding demurrage."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "The last day before charges start.",
+          "Separate LFDs may apply for pickup and return.",
+          "Depends on start date, free days and counting rules.",
+          "Weekends and holidays may count.",
+          "Ask your forwarder for the LFD.",
+          "Plan clearance and trucking before it."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the last free day?",
+        "answer": "The final day before demurrage or detention charges start."
+      },
+      {
+        "question": "How do I calculate LFD?",
+        "answer": "Start date plus free days, following the counting rules."
+      },
+      {
+        "question": "Do weekends count?",
+        "answer": "Often, but check the tariff."
+      },
+      {
+        "question": "Can the LFD change?",
+        "answer": "Yes, if the discharge date changes."
+      },
+      {
+        "question": "What happens after the LFD?",
+        "answer": "Daily charges apply."
+      }
+    ],
+    "cta": "Want help tracking your last free day and avoiding demurrage? Contact Saudex Global.",
+    "related": [
+      "Free Time",
+      "Demurrage",
+      "Detention",
+      "Arrival Notice",
+      "Dwell Time",
+      "Delivery Order (D/O)"
+    ]
+  },
 }

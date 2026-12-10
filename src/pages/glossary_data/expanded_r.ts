@@ -1396,4 +1396,147 @@ export const articles: Record<string, Article> = {
       "Harmonized System Code (HS Code)"
     ]
   },
+  "release-order": {
+    "eyebrow": "Freight glossary",
+    "title": "Release Order in Container Shipping: Export Empty Release vs Import Cargo Release, How It Works and How to Get One | Saudex Global",
+    "metaDescription": "A release order authorises the release of a container or cargo. Learn the difference between export release orders for empty containers and import release for loaded cargo, how they relate to delivery orders, how to obtain one and common delays.",
+    "summary": "order A release order is an authorisation from a carrier or other authority that allows a container or cargo to be released or picked up.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is a Release Order?",
+        "paragraphs": [
+          "The term is used in more than one way, so context is important. In container shipping, it often refers to the carrier's instruction to a depot or terminal to release an empty container to the shipper for loading. It can also refer to release instructions for import cargo or to customs or terminal release."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How a Release Order works",
+        "subsections": [
+          {
+            "title": "Types",
+            "bullets": [
+              "Export (empty) release order: authorises a trucker or shipper to collect an empty container from a depot or terminal for a booking.",
+              "Import release or delivery order: authorises the consignee to collect a loaded container from the terminal.",
+              "Customs release: permission from customs for goods to leave customs control.",
+              "Terminal release: confirmation from the terminal that all charges and requirements are met."
+            ]
+          },
+          {
+            "title": "Export empty container release",
+            "steps": [
+              "The shipper books space with the carrier.",
+              "The carrier issues a release order, sometimes called an equipment release or empty release, linked to the booking.",
+              "The shipper or trucker presents the release at the depot or terminal.",
+              "The depot checks the container and issues it, with an equipment interchange receipt (EIR).",
+              "The container is loaded, sealed and returned to the terminal before cut-off."
+            ],
+            "paragraphs": [
+              "The release may state the container type, quantity, pickup location, validity dates and booking reference."
+            ]
+          },
+          {
+            "title": "Import release",
+            "paragraphs": [
+              "After arrival, the consignee surrenders the original bill of lading or obtains a release, pays charges and receives a delivery order. The terminal then releases the container once customs clearance is also complete."
+            ]
+          },
+          {
+            "title": "Release order vs delivery order",
+            "bullets": [
+              "Release order (export empty): for collecting empty equipment.",
+              "Delivery order (import): for collecting loaded cargo."
+            ],
+            "paragraphs": [
+              "In some places, \"release order\" is also used for import release instructions."
+            ]
+          },
+          {
+            "title": "Common delays",
+            "bullets": [
+              "Booking not confirmed or equipment not available",
+              "Release issued for the wrong depot or container type",
+              "Release expired",
+              "Unpaid charges",
+              "Customs or terminal holds for import containers",
+              "Mismatch between booking and release details"
+            ]
+          },
+          {
+            "title": "Tips",
+            "bullets": [
+              "Check the validity dates and pickup location on the release.",
+              "Make sure the booking number matches the release.",
+              "Book trucking after receiving the release.",
+              "Return the loaded container before the cut-off.",
+              "Keep copies of the release and EIR."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Equipment availability and depot procedures differ across Singapore, Malaysia, the Gulf and India. Peak seasons can limit empty containers, so request releases early."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why a Release Order matters",
+        "paragraphs": [
+          "Without a release, you cannot collect the container, so loading and cut-offs are at risk. Mistakes cause delays and extra cost."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Release Order example",
+        "paragraphs": [
+          "A carrier issues an empty container release order for a booking. The shipper's trucker collects the container from the depot, loads it at the factory and returns it to the terminal."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Authorises release of a container or cargo.",
+          "Export releases cover empty containers; import releases cover loaded cargo.",
+          "Linked to the booking number.",
+          "Check validity and location.",
+          "Mismatches and unpaid charges cause delays.",
+          "Keep EIRs and copies."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a release order?",
+        "answer": "An authorisation to release a container or cargo."
+      },
+      {
+        "question": "Is a release order the same as a delivery order?",
+        "answer": "Not exactly; delivery orders usually authorise release of loaded import cargo."
+      },
+      {
+        "question": "Who issues the release order?",
+        "answer": "The carrier or its agent."
+      },
+      {
+        "question": "What do I need to collect an empty container?",
+        "answer": "A release order and booking reference."
+      },
+      {
+        "question": "What if the release expires?",
+        "answer": "Ask the carrier to reissue it."
+      }
+    ],
+    "cta": "Want smooth container pickup and release for your exports? Contact Saudex Global.",
+    "related": [
+      "Delivery Order (D/O)",
+      "Booking Confirmation",
+      "Gate-In and Gate-Out",
+      "Container Yard (CY)",
+      "Cargo Cut-Off",
+      "Detention"
+    ]
+  },
 }

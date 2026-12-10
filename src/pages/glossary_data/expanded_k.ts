@@ -499,4 +499,465 @@ export const articles: Record<string, Article> = {
       "Royal Malaysian Customs Department (RMCD)"
     ]
   },
+  "kitting": {
+    "eyebrow": "Freight glossary",
+    "title": "Kitting in Warehousing and Logistics: Process, Kit vs Bundle, Customs Classification of Sets and Benefits | Saudex Global",
+    "metaDescription": "Kitting is the assembly of separate items into a single kit before shipping or use. Learn how kitting works in warehouses, kit types, benefits, SKU and BOM management, quality checks, labelling, how sets are classified for customs and how to outsource kitting.",
+    "summary": "Kitting is a warehouse service in which separate items are grouped and packed together as a single kit or unit for shipment, sale or assembly.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Kitting?",
+        "paragraphs": [
+          "Kitting combines individual components, accessories or products into one pack, which then moves as a single item. Examples include an electronics device with charger and manual, a first-aid kit, a set of tools or a pack of parts for a production line. Kitting is a value-added service offered by warehouses and 3PLs."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Kitting works",
+        "subsections": [
+          {
+            "title": "Types of kitting",
+            "bullets": [
+              "Static kitting: pre-assembled kits that are stored as finished goods with their own SKU.",
+              "Dynamic kitting: kits assembled when an order is received, using components from inventory.",
+              "Production kitting: component kits prepared for assembly lines.",
+              "Retail kitting: gift sets, promotional packs and bundles for sale."
+            ]
+          },
+          {
+            "title": "Step by step",
+            "steps": [
+              "Define the kit: components, quantities and bill of materials (BOM).",
+              "Assign a SKU to the kit.",
+              "Receive and store components with accurate inventory records.",
+              "Pick components according to the BOM.",
+              "Assemble and pack: put items together, with leaflets, labels or inserts.",
+              "Quality check: verify contents and packaging.",
+              "Label and record: apply kit labels and update inventory.",
+              "Store or ship the finished kits."
+            ]
+          },
+          {
+            "title": "Benefits",
+            "bullets": [
+              "Faster order picking and shipping",
+              "Reduced assembly time on production lines",
+              "Fewer errors and missing parts",
+              "Better presentation and customer experience",
+              "Opportunity for promotions and bundles",
+              "Lower handling costs downstream"
+            ]
+          },
+          {
+            "title": "Kitting and customs classification",
+            "paragraphs": [
+              "When goods are put up as a set for retail sale, customs classification rules may treat the set as a whole, classified by the component that gives the set its essential character. A set must meet conditions, such as being put up in a way suitable for sale directly to users without repacking. Other kits may need each item classified separately. Check the rules and consider seeking a classification ruling."
+            ]
+          },
+          {
+            "title": "Compliance and labelling",
+            "bullets": [
+              "Labels must meet local requirements for each component and for the kit.",
+              "Origin marking, safety warnings and language requirements apply.",
+              "Regulated goods, such as electronics, cosmetics or food, have specific rules.",
+              "Keep records of components and batches for traceability."
+            ]
+          },
+          {
+            "title": "Outsourcing kitting",
+            "paragraphs": [
+              "A 3PL or bonded warehouse can provide kitting near the port, close to the market. Check:"
+            ],
+            "bullets": [
+              "Capacity and quality systems",
+              "Inventory accuracy",
+              "Security",
+              "Pricing per kit or per hour",
+              "Ability to handle customs and labelling needs"
+            ]
+          },
+          {
+            "title": "Common mistakes",
+            "bullets": [
+              "Inaccurate BOMs",
+              "Poor inventory control of components",
+              "Not checking kit contents",
+              "Wrong or missing labels",
+              "Not considering customs classification and duty on kits"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Kitting and light assembly near ports and free zones in Singapore, Malaysia, the Gulf and India supports regional distribution and e-commerce. Local rules on relabelling and bonded storage apply."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Kitting matters",
+        "paragraphs": [
+          "It simplifies ordering and delivery and can reduce costs. For importers, kitting near the destination market can make goods ready for sale faster."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Kitting example",
+        "paragraphs": [
+          "A warehouse picks a device, a charger and a manual according to a BOM, packs them into one retail box, labels it and stores it under a kit SKU."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Grouping items into one kit or unit.",
+          "Needs a BOM and a kit SKU.",
+          "Types include static and dynamic kitting.",
+          "Quality checks and labelling are crucial.",
+          "Customs may classify sets differently from components.",
+          "Can be outsourced to 3PLs."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is kitting?",
+        "answer": "Grouping separate items into one kit."
+      },
+      {
+        "question": "What is the difference between kitting and bundling?",
+        "answer": "Bundling is often a sales concept; kitting is the physical assembly."
+      },
+      {
+        "question": "Is kitting the same as assembly?",
+        "answer": "Kitting groups parts; assembly joins them."
+      },
+      {
+        "question": "How are kits classified for customs?",
+        "answer": "It depends on the rules for sets and the kit's nature."
+      },
+      {
+        "question": "Can kitting be outsourced?",
+        "answer": "Yes, to warehouses and 3PLs."
+      }
+    ],
+    "cta": "Want kitting, labelling and repacking near the port for Asia and the Gulf? Contact Saudex Global.",
+    "related": [
+      "Value-Added Services (VAS)",
+      "SKU (Stock Keeping Unit)",
+      "Warehousing",
+      "Fulfilment",
+      "Knocked Down (KD)",
+      "Third-Party Logistics (3PL)"
+    ]
+  },
+  "knocked-down-kd": {
+    "eyebrow": "Freight glossary",
+    "title": "Knocked Down (KD) Shipping: CKD vs SKD vs CBU, Customs Classification of Disassembled Goods and Local Assembly Benefits | Saudex Global",
+    "metaDescription": "Knocked down goods are shipped disassembled and assembled at the destination. Learn CKD, SKD and CBU, why companies ship KD, how customs classifies unassembled goods, duty advantages, packing and documentation, and examples such as vehicles and furniture.",
+    "summary": "Knocked Down (KD) refers to goods shipped in disassembled parts to be assembled at the destination.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Knocked Down?",
+        "paragraphs": [
+          "KD shipping reduces volume, saving freight cost, and can reduce duty or meet local assembly policies. Common examples include vehicles, machinery, bicycles and flat-pack furniture. The terms CKD and SKD describe the degree of disassembly."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Knocked Down works",
+        "subsections": [
+          {
+            "title": "CKD, SKD and CBU",
+            "bullets": [
+              "CKD (Completely Knocked Down): all parts are shipped separately, with assembly done entirely at destination.",
+              "SKD (Semi Knocked Down): the product is partly assembled, such as with the body welded but engine and interior to be fitted.",
+              "CBU (Completely Built-Up): fully assembled and ready for use."
+            ]
+          },
+          {
+            "title": "Why companies ship KD",
+            "bullets": [
+              "Freight savings: disassembled goods take less space.",
+              "Lower duty: some countries charge lower duty on parts than on finished goods to encourage local assembly.",
+              "Local content and policy: governments may encourage or require local assembly.",
+              "Lower damage risk: compact packing can protect parts.",
+              "Flexibility: assembling near the market allows local customisation."
+            ]
+          },
+          {
+            "title": "Customs classification of unassembled goods",
+            "paragraphs": [
+              "Under general interpretation rules of the Harmonized System, a product presented unassembled or disassembled is generally classified as the complete article if the parts are imported together and meet the rule's conditions, such as being intended for assembly without further processing beyond simple fitting. Different countries may have specific rules or schemes for CKD and SKD, especially for vehicles. Rates and conditions can be very different from those for the assembled product."
+            ]
+          },
+          {
+            "title": "Step by step: shipping KD goods",
+            "steps": [
+              "Check the classification and duty treatment of KD parts in the destination country.",
+              "Confirm eligibility for any CKD or local assembly scheme.",
+              "Prepare a detailed parts list with part numbers, quantities and values.",
+              "Pack parts securely, grouped by assembly set, with clear labels.",
+              "Prepare invoices, packing lists and certificates matching the parts list.",
+              "Plan shipping, often by FCL for volume.",
+              "Clear customs with accurate descriptions and classification.",
+              "Assemble locally and manage quality and certification."
+            ]
+          },
+          {
+            "title": "Documentation",
+            "bullets": [
+              "Commercial invoice with detailed parts",
+              "Packing list with part numbers and set references",
+              "Bill of materials",
+              "Certificates of origin for parts",
+              "Any CKD or local assembly approvals",
+              "Product certification for the assembled product"
+            ]
+          },
+          {
+            "title": "Risks",
+            "bullets": [
+              "Misclassification leading to wrong duty",
+              "Missing parts causing assembly delays",
+              "Failure to meet local content or scheme conditions",
+              "Quality problems in local assembly",
+              "Warranty and responsibility disputes"
+            ]
+          },
+          {
+            "title": "Examples",
+            "bullets": [
+              "Vehicles: CKD and SKD kits assembled in local plants, common in automotive markets.",
+              "Furniture: flat-pack products assembled by customers or retailers.",
+              "Machinery and equipment: modules shipped separately and installed on site.",
+              "Bicycles and appliances: partially assembled for retail."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "CKD and SKD schemes exist in several markets in Southeast Asia, India and elsewhere, often linked to automotive and manufacturing policy. Schemes and rates change, so verify the current rules before planning KD shipments."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Knocked Down matters",
+        "paragraphs": [
+          "It can reduce cost and meet local policy, but needs careful classification and documentation. Errors can be costly."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Knocked Down example",
+        "paragraphs": [
+          "A manufacturer ships a vehicle in CKD form to a local assembly plant, with a detailed parts list and documents. The plant assembles the vehicles and sells them locally."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Goods shipped disassembled for assembly at destination.",
+          "CKD, SKD and CBU show the degree of assembly.",
+          "Freight and duty savings are possible.",
+          "Customs classification rules for unassembled goods apply.",
+          "Parts lists and documents must be accurate.",
+          "Check current scheme conditions."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is knocked down?",
+        "answer": "Goods shipped in parts for assembly at destination."
+      },
+      {
+        "question": "What is CKD?",
+        "answer": "Completely knocked down."
+      },
+      {
+        "question": "What is the difference between CKD and SKD?",
+        "answer": "CKD is fully disassembled; SKD is partly assembled."
+      },
+      {
+        "question": "How are KD goods classified?",
+        "answer": "Often as the complete article if the rules apply; check local rules."
+      },
+      {
+        "question": "Does KD reduce freight cost?",
+        "answer": "Usually, because it takes less space."
+      }
+    ],
+    "cta": "Shipping CKD, SKD or flat-pack goods and need FCL, documentation and classification support? Contact Saudex Global.",
+    "related": [
+      "Harmonized System Code (HS Code)",
+      "Packing List",
+      "Customs Valuation",
+      "Kitting",
+      "Full Container Load (FCL)",
+      "Rules of Origin"
+    ]
+  },
+  "kpi-key-performance-indicator": {
+    "eyebrow": "Freight glossary",
+    "title": "KPIs in Logistics and Freight Forwarding: Key Metrics, Formulas, OTIF, Perfect Order Rate and How to Set Targets | Saudex Global",
+    "metaDescription": "KPIs are measurable values used to track performance against objectives. Learn the key logistics and freight forwarding KPIs with formulas, such as OTIF, transit time reliability, claims ratio and dock-to-stock time, how to set SMART targets and build dashboards.",
+    "summary": "A KPI (Key Performance Indicator) is a measurable value that shows how well a person, team or process is achieving a business objective.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is a KPI?",
+        "paragraphs": [
+          "KPIs turn goals into numbers that can be tracked over time. In logistics, they measure service quality, cost, speed and risk. They are used in contracts and service level agreements, in supplier scorecards and in management reports."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How KPIs work",
+        "subsections": [
+          {
+            "title": "Key logistics and supply chain KPIs",
+            "bullets": [
+              "On-time in full (OTIF): share of orders delivered on time and complete.",
+              "On-time delivery rate: share of shipments delivered by the promised date.",
+              "Transit time reliability: how often shipments arrive within the stated transit time.",
+              "Order cycle time: time from order to delivery.",
+              "Perfect order rate: share of orders with no errors in quantity, delivery, documents or condition.",
+              "Claims ratio: value or number of claims divided by shipments or revenue.",
+              "Cost per shipment, per TEU or per kilogram.",
+              "Freight cost as a percentage of sales.",
+              "Inventory accuracy: stock records versus physical stock.",
+              "Dock-to-stock time: time from arrival to being available in inventory.",
+              "Dwell time: time cargo spends at ports or warehouses.",
+              "Demurrage and detention cost ratio.",
+              "Document accuracy: percentage of shipments with no document errors.",
+              "Customer satisfaction and response time."
+            ],
+            "paragraphs": [
+              "OTIF % = orders delivered on time and in full ÷ total orders × 100"
+            ]
+          },
+          {
+            "title": "Choosing good KPIs",
+            "paragraphs": [
+              "Use SMART criteria:",
+              "Limit the number of KPIs so people can focus."
+            ],
+            "bullets": [
+              "Specific: clear and unambiguous.",
+              "Measurable: based on reliable data.",
+              "Achievable: realistic targets.",
+              "Relevant: linked to business goals.",
+              "Time-bound: measured over a defined period."
+            ]
+          },
+          {
+            "title": "Step by step: setting up KPIs",
+            "steps": [
+              "Identify the objectives, such as faster delivery or lower cost.",
+              "Select a few KPIs that reflect those objectives.",
+              "Define each KPI precisely, including formula and data source.",
+              "Set baselines and targets.",
+              "Collect data regularly, using systems and reports.",
+              "Review results with the team and partners.",
+              "Take action on gaps, and update KPIs as goals change."
+            ]
+          },
+          {
+            "title": "KPIs in contracts and scorecards",
+            "paragraphs": [
+              "Companies use KPIs in service level agreements with forwarders, carriers and 3PLs. Common elements include targets, measurement methods, reporting frequency and remedies for poor performance. Supplier scorecards use KPIs on delivery, quality, cost and responsiveness."
+            ]
+          },
+          {
+            "title": "Dashboards and reviews",
+            "paragraphs": [
+              "Dashboards show KPI results visually, such as trends, targets and exceptions. Regular review meetings help turn data into improvements."
+            ]
+          },
+          {
+            "title": "Common mistakes",
+            "bullets": [
+              "Too many KPIs",
+              "Unclear definitions",
+              "Targets set without data",
+              "Measuring what is easy rather than what matters",
+              "Not acting on results",
+              "Rewarding the wrong behaviour"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Global shippers often use similar KPIs across markets, but local conditions such as port congestion and customs clearance times can affect results. Agree targets that reflect realistic conditions on each lane."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why KPIs matter",
+        "paragraphs": [
+          "Clear metrics improve accountability, communication and performance. They help you choose and manage partners and identify problems early."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "KPI example",
+        "paragraphs": [
+          "A shipper agrees a KPI with its forwarder for 95% on-time delivery and reviews it monthly, with root cause analysis for late shipments."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Measurable indicators linked to goals.",
+          "Common logistics KPIs include OTIF, transit reliability and claims ratio.",
+          "Use SMART criteria and clear definitions.",
+          "Include in SLAs and scorecards.",
+          "Review regularly and act on results.",
+          "Keep the number of KPIs manageable."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a KPI?",
+        "answer": "A measurable value showing progress toward a goal."
+      },
+      {
+        "question": "What is OTIF?",
+        "answer": "On time, in full delivery rate."
+      },
+      {
+        "question": "What KPIs should a freight forwarder report?",
+        "answer": "On-time delivery, transit reliability, claims, document accuracy and cost."
+      },
+      {
+        "question": "How many KPIs should I use?",
+        "answer": "A focused set, often fewer than ten per area."
+      },
+      {
+        "question": "How often should KPIs be reviewed?",
+        "answer": "Typically monthly or quarterly."
+      }
+    ],
+    "cta": "Want a logistics partner that reports on performance with clear KPIs? Contact Saudex Global.",
+    "related": [
+      "Key Account",
+      "Supplier Development",
+      "Supply Chain Visibility",
+      "Dwell Time",
+      "Inventory Turnover",
+      "Logistics Service Provider (LSP)"
+    ]
+  },
 }

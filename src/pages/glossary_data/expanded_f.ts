@@ -2830,4 +2830,158 @@ export const articles: Record<string, Article> = {
       "Preferential Duty"
     ]
   },
+  "fmcg-fast-moving-consumer-goods": {
+    "eyebrow": "Freight glossary",
+    "title": "FMCG (Fast-Moving Consumer Goods): Meaning, Examples, Supply Chain Needs, Shelf Life and How to Export FMCG to the Gulf and Asia | Saudex Global",
+    "metaDescription": "FMCG are products that sell quickly at relatively low cost, such as packaged food, drinks and toiletries. Learn the categories, supply chain needs, shelf life and labelling rules, halal and Arabic labelling in the Gulf, and how to import or export FMCG efficiently.",
+    "summary": "FMCG (Fast-Moving Consumer Goods) are low-cost products that sell quickly and in high volume, such as packaged food, drinks and toiletries.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is FMCG?",
+        "paragraphs": [
+          "Also called consumer packaged goods (CPG), FMCG includes items people buy frequently and consume or use up soon. Because margins per unit are small, success depends on volume, efficient distribution and tight cost control. The FMCG sector is one of the largest users of logistics and cold chain services."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How FMCG works",
+        "subsections": [
+          {
+            "title": "Main categories",
+            "bullets": [
+              "Food and beverages: packaged foods, snacks, drinks, dairy and frozen products",
+              "Personal care: soap, shampoo, cosmetics and oral care",
+              "Household products: cleaning supplies, detergents and paper goods",
+              "Over-the-counter health products: basic medicines and supplements",
+              "Tobacco and alcohol, where legal and licensed"
+            ]
+          },
+          {
+            "title": "Characteristics",
+            "bullets": [
+              "High turnover and frequent purchase",
+              "Low price per unit",
+              "Short or moderate shelf life",
+              "Strong competition and brand loyalty",
+              "Heavy use of promotions",
+              "Large volumes and wide distribution networks"
+            ]
+          },
+          {
+            "title": "Supply chain needs",
+            "bullets": [
+              "Fast and reliable replenishment: to avoid stock-outs.",
+              "Shelf life management: first-expiry-first-out stock rotation.",
+              "Temperature control: for chilled and frozen items.",
+              "Efficient warehousing and distribution: to serve many outlets.",
+              "Accurate forecasting: demand can be seasonal and promotional.",
+              "Packaging and labelling compliance: for each market."
+            ]
+          },
+          {
+            "title": "Import and export requirements",
+            "bullets": [
+              "Labelling: ingredients, nutrition, origin, expiry dates, language and manufacturer details.",
+              "Food safety and registrations: product registration, food import licences and inspection.",
+              "Certificates: health, halal, origin or quality certificates.",
+              "Minimum remaining shelf life: buyers and authorities may require a minimum percentage or number of days of shelf life on arrival.",
+              "Customs and duties: classification, duty and taxes."
+            ]
+          },
+          {
+            "title": "Gulf and Asian market notes",
+            "bullets": [
+              "Halal: many Gulf and Southeast Asian markets require or expect halal certification for food products from recognised bodies.",
+              "Language: Arabic labelling is commonly required in Gulf countries.",
+              "Registration: food authorities may require product registration and approval of labels.",
+              "Singapore: food importers deal with licensing and permit requirements from the national food agency."
+            ],
+            "paragraphs": [
+              "Requirements change, so check the latest rules for each market."
+            ]
+          },
+          {
+            "title": "Step by step: exporting FMCG",
+            "steps": [
+              "Check product regulations and labelling requirements in the target market.",
+              "Obtain required certificates and registrations.",
+              "Choose packaging and pack sizes suitable for the market.",
+              "Agree Incoterms, payment and shipping schedules with the distributor.",
+              "Plan transport, using reefers where needed.",
+              "Prepare documents and pre-clear if possible.",
+              "Monitor stock and shelf life, and plan replenishment."
+            ]
+          },
+          {
+            "title": "Common risks",
+            "bullets": [
+              "Short shelf life and delays at the port",
+              "Rejection for labelling errors",
+              "Temperature failures",
+              "Counterfeits and parallel imports",
+              "Margin pressure from retailers and promotions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why FMCG matters",
+        "paragraphs": [
+          "FMCG is a huge market with continuous demand. Reliable logistics and compliance are crucial because delays and mistakes quickly lead to lost sales and wasted stock."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "FMCG example",
+        "paragraphs": [
+          "A manufacturer exports packaged snacks to a Gulf distributor. The goods carry halal certification and Arabic labels, ship by container with enough shelf life remaining, and are distributed to retailers."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "High-volume, quick-selling consumer products.",
+          "Supply chains must be fast, reliable and compliant.",
+          "Shelf life and labelling are critical.",
+          "Halal and Arabic labelling matter in the Gulf.",
+          "Check import registration and certificates.",
+          "Plan cold chain where needed."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does FMCG mean?",
+        "answer": "Fast-moving consumer goods."
+      },
+      {
+        "question": "What are examples of FMCG?",
+        "answer": "Packaged food, drinks, toiletries and household products."
+      },
+      {
+        "question": "Does FMCG need special shipping?",
+        "answer": "Often, especially chilled and frozen items."
+      },
+      {
+        "question": "What is minimum shelf life on arrival?",
+        "answer": "The shelf life remaining that buyers or authorities require when goods arrive."
+      },
+      {
+        "question": "Do I need halal certification?",
+        "answer": "For many food products in Gulf and Southeast Asian markets, yes."
+      }
+    ],
+    "cta": "Exporting or importing FMCG between Asia and the Gulf? Contact Saudex Global for FCL, reefer and distribution support.",
+    "related": [
+      "Shelf Life",
+      "Halal Certification",
+      "Cold Chain",
+      "HoReCa",
+      "Wholesale and Distribution",
+      "Singapore Food Agency (SFA) Requirements"
+    ]
+  },
 }

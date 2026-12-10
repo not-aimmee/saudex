@@ -1437,4 +1437,142 @@ export const articles: Record<string, Article> = {
       "Verified Gross Mass (VGM)"
     ]
   },
+  "horeca": {
+    "eyebrow": "Freight glossary",
+    "title": "HoReCa (Hotels, Restaurants, Catering): Supply Chain, Requirements, Cold Chain and How to Supply the Hospitality Sector | Saudex Global",
+    "metaDescription": "HoReCa is the hotel, restaurant and catering sector, a major channel for food, beverage and supplies. Learn how the HoReCa supply chain works, what buyers need, cold chain, halal and certifications, pack sizes, distribution and how to supply HoReCa in the Gulf and Asia.",
+    "summary": "HoReCa stands for Hotels, Restaurants and Catering (or Cafés), the food service industry that buys goods in bulk from suppliers and distributors.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is HoReCa?",
+        "paragraphs": [
+          "HoReCa is a distribution channel separate from retail. It covers hotels, restaurants, cafés, caterers, airlines, canteens, cruise lines and similar businesses. These buyers use large quantities of food, beverages, packaging, cleaning products and equipment. They need consistent quality, frequent deliveries and products packed for professional kitchens."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How HoReCa works",
+        "subsections": [
+          {
+            "title": "What HoReCa buyers need",
+            "bullets": [
+              "Consistent quality and supply: menus depend on reliable ingredients.",
+              "Pack sizes: larger or portion-controlled packs suited to commercial kitchens.",
+              "Short lead times and frequent deliveries: with fast response to orders.",
+              "Cold chain and fresh produce: reliable temperature control.",
+              "Certifications: halal, HACCP, food safety and quality standards.",
+              "Documentation: clear labelling, certificates and traceability.",
+              "Competitive pricing and credit terms.",
+              "Technical support: menu ideas, product training and after-sales service."
+            ],
+            "paragraphs": [
+              "The HoReCa supply chain"
+            ],
+            "steps": [
+              "Producers and manufacturers make products suited to food service.",
+              "Importers and distributors import, store and distribute goods, often with refrigerated warehouses.",
+              "Delivery is made by trucks and vans to hotels, restaurants and caterers.",
+              "Direct supply may be used by large chains and hotel groups through central purchasing and tenders."
+            ]
+          },
+          {
+            "title": "Logistics requirements",
+            "bullets": [
+              "Reefer and chilled transport for dairy, meat, seafood, fruit and vegetables",
+              "Frozen storage and tight temperature monitoring",
+              "Dry storage for packaged goods",
+              "Fast, flexible delivery schedules with small and frequent drops",
+              "Strong inventory management to manage shelf life and avoid waste"
+            ]
+          },
+          {
+            "title": "Compliance",
+            "bullets": [
+              "Food import registration and labelling rules",
+              "Halal certification for relevant products in Gulf and Southeast Asian markets",
+              "Allergen and ingredient information",
+              "Traceability and recall readiness",
+              "Hygiene and cold chain records"
+            ]
+          },
+          {
+            "title": "Market notes",
+            "paragraphs": [
+              "Tourism, events and hospitality investment in the Gulf, Southeast Asia and India create strong demand for HoReCa supply. Buyers range from independent restaurants to international hotel groups and large catering companies. Success depends on reliability and relationships."
+            ]
+          },
+          {
+            "title": "Step by step: entering the HoReCa market",
+            "steps": [
+              "Research demand and competitors in your target market.",
+              "Check import rules, registration and certification requirements.",
+              "Choose products and pack sizes that suit food service.",
+              "Find distributors with HoReCa customers and cold chain capability.",
+              "Agree pricing, terms and delivery schedules.",
+              "Provide samples, specifications and certificates.",
+              "Support with marketing, training and service."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why HoReCa matters",
+        "paragraphs": [
+          "It is a large, steady buyer of food and beverage products. Meeting its standards for quality, consistency and logistics can open long-term contracts."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "HoReCa example",
+        "paragraphs": [
+          "An exporter of frozen foods ships reefer containers to a Gulf distributor with refrigerated warehouses. The distributor delivers small orders to hotels and restaurants several times a week."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Hotels, restaurants and catering as a distribution channel.",
+          "Needs consistent supply, pack sizes and cold chain.",
+          "Certifications such as halal and HACCP are often required.",
+          "Distributors play a key role.",
+          "Reliability wins contracts.",
+          "Plan shelf life and delivery frequency."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does HoReCa mean?",
+        "answer": "Hotels, restaurants and catering (or cafés)."
+      },
+      {
+        "question": "Is HoReCa the same as foodservice?",
+        "answer": "The terms overlap."
+      },
+      {
+        "question": "What do HoReCa buyers want?",
+        "answer": "Quality, consistency, reliability, the right pack sizes and good service."
+      },
+      {
+        "question": "Do I need a distributor?",
+        "answer": "Often yes, for storage and frequent delivery."
+      },
+      {
+        "question": "Is halal certification needed?",
+        "answer": "For many food products in Gulf and some Asian markets, yes."
+      }
+    ],
+    "cta": "Supplying hotels, restaurants and caterers across the Gulf and Asia? Contact Saudex Global for reefer and distribution logistics.",
+    "related": [
+      "FMCG (Fast-Moving Consumer Goods)",
+      "Cold Chain",
+      "Reefer Container",
+      "Halal Certification",
+      "Wholesale and Distribution",
+      "Shelf Life"
+    ]
+  },
 }

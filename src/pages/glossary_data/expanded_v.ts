@@ -509,4 +509,448 @@ export const articles: Record<string, Article> = {
       "Gross Weight and Net Weight"
     ]
   },
+  "vendor": {
+    "eyebrow": "Freight glossary",
+    "title": "Vendor: Meaning, Vendor vs Supplier, Vendor Onboarding, Vendor Management and Three-Way Match | Saudex Global",
+    "metaDescription": "A vendor sells goods or services to a buyer. Learn how vendor differs from supplier, how vendor onboarding and due diligence work, vendor master data, performance scorecards, risk management, three-way matching and best practice.",
+    "summary": "A vendor is a person or company that sells goods or services to another business or consumer.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is a Vendor?",
+        "paragraphs": [
+          "In procurement, vendor and supplier are often used interchangeably. Some organisations use \"vendor\" for anyone who invoices them, including service providers, and \"supplier\" for those who provide goods or materials. The vendor appears in the buyer's accounts payable system as a payee."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How a Vendor works",
+        "subsections": [
+          {
+            "title": "Vendor lifecycle",
+            "steps": [
+              "Identify and select: find potential vendors and evaluate them.",
+              "Onboard: collect registration details, tax numbers, bank details and compliance documents.",
+              "Approve: add the vendor to the approved vendor list (AVL) and vendor master data.",
+              "Order: issue purchase orders and agree terms.",
+              "Receive and verify: check goods or services against orders.",
+              "Pay: match invoice, purchase order and goods receipt before payment.",
+              "Review: assess performance and risk periodically.",
+              "Renew or offboard: continue, improve or end the relationship."
+            ]
+          },
+          {
+            "title": "Vendor onboarding and due diligence",
+            "bullets": [
+              "Legal name, registration and ownership",
+              "Tax registration and bank account verification",
+              "Sanctions and conflict-of-interest screening",
+              "Financial stability and references",
+              "Insurance, licences and certifications",
+              "Quality and compliance records",
+              "Information security checks, where relevant",
+              "Code of conduct and compliance agreements"
+            ]
+          },
+          {
+            "title": "Three-way matching",
+            "paragraphs": [
+              "Many companies match three documents before paying a vendor:"
+            ],
+            "steps": [
+              "The purchase order (what was ordered)",
+              "The goods receipt note or proof of delivery (what was received)",
+              "The vendor invoice (what is being charged) If the three match, payment is approved. This helps to prevent errors and fraud."
+            ]
+          },
+          {
+            "title": "Vendor management practices",
+            "bullets": [
+              "Vendor scorecards: track delivery, quality, price, responsiveness and compliance.",
+              "Contracts and service levels: agree clear terms.",
+              "Regular reviews: meet to discuss performance and improvements.",
+              "Risk management: monitor financial, operational, regulatory and cyber risks.",
+              "Consolidation: reduce the number of vendors where it brings savings, but avoid dependency.",
+              "Spend analysis: understand how much is spent with each vendor."
+            ]
+          },
+          {
+            "title": "Payment fraud and controls",
+            "bullets": [
+              "Verify any changes to bank details through a trusted channel.",
+              "Separate duties for creating vendors, approving invoices and releasing payments.",
+              "Monitor duplicate invoices and unusual patterns.",
+              "Keep an audit trail."
+            ]
+          },
+          {
+            "title": "Vendor vs supplier vs contractor",
+            "bullets": [
+              "Vendor: a seller of goods or services, from the buyer's accounting perspective.",
+              "Supplier: usually a provider of goods or materials.",
+              "Contractor: performs work or services under a contract, often on site."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Vendor registration and tax rules vary by country, and cross-border vendors may need to provide specific tax forms or registrations. Banks and compliance teams in Singapore, Malaysia, the Gulf and India also require vendor and counterparty checks for payments."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Vendor matters",
+        "paragraphs": [
+          "Good vendor management reduces cost and risk and improves quality and service. Weak controls can lead to fraud, errors and supply disruptions."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Vendor example",
+        "paragraphs": [
+          "A company onboards a packaging vendor by collecting registration and bank details, screening against sanctions lists and approving it on the vendor list. It pays only after matching the PO, goods receipt and invoice."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "A seller of goods or services to a buyer.",
+          "Often used interchangeably with supplier.",
+          "Onboard with due diligence and verify bank details.",
+          "Use three-way matching before payment.",
+          "Track performance with scorecards.",
+          "Manage risk and avoid dependency."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a vendor?",
+        "answer": "A person or company that sells goods or services to a business."
+      },
+      {
+        "question": "Vendor vs supplier?",
+        "answer": "They are often used interchangeably."
+      },
+      {
+        "question": "What is vendor onboarding?",
+        "answer": "Collecting and verifying information before approving a vendor."
+      },
+      {
+        "question": "What is three-way match?",
+        "answer": "Matching the PO, goods receipt and invoice."
+      },
+      {
+        "question": "How do I prevent vendor payment fraud?",
+        "answer": "Verify bank changes and separate duties."
+      }
+    ],
+    "cta": "Looking for a reliable logistics vendor with transparent documentation? Contact Saudex Global.",
+    "related": [
+      "Supplier",
+      "Supplier Qualification",
+      "Purchase Order (PO)",
+      "KYC (Know Your Customer)",
+      "Key Account",
+      "Supplier Audit"
+    ]
+  },
+  "vendor-managed-inventory-vmi": {
+    "eyebrow": "Freight glossary",
+    "title": "Vendor Managed Inventory (VMI): How It Works, Benefits, Risks, VMI vs Consignment and How to Implement It | Saudex Global",
+    "metaDescription": "VMI is an arrangement where the supplier monitors and replenishes a customer's inventory. Learn how it works, the data needed, benefits and risks, VMI vs consignment stock, KPIs, implementation steps and how VMI works with imported goods.",
+    "summary": "Vendor managed inventory (VMI) is an arrangement in which the supplier monitors and replenishes a customer's inventory.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Vendor Managed Inventory?",
+        "paragraphs": [
+          "Instead of the customer placing orders when stock is low, the supplier sees the customer's sales and stock data and decides when and how much to send. The goal is to reduce stock-outs, lower inventory costs and smooth demand and supply planning for both sides."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Vendor Managed Inventory works",
+        "subsections": [
+          {
+            "title": "Step by step",
+            "steps": [
+              "The customer shares stock levels, sales data and forecasts with the supplier, often through EDI or an online portal.",
+              "The supplier sets minimum and maximum stock levels with the customer.",
+              "The supplier monitors inventory and creates replenishment orders.",
+              "Goods are shipped to the customer or its warehouse.",
+              "The customer confirms receipt, and invoicing follows the agreed terms.",
+              "Both parties review performance and adjust parameters."
+            ]
+          },
+          {
+            "title": "VMI vs consignment stock",
+            "bullets": [
+              "VMI: the supplier manages replenishment, but title may pass to the customer on delivery, depending on the agreement.",
+              "Consignment stock: the supplier retains ownership until the customer uses or sells the goods."
+            ],
+            "paragraphs": [
+              "VMI and consignment can be combined, so check the contract terms."
+            ]
+          },
+          {
+            "title": "Benefits",
+            "bullets": [
+              "Fewer stock-outs and emergency orders",
+              "Lower inventory at the customer",
+              "Better visibility of demand for the supplier",
+              "Smoother production and delivery planning",
+              "Lower admin and order processing costs",
+              "Stronger partnership"
+            ]
+          },
+          {
+            "title": "Risks and challenges",
+            "bullets": [
+              "Dependence on accurate, timely data",
+              "Supplier may overstock to push volume if rules are unclear",
+              "Disputes over ownership, damage and obsolete stock",
+              "IT integration costs",
+              "Not suitable for all products or relationships"
+            ]
+          },
+          {
+            "title": "Key terms to agree",
+            "bullets": [
+              "Minimum and maximum stock levels",
+              "Data sharing and responsibilities",
+              "Ownership and risk of goods",
+              "Payment terms and invoicing triggers",
+              "Handling of slow-moving and obsolete stock",
+              "Service levels and KPIs",
+              "Duration and termination"
+            ]
+          },
+          {
+            "title": "KPIs for VMI",
+            "bullets": [
+              "Stock-out rate and fill rate",
+              "Inventory turnover and days of inventory",
+              "Forecast accuracy",
+              "On-time delivery",
+              "Cost per order and total logistics cost"
+            ]
+          },
+          {
+            "title": "VMI with imported goods",
+            "paragraphs": [
+              "Long lead times, customs clearance and transit variability make VMI more complex across borders. Options include:"
+            ],
+            "bullets": [
+              "A local warehouse or bonded warehouse near the customer, managed by the supplier or a 3PL",
+              "Regular shipments by sea or air with safety stock",
+              "Clear Incoterms and customs responsibilities"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "VMI is used in retail, manufacturing and healthcare in Asia, the Gulf and India, often with regional warehouses. Make sure data systems, customs processes and contracts support the model."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Vendor Managed Inventory matters",
+        "paragraphs": [
+          "Done well, it improves availability and reduces cost for both parties. It requires trust, data and clear rules."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Vendor Managed Inventory example",
+        "paragraphs": [
+          "A manufacturer supplies a retailer. The retailer shares daily sales data, and the manufacturer replenishes the retailer's warehouse when stock reaches the minimum level."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Supplier monitors and replenishes customer stock.",
+          "Requires shared data and clear rules.",
+          "Different from consignment, though they can be combined.",
+          "Benefits include fewer stock-outs and lower inventory.",
+          "Agree ownership, payment and obsolete stock terms.",
+          "Imports need local stock and customs planning."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is VMI?",
+        "answer": "An arrangement where the supplier manages the customer's inventory."
+      },
+      {
+        "question": "What is the difference between VMI and consignment?",
+        "answer": "In consignment the supplier keeps ownership until use or sale."
+      },
+      {
+        "question": "What data does VMI need?",
+        "answer": "Stock levels, sales and forecasts."
+      },
+      {
+        "question": "Can VMI work for imports?",
+        "answer": "Yes, with local warehousing and careful planning."
+      },
+      {
+        "question": "Who owns the stock?",
+        "answer": "It depends on the agreement."
+      }
+    ],
+    "cta": "Want bonded warehousing and replenishment support for VMI in Asia or the Gulf? Contact Saudex Global.",
+    "related": [
+      "Safety Stock",
+      "Just-in-Time (JIT)",
+      "Inventory Turnover",
+      "Warehousing",
+      "Supplier",
+      "Electronic Data Interchange (EDI)"
+    ]
+  },
+  "voyage-number": {
+    "eyebrow": "Freight glossary",
+    "title": "Voyage Number: Meaning, Vessel and Voyage Format (e.g. 042E), How to Read It and How to Use It to Track Cargo | Saudex Global",
+    "metaDescription": "A voyage number identifies a specific sailing of a vessel on a service. Learn how voyage numbers are formatted, what the letters mean, how vessel name and voyage appear on bookings and bills of lading, how to use them for tracking and what happens when they change.",
+    "summary": "A voyage number is a code that identifies a specific sailing of a vessel on a service.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is a Voyage Number?",
+        "paragraphs": [
+          "Together with the vessel name, the voyage number identifies one particular trip. A ship makes many voyages over time, each with its own voyage number. The number appears on schedules, booking confirmations, bills of lading, manifests, customs filings and tracking systems."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How a Voyage Number works",
+        "subsections": [
+          {
+            "title": "Format",
+            "paragraphs": [
+              "Formats vary by carrier, but many voyage numbers combine digits with a letter or letters that indicate direction or service. For example, a number such as \"042E\" might mean voyage 42 in an eastbound direction, and \"W\" might mean westbound. Carriers also use a service or loop code to identify the route."
+            ]
+          },
+          {
+            "title": "Where it appears",
+            "bullets": [
+              "Booking confirmation",
+              "Bill of lading",
+              "Cargo manifest and customs filings",
+              "Arrival notice",
+              "Carrier tracking pages and schedules",
+              "Terminal systems"
+            ]
+          },
+          {
+            "title": "Why it matters",
+            "bullets": [
+              "Identifying the exact sailing: vessels have many voyages, so the number clarifies which one your cargo is on.",
+              "Matching documents: B/L, booking and customs data should show the same vessel and voyage.",
+              "L/C compliance: banks check vessel and shipment details.",
+              "Tracking: needed for accurate schedule searches.",
+              "Customs: manifest filings are linked to specific voyages."
+            ]
+          },
+          {
+            "title": "What happens if the voyage changes",
+            "paragraphs": [
+              "If your cargo is moved to another sailing because of a rollover or schedule change, the vessel and voyage details change. Check that the bill of lading and other documents reflect the actual sailing."
+            ]
+          },
+          {
+            "title": "Step by step: using vessel and voyage details",
+            "steps": [
+              "Note the vessel name and voyage number from your booking.",
+              "Check them against the bill of lading draft.",
+              "Use them to look up schedules and port events.",
+              "Share them with your customs broker for pre-arrival filings.",
+              "Watch for changes and update documents if needed."
+            ]
+          },
+          {
+            "title": "Common issues",
+            "bullets": [
+              "Different voyage numbers for different legs, such as feeder and mother vessel voyages",
+              "Voyage numbers at origin and destination that appear different because carriers use different numbering systems for connecting services",
+              "Typos in documents causing mismatches",
+              "Using only the vessel name, which can match several voyages"
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Vessel and voyage details are used in customs and port systems in Singapore, Malaysia, the Gulf, India and elsewhere to link manifests to arrivals. Accurate data helps cargo clear quickly."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why the Voyage Number matters",
+        "paragraphs": [
+          "It is a small detail that links your cargo to a specific sailing. Mistakes can cause delays in tracking, clearance and payment."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Voyage Number example",
+        "paragraphs": [
+          "A bill of lading shows vessel name and voyage 042E. The consignee uses these details to check the arrival schedule and give them to its customs broker."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Identifies a specific sailing.",
+          "Used with the vessel name.",
+          "Appears on bookings, B/Ls and manifests.",
+          "Format varies by carrier.",
+          "Check documents for correct vessel and voyage.",
+          "Changes if cargo moves to another sailing."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a voyage number?",
+        "answer": "A code for a particular trip of a vessel."
+      },
+      {
+        "question": "What does the letter in a voyage number mean?",
+        "answer": "Often the direction, such as east or west."
+      },
+      {
+        "question": "Why does my cargo show two voyage numbers?",
+        "answer": "Because it may travel on several vessels."
+      },
+      {
+        "question": "Does the voyage number change if I am rolled?",
+        "answer": "Yes, to the new sailing."
+      },
+      {
+        "question": "Where do I find it?",
+        "answer": "On the booking confirmation and bill of lading."
+      }
+    ],
+    "cta": "Want accurate vessel and voyage details and reliable schedules for your shipments? Contact Saudex Global.",
+    "related": [
+      "Vessel",
+      "Bill of Lading (B/L)",
+      "Booking Confirmation",
+      "Tracking and Tracing",
+      "Rollover",
+      "Manifest"
+    ]
+  },
 }

@@ -16,6 +16,8 @@ export default function Header() {
   const [drawerAboutOpen, setDrawerAboutOpen] = useState(false);
    const [navbarResourcesOpen, setNavbarResourcesOpen] = useState(false);
   const [drawerResourcesOpen, setDrawerResourcesOpen] = useState(false);
+  const [drawerToolsOpen, setDrawerToolsOpen] = useState(false);
+  const [navbarToolsOpen, setNavbarToolsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 const location = useLocation();
@@ -86,6 +88,7 @@ useEffect(() => {
       setDrawerIndustriesOpen(false);
       setDrawerAboutOpen(false);
       setDrawerResourcesOpen(false);
+      setDrawerToolsOpen(false);
     }
   };
 
@@ -94,7 +97,7 @@ useEffect(() => {
     <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
       ${isScrolled ? 'bg-[#031926]/80 backdrop-blur-md' : 'bg-transparent'}
     `}>
-      <div className="w-full px-10 sm:px-6 md:px-10 lg:px-16 ">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex items-center h-16 md:h-20">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center gap-2">
@@ -103,15 +106,15 @@ useEffect(() => {
   src={useBlackText ? "/saudex-logo-light.svg" : "/saudex-logo.svg"}
   onClick={goHome}
   alt="Saudex Global"
-  className="h-12 mt-6 ml-4 mb-6 w-[185px] shrink-0 cursor-pointer lg:h-14 lg:w-[215px]"
+  className="h-10 w-[155px] shrink-0 cursor-pointer sm:w-[175px] lg:h-12 lg:w-[185px]"
   draggable={false}
 /> </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-4 ml-65 ">
+          <nav className="hidden flex-1 items-center justify-end gap-8 mr-6 lg:flex">
             <Link
               to="/"
-              className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
+              className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
             >
               {TEXT.nav.home}
             </Link>
@@ -122,7 +125,7 @@ useEffect(() => {
                 onMouseEnter={() => setNavbarAboutOpen(true)}
                 onMouseLeave={() => setNavbarAboutOpen(false)}
                 onClick={() => scrollToSection('about')}
-                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
+                className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
               >
                 {TEXT.nav.about}
               </button>
@@ -165,7 +168,7 @@ useEffect(() => {
                 onMouseEnter={() => setNavbarServicesOpen(true)}
                 onMouseLeave={() => setNavbarServicesOpen(false)}
                 onClick={() => scrollToSection('services')}
-                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
+                className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
               >
                 {TEXT.nav.services}
               </button>
@@ -241,7 +244,7 @@ useEffect(() => {
                 onMouseEnter={() => setNavbarIndustriesOpen(true)}
                 onMouseLeave={() => setNavbarIndustriesOpen(false)}
                 onClick={() => scrollToSection('industries')}
-                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
+                className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
               >
                 {TEXT.nav.industries}
                 </button>
@@ -298,13 +301,46 @@ useEffect(() => {
                 </div>
               )}
             </div>
+            {/*Tools  Dropdown */}
+            <div className="relative">
+              <button
+                onMouseEnter={() => setNavbarToolsOpen(true)}
+                onMouseLeave={() => setNavbarToolsOpen(false)}
+                onClick={() => scrollToSection('tools')}
+                className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
+              >
+                Tools
+              </button>
+              {navbarToolsOpen && (
+                <div
+                  onMouseEnter={() => setNavbarToolsOpen(true)}
+                  onMouseLeave={() => setNavbarToolsOpen(false)}
+                  className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
+                >
+                  <Link
+                    to="/tools/chargeable_weight_calculator/"
+                    onClick={() => setNavbarToolsOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Chargeable Weight Calculator & CBM
+                  </Link>
+                   <Link
+                    to="/tools/container_load_calculator/"
+                    onClick={() => setNavbarToolsOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Container Load Calculator
+                  </Link>
+                </div>
+              )}
+            </div>
             {/* Resources Dropdown */}
             <div className="relative">
               <button
                 onMouseEnter={() => setNavbarResourcesOpen(true)}
                 onMouseLeave={() => setNavbarResourcesOpen(false)}
                 onClick={() => scrollToSection('resources')}
-                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}
+                className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
               >
                 Resources
               </button>
@@ -325,13 +361,13 @@ useEffect(() => {
               )}
             </div>
              <Link to="/contact/"
-                className={`px-6 py-4 ${navText} font-generalsans font-regular text-lg tracking-wider transition-colors flex items-center gap-1`}>
+                className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}>
         {TEXT.nav.contact}
       </Link>
           </nav>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-4 ml-auto">
+          <div className="ml-auto flex items-center lg:hidden">
             <button
               aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMenuOpen}
@@ -452,6 +488,31 @@ className={`p-2 ${navText} transition-colors`}            >
     </Link>
     <Link to="/industries/agriculture/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
       Agri-Commodities & Palm Oil
+    </Link>
+  </div>
+)}
+<button
+  onClick={() => setDrawerToolsOpen(prev => !prev)}
+  className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+>
+  Tools
+  <ChevronDown className={`w-4 h-4 transition-transform ${drawerToolsOpen ? "rotate-180" : ""}`} />
+</button>
+{drawerToolsOpen && (
+  <div className="ml-4 flex flex-col space-y-2">
+    <Link
+      to="/tools/chargeable_weight_calculator/"
+      onClick={() => setIsMenuOpen(false)}
+      className="text-[#F5FBEF] font-generalsans text-left"
+    >
+      Chargeable Weight Calculator &amp; CBM
+    </Link>
+    <Link
+      to="/tools/container_load_calculator/"
+      onClick={() => setIsMenuOpen(false)}
+      className="text-[#F5FBEF] font-generalsans text-left"
+    >
+      Container Load Calculator
     </Link>
   </div>
 )}

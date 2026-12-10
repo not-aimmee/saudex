@@ -437,4 +437,544 @@ export const articles: Record<string, Article> = {
       "Licensed Warehouse (Malaysia)"
     ]
   },
+  "wholesale-and-distribution": {
+    "eyebrow": "Freight glossary",
+    "title": "Wholesale and Distribution: Meaning, Types of Wholesalers, Distribution Channels, Margins and How the Model Works | Saudex Global",
+    "metaDescription": "Wholesale and distribution move goods from manufacturers to retailers and other businesses in bulk. Learn the types of wholesalers and distributors, channel structures, margins, logistics needs, financing and how to enter wholesale in Asia and the Gulf.",
+    "summary": "Wholesale and distribution is the business of buying goods in bulk from producers and selling them to retailers or other businesses.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is Wholesale and Distribution?",
+        "paragraphs": [
+          "Wholesalers and distributors bridge the gap between manufacturers and retailers. They buy large quantities, hold stock, break bulk into smaller lots, sell to many customers and often provide credit, delivery and marketing support. Manufacturers use them to reach markets without building their own sales and logistics networks."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How Wholesale and Distribution works",
+        "subsections": [
+          {
+            "title": "Types",
+            "bullets": [
+              "Wholesaler: buys from producers and sells to retailers or other businesses, without necessarily having an exclusive agreement.",
+              "Distributor: often has an agreement with a manufacturer to distribute its products in a territory.",
+              "Master distributor: the main distributor in a country or region, which may appoint sub-distributors.",
+              "Sub-distributor or dealer: sells to retailers and end customers.",
+              "Cash-and-carry wholesaler: customers pick up goods and pay at the time.",
+              "Trading company: buys and sells goods, often across borders."
+            ]
+          },
+          {
+            "title": "Distribution channels",
+            "bullets": [
+              "Direct: manufacturer to retailer or customer.",
+              "Indirect: manufacturer to distributor to retailer.",
+              "Multi-tier: manufacturer to master distributor to sub-distributor to retailer.",
+              "Online and omnichannel: mixing physical and online sales."
+            ]
+          },
+          {
+            "title": "How margins work",
+            "paragraphs": [
+              "Each party in the chain adds a margin to cover costs and profit. The more tiers, the higher the final price. Manufacturers balance reach and price when choosing the channel structure. Distributors also earn from volume rebates, promotions and services."
+            ]
+          },
+          {
+            "title": "Functions of wholesalers and distributors",
+            "bullets": [
+              "Buying and importing goods",
+              "Warehousing and inventory management",
+              "Breaking bulk and repacking",
+              "Selling, promoting and credit",
+              "Delivery and logistics",
+              "After-sales support and returns",
+              "Market information for suppliers"
+            ]
+          },
+          {
+            "title": "Logistics and financing needs",
+            "bullets": [
+              "Efficient import clearance and warehousing",
+              "Delivery fleets or partners",
+              "Working capital for inventory and customer credit",
+              "Trade finance, such as letters of credit, supplier credit and receivables financing",
+              "Systems for inventory, orders and invoicing"
+            ]
+          },
+          {
+            "title": "Step by step: setting up in wholesale and distribution",
+            "steps": [
+              "Choose product categories and target customers.",
+              "Check licences, registrations and import rules.",
+              "Find suppliers and negotiate distribution terms.",
+              "Set up warehousing, delivery and systems.",
+              "Build a customer base and sales team.",
+              "Arrange financing and credit control.",
+              "Monitor performance and margins."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Wholesale and distribution are major sectors in the Gulf, India and Southeast Asia, where trading companies and distributors connect global brands with retailers and food service businesses. Local relationships, licences and logistics capability are important."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why Wholesale and Distribution matters",
+        "paragraphs": [
+          "It provides access to markets, reduces risk for suppliers and gives retailers variety and convenience. Efficiency in logistics and credit management determines success."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Wholesale and Distribution example",
+        "paragraphs": [
+          "A distributor imports goods from Asia, stores them in a warehouse and supplies hundreds of retailers, offering credit and weekly deliveries."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Buying in bulk and selling to businesses.",
+          "Includes wholesalers, distributors and trading companies.",
+          "Channels can be direct, indirect or multi-tier.",
+          "Margins build through the chain.",
+          "Logistics and financing are critical.",
+          "Local licences and relationships matter."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is wholesale and distribution?",
+        "answer": "Bulk buying and selling to retailers and businesses."
+      },
+      {
+        "question": "What is the difference between a wholesaler and a distributor?",
+        "answer": "Distributors often have formal agreements with manufacturers."
+      },
+      {
+        "question": "What is a master distributor?",
+        "answer": "The main distributor for a country or region."
+      },
+      {
+        "question": "How do distributors make money?",
+        "answer": "From margins, rebates and services."
+      },
+      {
+        "question": "Do I need a licence?",
+        "answer": "Often, to import and trade certain goods."
+      }
+    ],
+    "cta": "Building a distribution business or supplying distributors in Asia and the Gulf? Contact Saudex Global for freight, bonded storage and delivery support.",
+    "related": [
+      "Distributor",
+      "Agent",
+      "FMCG (Fast-Moving Consumer Goods)",
+      "Private Label",
+      "Warehousing",
+      "Trade Finance"
+    ]
+  },
+  "white-label": {
+    "eyebrow": "Freight glossary",
+    "title": "White Label Products: Meaning, White Label vs Private Label, How to Start, Risks and Compliance for Importers | Saudex Global",
+    "metaDescription": "White label products are generic products made by one manufacturer and rebranded by many sellers. Learn how white labelling works, white label vs private label and OEM, the steps to launch, costs, quality and labelling compliance and the risks of generic products.",
+    "summary": "White label products are generic products made by one manufacturer that other companies rebrand and sell as their own.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is White Label?",
+        "paragraphs": [
+          "The manufacturer produces a standard product, usually with little or no customisation. Different sellers add their own labels, logos and packaging. The product is the same, but the brand differs. White labelling lets sellers launch quickly without developing or manufacturing the product."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How White Label works",
+        "subsections": [
+          {
+            "title": "White label vs private label vs OEM",
+            "bullets": [
+              "White label: a ready-made generic product, available to many sellers.",
+              "Private label: made specifically for one brand, often with custom specifications or exclusive formulations.",
+              "OEM: the manufacturer produces to the buyer's design."
+            ],
+            "paragraphs": [
+              "The boundaries blur in practice, so check what exclusivity and customisation you are getting."
+            ]
+          },
+          {
+            "title": "Step by step: launching a white label product",
+            "steps": [
+              "Research the market: demand, competition, price points and regulations.",
+              "Choose a product category suited to white labelling.",
+              "Find manufacturers or suppliers: shortlist and qualify them.",
+              "Request samples and test quality and safety.",
+              "Agree commercial terms: price, MOQ, lead time, packaging and labelling.",
+              "Design branding and packaging: name, logo, label content and language.",
+              "Check compliance: product standards, labelling and import rules for each market.",
+              "Order, inspect and ship.",
+              "Sell, monitor feedback and improve."
+            ]
+          },
+          {
+            "title": "Benefits",
+            "bullets": [
+              "Fast time to market",
+              "Lower development and manufacturing costs",
+              "Low MOQs in some cases",
+              "Ability to test products and markets"
+            ]
+          },
+          {
+            "title": "Risks",
+            "bullets": [
+              "Limited differentiation: competitors may sell the same product.",
+              "Quality inconsistency: if the supplier changes materials or processes.",
+              "Product liability: the brand owner may be responsible to customers.",
+              "Supplier dependence: and risk of supplier selling directly or to competitors.",
+              "Labelling and regulatory non-compliance: especially for food, cosmetics, electronics and children's products."
+            ]
+          },
+          {
+            "title": "How to reduce risk",
+            "bullets": [
+              "Test and approve samples, and keep reference samples.",
+              "Use written agreements covering quality, exclusivity where possible and confidentiality.",
+              "Inspect before shipment.",
+              "Check that labels meet local rules, including language and warnings.",
+              "Keep alternative suppliers.",
+              "Insure against product liability where appropriate."
+            ]
+          },
+          {
+            "title": "Logistics and customs",
+            "paragraphs": [
+              "White label goods follow standard import procedures. Accurate invoices, HS codes and certificates of origin are needed. If you add labels after import, check whether relabelling in bonded or free zone storage is allowed and what customs rules apply."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Many sellers in Singapore, Malaysia, the Gulf and India source white label products from Asian manufacturers for e-commerce and retail. Ensure the products meet destination market standards, particularly for electronics, cosmetics and food."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why White Label matters",
+        "paragraphs": [
+          "It is a low-barrier route to building a brand, but long-term success needs quality control, compliance and differentiation."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "White Label example",
+        "paragraphs": [
+          "A seller buys a standard product from a manufacturer, adds its brand and packaging and sells it online."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Generic product rebranded by sellers.",
+          "Different from private label and OEM.",
+          "Fast and low cost, but little differentiation.",
+          "Quality, labelling and compliance are the brand owner's responsibility.",
+          "Use samples, inspection and contracts.",
+          "Plan for supplier risk."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a white label product?",
+        "answer": "A generic product that sellers rebrand."
+      },
+      {
+        "question": "What is the difference between white label and private label?",
+        "answer": "Private label is usually customised for one brand."
+      },
+      {
+        "question": "Is white label legal?",
+        "answer": "Yes, if the product and labelling comply with the law."
+      },
+      {
+        "question": "Who is responsible for product quality?",
+        "answer": "The brand owner is responsible to customers."
+      },
+      {
+        "question": "Can I get exclusivity?",
+        "answer": "Sometimes, by agreement."
+      }
+    ],
+    "cta": "Importing white label or private label products and need shipping and compliance support? Contact Saudex Global.",
+    "related": [
+      "Private Label",
+      "OEM and ODM",
+      "Minimum Order Quantity (MOQ)",
+      "Quality Control (QC)",
+      "Pre-Shipment Inspection (PSI)",
+      "Supplier"
+    ]
+  },
+  "wto-world-trade-organization": {
+    "eyebrow": "Freight glossary",
+    "title": "WTO (World Trade Organization): What It Does, MFN, Trade Facilitation Agreement, Customs Valuation and Dispute Settlement | Saudex Global",
+    "metaDescription": "The WTO sets rules for global trade and settles disputes between members. Learn how the WTO works, key principles such as MFN and national treatment, the Trade Facilitation Agreement, customs valuation and how WTO rules affect tariffs and importers and exporters.",
+    "summary": "The World Trade Organization (WTO) is the international organisation that sets rules for trade between nations and helps resolve trade disputes.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is the WTO?",
+        "paragraphs": [
+          "The WTO began in 1995 and is based in Geneva. It has more than 160 members, including Singapore, Malaysia, India, the United Arab Emirates and Saudi Arabia. It administers trade agreements, provides a forum for negotiations, monitors national trade policies and operates a dispute settlement system."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How the WTO works",
+        "subsections": [
+          {
+            "title": "Key principles",
+            "bullets": [
+              "Most favoured nation (MFN): members should give the same trade treatment to all other members, with exceptions such as free trade agreements.",
+              "National treatment: imported goods should be treated no less favourably than local goods once they have entered the market.",
+              "Transparency: members publish trade rules and notify changes.",
+              "Bound tariffs: members commit to maximum tariff levels.",
+              "Non-tariff measures: rules to ensure measures such as standards and licensing are not used as hidden barriers."
+            ]
+          },
+          {
+            "title": "Agreements relevant to traders",
+            "bullets": [
+              "GATT: the General Agreement on Tariffs and Trade, covering trade in goods.",
+              "Agreement on Customs Valuation: rules for determining the customs value of imported goods, with transaction value as the main method.",
+              "Agreement on Rules of Origin: aims to make non-preferential rules of origin transparent and fair.",
+              "Import licensing agreement: rules for licensing procedures.",
+              "Technical barriers to trade and sanitary and phytosanitary agreements: rules for standards, safety and health measures.",
+              "Anti-dumping, subsidies and safeguards agreements: rules for trade remedies.",
+              "Trade Facilitation Agreement (TFA): entered into force in 2017 and aims to simplify and speed up customs procedures, such as publishing information, using advance rulings, risk management, single windows and faster release of goods."
+            ]
+          },
+          {
+            "title": "Dispute settlement",
+            "paragraphs": [
+              "Members can bring disputes to the WTO if they believe another member is breaking the rules. The system involves consultations, panels and, in principle, appeals. The system's appellate function has faced difficulties in recent years, so the process and its effectiveness are subject to ongoing discussion."
+            ]
+          },
+          {
+            "title": "How WTO rules affect businesses",
+            "bullets": [
+              "Tariffs: members' applied tariffs must stay within bound levels, and MFN rates apply unless an exception such as a trade agreement applies.",
+              "Customs procedures: the TFA encourages simpler documentation, faster clearance and transparency.",
+              "Trade remedies: anti-dumping and countervailing duties must follow WTO rules.",
+              "Standards and regulations: member measures should not create unnecessary barriers."
+            ]
+          },
+          {
+            "title": "Where to find information",
+            "paragraphs": [
+              "The WTO publishes tariff data, trade statistics, country profiles, notifications and dispute documents. Importers and exporters can use these sources to understand market conditions and obligations."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Singapore, Malaysia, India, the UAE and Saudi Arabia are WTO members and apply its rules in their tariff, customs valuation and trade facilitation practices. Specific national implementation differs, so check local rules."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why the WTO matters",
+        "paragraphs": [
+          "It provides the rulebook that makes international trade more predictable. Many everyday elements of trade, from customs valuation to MFN tariffs, rest on WTO agreements."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "WTO example",
+        "paragraphs": [
+          "An importer in a WTO member country pays the MFN tariff on goods from another member, unless a trade agreement offers a lower rate. Customs values the goods using the WTO valuation rules."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "International body setting and monitoring trade rules.",
+          "Key principles include MFN and national treatment.",
+          "Agreements cover tariffs, valuation, origin, licensing and trade remedies.",
+          "The Trade Facilitation Agreement simplifies customs procedures.",
+          "Dispute settlement helps resolve conflicts.",
+          "Rules affect everyday importing and exporting."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the WTO?",
+        "answer": "The organisation that sets rules for international trade."
+      },
+      {
+        "question": "What is MFN?",
+        "answer": "Most favoured nation treatment, giving all members the same trade terms."
+      },
+      {
+        "question": "What is the Trade Facilitation Agreement?",
+        "answer": "A WTO agreement to simplify customs and border procedures."
+      },
+      {
+        "question": "Does the WTO set my tariffs?",
+        "answer": "Members set their own tariffs within agreed limits."
+      },
+      {
+        "question": "Which countries are members?",
+        "answer": "More than 160, including Singapore, Malaysia, India, the UAE and Saudi Arabia."
+      }
+    ],
+    "cta": "Want practical help applying trade rules to your imports and exports? Contact Saudex Global.",
+    "related": [
+      "MFN (Most Favoured Nation) Tariff",
+      "Trade Facilitation",
+      "Customs Valuation",
+      "WCO (World Customs Organization)",
+      "Free Trade Agreement (FTA)",
+      "Non-Tariff Barrier"
+    ]
+  },
+  "wco-world-customs-organization": {
+    "eyebrow": "Freight glossary",
+    "title": "WCO (World Customs Organization): What It Does, HS Convention, SAFE Framework, Kyoto Convention and Why It Matters for Traders | Saudex Global",
+    "metaDescription": "The WCO is the intergovernmental body for customs and the custodian of the Harmonized System. Learn what the WCO does, the HS Convention, the SAFE Framework of Standards behind AEO programmes, the Revised Kyoto Convention, valuation and origin work and how it affects importers and exporters.",
+    "summary": "The World Customs Organization (WCO) is an intergovernmental organisation that develops global customs standards and maintains the Harmonized System.",
+    "sections": [
+      {
+        "id": "definition",
+        "title": "What is the WCO?",
+        "paragraphs": [
+          "Founded in 1952 as the Customs Co-operation Council and based in Brussels, the WCO has more than 180 member customs administrations that together process most of the world's trade. It provides standards, tools, training and a forum for cooperation, and it works with the WTO and other organisations."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "title": "How the WCO works",
+        "subsections": [
+          {
+            "title": "Key instruments and standards",
+            "bullets": [
+              "Harmonized System (HS) Convention: the international convention behind the HS nomenclature, used by over 200 countries and economies to classify goods. The WCO updates the HS roughly every five years.",
+              "SAFE Framework of Standards: a set of standards for securing and facilitating global trade, which forms the basis for authorised economic operator (AEO) programmes and customs-to-customs cooperation.",
+              "Revised Kyoto Convention: a blueprint for modern, simplified and harmonised customs procedures.",
+              "Data Model: a standard set of data for customs declarations and cargo reporting.",
+              "Valuation and origin tools: guidance on customs valuation and rules of origin, supporting WTO agreements.",
+              "Customs enforcement and integrity programmes: to support the fight against illicit trade and corruption.",
+              "Capacity building: training and technical help for customs administrations."
+            ]
+          },
+          {
+            "title": "How the HS is maintained",
+            "paragraphs": [
+              "The WCO's committees review proposals, publish explanatory notes and classification opinions, and adopt amendments. A new edition takes effect on a set date, and members implement it in their national tariffs. Traders need to update their classifications when a new edition applies."
+            ]
+          },
+          {
+            "title": "AEO and mutual recognition",
+            "paragraphs": [
+              "The SAFE Framework encourages customs to recognise trusted traders through AEO programmes, and to sign mutual recognition arrangements so that benefits are shared across borders."
+            ]
+          },
+          {
+            "title": "How the WCO affects businesses",
+            "bullets": [
+              "Classification: HS codes and explanatory notes guide how goods are classified.",
+              "Security and facilitation: AEO programmes and risk management practices follow WCO standards.",
+              "Procedures: simplified clearance and electronic documents follow its guidelines.",
+              "Data: customs declarations use WCO data standards.",
+              "Compliance: WCO tools support customs audits and enforcement."
+            ]
+          },
+          {
+            "title": "Where to find information",
+            "paragraphs": [
+              "The WCO publishes the HS nomenclature and explanatory notes, classification decisions, guidance documents and news. Customs administrations and trade organisations also provide national implementation guides."
+            ]
+          },
+          {
+            "title": "Country notes",
+            "paragraphs": [
+              "Customs administrations in Singapore, Malaysia, India, the Gulf countries and most other trading nations are WCO members and apply its standards in their own ways. Check each country's customs website for national rules."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why-it-matters",
+        "title": "Why the WCO matters",
+        "paragraphs": [
+          "It underpins the consistency of customs worldwide. Understanding its standards helps traders classify goods, qualify for trusted trader programmes and prepare for changes to the HS."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "WCO example",
+        "paragraphs": [
+          "When a new HS edition takes effect, customs authorities update their tariffs. An importer reviews its product codes to see whether any classifications change."
+        ]
+      },
+      {
+        "id": "key-points",
+        "title": "Key points to remember",
+        "bullets": [
+          "Intergovernmental customs organisation based in Brussels.",
+          "Maintains the Harmonized System.",
+          "SAFE Framework underpins AEO programmes.",
+          "The Revised Kyoto Convention supports simplified procedures.",
+          "Provides data standards, valuation and origin guidance.",
+          "Update classifications when new HS editions apply."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the WCO?",
+        "answer": "The World Customs Organization, a global body for customs cooperation."
+      },
+      {
+        "question": "What does the WCO do for traders?",
+        "answer": "It maintains the HS and sets standards that shape customs procedures."
+      },
+      {
+        "question": "What is the SAFE Framework?",
+        "answer": "WCO standards for secure and facilitated trade."
+      },
+      {
+        "question": "Is the WCO a customs authority?",
+        "answer": "No. It sets standards and supports members."
+      },
+      {
+        "question": "How often does the HS change?",
+        "answer": "Roughly every five years."
+      }
+    ],
+    "cta": "Need help with HS classification updates and customs compliance across Asia, the Gulf and India? Contact Saudex Global.",
+    "related": [
+      "Harmonized System Code (HS Code)",
+      "Authorized Economic Operator (AEO)",
+      "WTO (World Trade Organization)",
+      "Customs Valuation",
+      "Rules of Origin",
+      "Trade Facilitation"
+    ]
+  },
 }
