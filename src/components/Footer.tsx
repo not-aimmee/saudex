@@ -95,7 +95,7 @@ export default function Footer() {
 
         {/* Company */}
         <div>
-          <h2 className="font-generalsans text-[#f5fbef] text-xs font-medium uppercase tracking-widest mb-5">
+          <h2 className="font-generalsans text-[#FFFFFF] text-xs font-medium uppercase tracking-widest mb-5">
             Quick Links
           </h2>
           <ul className="flex flex-col gap-3">
@@ -103,7 +103,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="text-sm font-generalsans font-light text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
                 >
                   {item.label}
                 </Link>
@@ -114,12 +114,12 @@ export default function Footer() {
 
         {/* Locations */}
         <div>
-          <h2 className="font-generalsans text-[#f5fbef] text-xs font-medium uppercase tracking-widest mb-5">
+          <h2 className="font-generalsans text-[#FFFFFF] text-xs font-medium uppercase tracking-widest mb-5">
             Locations
           </h2>
           <ul className="flex flex-col gap-3">
             {locations.map((loc) => (
-              <li key={loc} className="text-sm text-[#f5fbef]/70">
+              <li key={loc} className="text-sm text-[#FFFFFF]/70">
                 {loc}
               </li>
             ))}
@@ -128,7 +128,7 @@ export default function Footer() {
 
         {/* Get in Touch */}
         <div>
-          <h2 className="font-generalsans text-[#f5fbef] text-xs font-medium uppercase tracking-widest mb-5">
+          <h2 className="font-generalsans text-[#FFFFFF] text-xs font-medium uppercase tracking-widest mb-5">
             Get in Touch
           </h2>
           <ul className="flex flex-col gap-3">
@@ -149,7 +149,7 @@ export default function Footer() {
 
         {/* Services Column */}
         <div>
-          <h2 className="font-generalsans text-[#f5fbef] text-xs font-medium uppercase tracking-widest mb-5">
+          <h2 className="font-generalsans text-[#FFFFFF] text-xs font-medium uppercase tracking-widest mb-5">
             {TEXT.footer.services}
           </h2>
           <ul className="flex flex-col gap-3">
@@ -157,7 +157,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="text-sm font-generalsans font-light text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
                 >
                   {item.label}
                 </Link>
@@ -168,7 +168,7 @@ export default function Footer() {
 
         {/* Industries COlumn */}
         <div>
-          <h2 className="font-generalsans text-[#f5fbef] text-xs font-medium uppercase tracking-widest mb-5">
+          <h2 className="font-generalsans text-[#FFFFFF] text-xs font-medium uppercase tracking-widest mb-5">
             Industries
           </h2>
           <ul className="flex flex-col gap-3">
@@ -176,7 +176,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="text-sm font-generalsans font-light text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
                 >
                   {item.label}
                 </Link>
@@ -187,17 +187,17 @@ export default function Footer() {
           
         {/* Contact Us */}
         <div>
-          <h2 className="font-generalsans text-[#f5fbef] text-xs font-medium uppercase tracking-widest mb-5">
+          <h2 className="font-generalsans text-[#FFFFFF] text-xs font-medium uppercase tracking-widest mb-5">
             Contact Us
           </h2>
           <ul className="flex flex-col gap-3">
-            <li className="text-sm font-generalsans font-light text-[#f5fbef]/50">
+            <li className="text-sm font-generalsans font-light text-[#FFFFFF]/50">
     For Sales Inquiries
   </li>
              <li>
               <a
               href="mailto:sales@saudexglobal.com"
-      className="flex font-generalsans font-medium items-center gap-2 text-sm text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+      className="flex font-generalsans font-medium items-center gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
     >
 <Mail className="w-4 h-4 shrink-0" />
       sales@saudexglobal.com
@@ -205,7 +205,7 @@ export default function Footer() {
               </a>
             </li>
 
-            <li className="text-sm font-generalsans font-light text-[#f5fbef]/50" >
+            <li className="text-sm font-generalsans font-light text-[#FFFFFF]/50" >
     Singapore
 </li>
 <li>
@@ -213,13 +213,13 @@ export default function Footer() {
               href="https://wa.me/6585351308"
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
    >
  <FaWhatsapp className="w-4 h-4 shrink-0" />
       +65 8535 1308
               </a>
             </li>
-            <li className="text-sm font-generalsans font-light text-[#f5fbef]/50">
+            <li className="text-sm font-generalsans font-light text-[#FFFFFF]/50">
     Malaysia
   </li>
   <li>
@@ -227,16 +227,16 @@ export default function Footer() {
               href="https://wa.me/601151168040"
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
    >
  <FaWhatsapp className="w-4 h-4 shrink-0" />
       +60 11511 68040
               </a>
             </li>
-             <li className="text-sm font-generalsans font-light text-[#f5fbef]/50">
+             <li className="text-sm font-generalsans font-light text-[#FFFFFF]/50">
   Business Hours
 </li>
-<li className="flex items-start gap-2 text-sm font-generalsans font-medium text-[#f5fbef]/70">
+<li className="flex items-start gap-2 text-sm font-generalsans font-medium text-[#FFFFFF]/70">
   <Clock className="w-4 h-4 shrink-0" />
   <span>
     {/* ADDRESS_LINE_1 */}
@@ -247,10 +247,10 @@ export default function Footer() {
     9:00 AM - 5:00 PM
   </span>
 </li>
-            <li className="text-sm font-generalsans font-light text-[#f5fbef]/50">
+            <li className="text-sm font-generalsans font-light text-[#FFFFFF]/50">
   Address
 </li>
-<li className="flex items-start gap-2 text-sm font-generalsans font-medium text-[#f5fbef]/70">
+<li className="flex items-start gap-2 text-sm font-generalsans font-medium text-[#FFFFFF]/70">
   <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
   <span>
     {/* ADDRESS_LINE_1 */}
@@ -266,14 +266,14 @@ export default function Footer() {
       
       {/* Bottom bar */}
       <div className="max-w-screen-2xl mx-auto bg-[#031926]/90  px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <p className="text-[#f5fbef]/70 text-xs font-generalsans font-light">
+        <p className="text-[#FFFFFF]/70 text-xs font-generalsans font-light">
           {TEXT.footer.copyright}
         </p>
         <div className="flex items-center gap-6 font-generalsand font-light">
-          <Link to="/privacy-policy/" className="text-xs text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200">
+          <Link to="/privacy-policy/" className="text-xs text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200">
             {TEXT.nav.policy}
           </Link>
-          <Link to="/terms-of-service/" className="text-xs text-[#f5fbef]/70 hover:text-[#f4e9cd] transition-colors duration-200">
+          <Link to="/terms-of-service/" className="text-xs text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200">
             {TEXT.nav.terms}
           </Link>
         </div>

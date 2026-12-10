@@ -10,7 +10,7 @@ const C = {
   lightMutedTeal: "#bbd6d1",
   bone:           "#e0ddcf",
   parchment:      "#f1f0ea",
-  ivory:          "#F5FBEF",
+  ivory:          "#FFFFFF",
 };
 
 const BG    = C.ivory;

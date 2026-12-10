@@ -11,7 +11,7 @@ import { SEO } from "../../components/SEO";
 const C = {
   heroBg:      "#254D58", /* dark teal */
   bodyBg:      "#f1f0ea", /* parchment */
-  surface:     "#F5FBEF", /* ivory */
+  surface:     "#FFFFFF", /* ivory */
   surfaceAlt:  "#e0ddcf", /* bone */
   border:      "#bbd6d1", /* light muted teal */
   heading:     "#02090f", /* almost black */
@@ -22,7 +22,7 @@ const C = {
   accent:      "#9D4810", /* chocolate brown */
   accentLight: "#c9ada7", /* almond silk */
   vanilla:     "#f4e9cd", /* vanilla cream */
-  heroText:    "#F5FBEF", /* ivory — on dark hero */
+  heroText:    "#FFFFFF", /* ivory — on dark hero */
   heroMuted:   "#bbd6d1", /* light muted teal — on dark hero */
   heroSub:     "#e0ddcf", /* bone — on dark hero */
   dot:         "#77aca2", /* muted teal */

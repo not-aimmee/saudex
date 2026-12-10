@@ -36,7 +36,7 @@ const useBlackText = isDarkTextPage && !isScrolled;
 
 const navText = useBlackText
   ? "text-[#02090f] hover:text-[#468189]"
-  : "text-[#f5fbef] hover:text-[#bbd6d1]";
+  : "text-[#FFFFFF] hover:text-[#bbd6d1]";
 const goHome = () => {
   if (location.pathname === "/") {
     scrollToSection('home'); // already home, just scroll
@@ -414,62 +414,62 @@ className={`p-2 ${navText} transition-colors`}            >
   shadow-2xl
 ">
             <div className="flex flex-col gap-6">
-              <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans  hover:text-[#f4e9cd] transition-colors text-left block">
+              <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans  hover:text-[#f4e9cd] transition-colors text-left block">
                 {TEXT.nav.home}
               </Link>
               <button
   onClick={() => setDrawerResourcesOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
 >
   Resources
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerResourcesOpen ? "rotate-180" : ""}`} />
 </button>
 {drawerResourcesOpen && (
   <div className="ml-4 flex flex-col space-y-2">
-    <Link to="/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Shipping Glossary
     </Link>
-     <Link to="/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+     <Link to="/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Commodity Shipping Guides
     </Link>
   </div>
 )}
              <button
                 onClick={() => setDrawerServicesOpen(prev => !prev)}
-                className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+                className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
           >
   {TEXT.nav.services}
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerServicesOpen ? "rotate-180" : ""}`} />
 </button>
 {drawerServicesOpen && (
   <div className="ml-4 flex flex-col space-y-2">
-    <button onClick={() => scrollToSection('services')} className="text-[#F5FBEF] font-generalsans text-left">
+    <button onClick={() => scrollToSection('services')} className="text-[#FFFFFF] font-generalsans text-left">
       Services
     </button>
 
-    <Link to="/services/impo-expo/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/services/impo-expo/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.impoexpo}
     </Link>
-    <Link to="/services/fmcg/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/services/fmcg/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.fmcgb}
     </Link>
-    <Link to="/services/freight/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/services/freight/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.frieghtforwarding}
     </Link>
-    <Link to="/services/warehousing/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/services/warehousing/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.contractWarehousing}
     </Link>
-    <Link to="/services/supply-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/services/supply-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.scc}
     </Link>
-     <Link to="/industries/cold-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+     <Link to="/industries/cold-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.coldchain}
     </Link>
 
-    <Link to="/services/distribution/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/services/distribution/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.distribution}
     </Link>
-    <Link to="/services/customs/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/services/customs/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.customs}
     </Link>
   </div>
@@ -478,39 +478,39 @@ className={`p-2 ${navText} transition-colors`}            >
              
               <button
   onClick={() => setDrawerIndustriesOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
 >
   {TEXT.nav.industries}
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerIndustriesOpen ? "rotate-180" : ""}`} />
 </button>
 {drawerIndustriesOpen && (
   <div className="ml-4 flex flex-col space-y-2">
-    <button onClick={() => scrollToSection('industries')} className="text-[#F5FBEF] font-generalsans text-left">
+    <button onClick={() => scrollToSection('industries')} className="text-[#FFFFFF] font-generalsans text-left">
      Industries 
     </button>
-     <Link to="/industries/horeca/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+     <Link to="/industries/horeca/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.horeca}
     </Link>
-    <Link to="/industries/fmcg-industry/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/industries/fmcg-industry/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.fmcg}
     </Link>
-    <Link to="/industries/e-commerce/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/industries/e-commerce/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.ecommerce}
     </Link>
-     <Link to="/industries/food-beverages/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+     <Link to="/industries/food-beverages/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.foodnbeverages}
     </Link>
-   <Link to="/industries/retail/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+   <Link to="/industries/retail/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.retail}
     </Link>
-    <Link to="/industries/agriculture/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/industries/agriculture/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       Agri-Commodities & Palm Oil
     </Link>
   </div>
 )}
 <button
   onClick={() => setDrawerToolsOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
 >
   Tools
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerToolsOpen ? "rotate-180" : ""}`} />
@@ -520,21 +520,21 @@ className={`p-2 ${navText} transition-colors`}            >
     <Link
       to="/tools/airport_codes/"
       onClick={() => setIsMenuOpen(false)}
-      className="text-[#F5FBEF] font-generalsans text-left"
+      className="text-[#FFFFFF] font-generalsans text-left"
     >
       Airport Codes (IATA/TCAO)
     </Link>
     <Link
       to="/tools/chargeable_weight_calculator/"
       onClick={() => setIsMenuOpen(false)}
-      className="text-[#F5FBEF] font-generalsans text-left"
+      className="text-[#FFFFFF] font-generalsans text-left"
     >
       Chargeable Weight Calculator &amp; CBM
     </Link>
     <Link
       to="/tools/container_load_calculator/"
       onClick={() => setIsMenuOpen(false)}
-      className="text-[#F5FBEF] font-generalsans text-left"
+      className="text-[#FFFFFF] font-generalsans text-left"
     >
       Container Load Calculator
     </Link>
@@ -542,28 +542,28 @@ className={`p-2 ${navText} transition-colors`}            >
 )}
 <button
   onClick={() => setDrawerAboutOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
 >
   {TEXT.nav.about}
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerAboutOpen ? "rotate-180" : ""}`} />
 </button>
 {drawerAboutOpen && (
   <div className="ml-4 flex flex-col space-y-2">
-    <Link to="/about-us/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/about-us/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.nav.aboutUs}
     </Link>
     
-    <Link to="/careers/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/careers/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.nav.careers}
     </Link>
 
-    <Link to="/be-our-partner/" onClick={() => setIsMenuOpen(false)} className="text-[#F5FBEF] font-generalsans text-left">
+    <Link to="/be-our-partner/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       Be our Partner
     </Link>
   </div>
 )}
               <Link to="/contact/"
-  className="flex items-center justify-between text-[#F5FBEF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left">
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left">
         {TEXT.nav.contact}
       </Link>
             </div>

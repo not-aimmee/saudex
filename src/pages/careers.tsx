@@ -9,7 +9,7 @@ import { careersMeta } from "./data/seoMeta";
 const C = {
   heroBg:      "#f1f0ea", /* parchment */
   rolesBg:     "#e0ddcf", /* bone */
-  surface:     "#F5FBEF", /* ivory */
+  surface:     "#FFFFFF", /* ivory */
   border:      "#bbd6d1", /* light muted teal */
   heading:     "#02090f", /* almost black */
   darkHeading: "#031926", /* ink black */

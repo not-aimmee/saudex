@@ -181,7 +181,7 @@ function StepList({ items }: { items: string[] }) {
     <ol className="mt-6 space-y-4">
       {items.map((item, i) => (
         <li key={item} className="grid grid-cols-[28px_1fr] gap-4 text-[16px] leading-7 text-[#254D58]">
-          <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#254D58] text-xs font-semibold text-[#F5FBEF]">
+          <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#254D58] text-xs font-semibold text-[#FFFFFF]">
             {i + 1}
           </span>
           <span>{item}</span>
@@ -281,10 +281,10 @@ const related = named.length
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#f4e9cd]">
               {article.eyebrow}
             </p>
-            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#F5FBEF] md:text-7xl">
+            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#FFFFFF] md:text-7xl">
               {term.name}
             </h1>
-            <p className="mt-8 max-w-3xl text-xl leading-9 text-[#F5FBEF]/80">
+            <p className="mt-8 max-w-3xl text-xl leading-9 text-[#FFFFFF]/80">
               {article.summary}
             </p>
           </div>
@@ -319,7 +319,7 @@ const related = named.length
 
         <article>
           {article.note && (
-            <div className="mb-14 rounded-md border border-[#bbd6d1] border-l-4 border-l-[#468189] bg-[#F5FBEF] px-6 py-5 text-[15px] leading-7 text-[#254D58]">
+            <div className="mb-14 rounded-md border border-[#bbd6d1] border-l-4 border-l-[#468189] bg-[#FFFFFF] px-6 py-5 text-[15px] leading-7 text-[#254D58]">
               {article.note}
             </div>
           )}
@@ -372,7 +372,7 @@ const related = named.length
   </section>
 )}
          {article.cta && (
-           <div className="mb-14 rounded-md border border-[#bbd6d1] border-l-4 border-l-[#468189] bg-[#F5FBEF] px-6 py-5 text-[16px] leading-7 text-[#254D58]">
+           <div className="mb-14 rounded-md border border-[#bbd6d1] border-l-4 border-l-[#468189] bg-[#FFFFFF] px-6 py-5 text-[16px] leading-7 text-[#254D58]">
              {article.cta}
            </div>
          )}
@@ -404,12 +404,12 @@ const related = named.length
                 key={relatedTerm.slug}
                 href={`/glossary/${relatedTerm.slug}`}
                 onClick={(event) => goTo(event, `/glossary/${relatedTerm.slug}`)}
-                className="group flex min-h-28 items-center justify-between gap-5 rounded-md border border-[#bbd6d1] bg-white px-6 py-5 text-base font-semibold text-[#031926] transition duration-200 hover:border-[#254D58] hover:bg-[#254D58] hover:text-[#F5FBEF]"
+                className="group flex min-h-28 items-center justify-between gap-5 rounded-md border border-[#bbd6d1] bg-white px-6 py-5 text-base font-semibold text-[#031926] transition duration-200 hover:border-[#254D58] hover:bg-[#254D58] hover:text-[#FFFFFF]"
               >
                 <span>{relatedTerm.name}</span>
                 <span
                   aria-hidden="true"
-                  className="text-xl text-[#468189] transition group-hover:translate-x-1 group-hover:text-[#F5FBEF]"
+                  className="text-xl text-[#468189] transition group-hover:translate-x-1 group-hover:text-[#FFFFFF]"
                 >
                   →
                 </span>

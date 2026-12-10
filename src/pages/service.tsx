@@ -13,7 +13,7 @@ const C = {
   vanillaCream:   "#f4e9cd",
   bone:           "#e0ddcf",
   parchment:      "#f1f0ea",
-  ivory:          "#F5FBEF",
+  ivory:          "#FFFFFF",
   chocolateBrown: "#9D4810",
 };
 

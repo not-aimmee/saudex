@@ -138,7 +138,7 @@ From global product procurement to international shipping and delivery, we simpl
                       transition: 'border-color 0.2s, background-color 0.2s',
                     }}
                   >
-                    <Link to={service.link} style={{ color: '#f5fbef', textDecoration: 'none' }}>
+                    <Link to={service.link} style={{ color: '#FFFFFF', textDecoration: 'none' }}>
                       <span style={{ fontSize: size < 95 ? 13 : 15 }}>{service.name}</span>
                     </Link>
                   </motion.div>
@@ -164,7 +164,7 @@ From global product procurement to international shipping and delivery, we simpl
               style={{
                 fontWeight: 700,
                 fontSize: '1.2rem',
-                color: '#f5fbef',
+                color: '#FFFFFF',
                 padding: '0 40px',
                 lineHeight: 1.45,
                 textAlign: 'center',

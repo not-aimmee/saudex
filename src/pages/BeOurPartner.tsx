@@ -7,7 +7,7 @@ import { beOurPartnerMeta } from "./data/seoMeta";
 const C = {
   bg:          "#f1f0ea", /* parchment */
   bgAlt:       "#e0ddcf", /* bone */
-  surface:     "#F5FBEF", /* ivory */
+  surface:     "#FFFFFF", /* ivory */
   border:      "#bbd6d1", /* light muted teal */
   heading:     "#02090f", /* almost black */
   body:        "#254D58", /* dark teal */

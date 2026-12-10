@@ -8,7 +8,7 @@ const C = {
   teal:      "#468189",
   bone:      "#e0ddcf",
   parchment: "#f1f0ea",
-  ivory:     "#F5FBEF",
+  ivory:     "#FFFFFF",
 };
 
 interface CaseStudy {

@@ -17,7 +17,7 @@ const C = {
   vanillaCream:   "#f4e9cd",   // Alt light section background
   bone:           "#e0ddcf",   // Light section background
   parchment:      "#f1f0ea",   // Stats section background
-  ivory:          "#F5FBEF",   // Primary light background / text on dark
+  ivory:          "#FFFFFF",   // Primary light background / text on dark
   almondSilk:     "#c9ada7",
   chocolateBrown: "#9D4810",
 };
