@@ -346,14 +346,14 @@ useEffect(() => {
                     Container Load Calculator
                   </Link>
                    <Link
-                    to="/tools/IncotermsPage/"
+                    to="/tools/incoterms/"
                     onClick={() => setNavbarToolsOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     Incoterms Guide
                   </Link>
                    <Link
-                    to="/tools/RateSearchPage/"
+                    to="/tools/rate-search/"
                     onClick={() => setNavbarToolsOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -393,7 +393,7 @@ useEffect(() => {
                     Commodity Shipping Guides
                   </Link>
                   <Link
-                    to="/resources/hts_code_finder/"
+                    to="/resources/hts-code-finder/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -454,13 +454,13 @@ className={`p-2 ${navText} transition-colors`}            >
 </button>
 {drawerResourcesOpen && (
   <div className="ml-4 flex flex-col space-y-2">
-    <Link to="/resources/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/resources/shipping_glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Shipping Glossary
     </Link>
      <Link to="/resources/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Commodity Shipping Guides
     </Link>
-    <Link to="/resources/hts_code_finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/resources/hts-code-finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        HTS Code Finder
     </Link>
   </div>
@@ -570,14 +570,14 @@ className={`p-2 ${navText} transition-colors`}            >
       Container Load Calculator
     </Link>
     <Link
-      to="/tools/IncotermsPage/"
+      to="/tools/incoterms/"
       onClick={() => setIsMenuOpen(false)}
       className="text-[#FFFFFF] font-generalsans text-left"
     >
       Incoterms Guide
     </Link>
     <Link
-      to="/tools/RateSearchPage/"
+      to="/tools/rate-search/"
       onClick={() => setIsMenuOpen(false)}
       className="text-[#FFFFFF] font-generalsans text-left"
     >

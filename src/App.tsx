@@ -135,7 +135,9 @@ function App() {
        <Route path="glossary" element={<ShippingGlossary/>} />
        <Route path="glossary/:slug" element={<ShippingGlossary/>} />
        <Route path="tools">
+        <Route path="chargeable-weight-calculator" element={<ChargeableWeightCalculator/>} />
         <Route path="chargeable_weight_calculator" element={<ChargeableWeightCalculator/>} />
+        <Route path="container-load-calculator" element={<ContainerLoadCalculator/>} />
         <Route path="container_load_calculator" element={<ContainerLoadCalculator/>} />
         <Route path="airport_codes" element={<AirportCodesPage/>} />
          <Route path="incoterms" element={<IncotermsPage/>} />
