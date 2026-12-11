@@ -32,7 +32,7 @@ const CORE_DOCS = [
 ];
 
 const css = `
-.cg-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.cg-root{background:${C.ivory};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cg-root *{box-sizing:border-box}
 .cg-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cg-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}

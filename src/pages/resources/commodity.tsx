@@ -121,7 +121,7 @@ const TOTAL = GROUPS.reduce((n, g) => n + g.guides.length, 0);
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 const css = `
-.cm-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.cm-root{background:${C.ivory};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cm-root *{box-sizing:border-box}
 .cm-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cm-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -231,13 +231,6 @@ export default function CommodityGuidesPage() {
           )}
         </section>
 
-        <section className="cm-end" aria-label="Request a quote">
-          <div>
-            <h2>Moving a product that is not listed?</h2>
-              <p>Share the cargo, origin, destination and packed size or weight. Our team can discuss possible routing and the information needed for a quote.</p>
-          </div>
-          <a className="cm-btn ghost" href="/contact/">Get a quote</a>
-        </section>
       </div>
     </main>
   );
