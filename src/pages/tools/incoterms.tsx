@@ -149,7 +149,7 @@ export default function IncotermsPage() {
     url: URL,
     jsonLd: graph(
       webPage(URL, TITLE, DESC),
-      breadcrumbs([["Home", `${SITE}/`], ["Free tools", null], ["Incoterms 2020", URL]]),
+      breadcrumbs([["Home", `${SITE}/`], ["Incoterms 2020", URL]]),
       faqPage(faqs),
       organization(),
     ),
@@ -161,12 +161,6 @@ export default function IncotermsPage() {
         <p className="lead">
           Incoterms&reg; 2020 are eleven trade terms issued by the International Chamber of Commerce. They allocate delivery tasks, selected costs and risk between seller and buyer. Compare all eleven rules, use the quick picker to shortlist options, and read practical guidance for ASEAN and cross-border shipments.
         </p>
-        <div className="pill-row">
-          <span className="pill">11 rules compared</span>
-          <span className="pill">FOB vs CIF</span>
-          <span className="pill">Customs and shipping paperwork</span>
-          <span className="pill">Common mistakes</span>
-        </div>
       </Hero>
 
 
@@ -342,9 +336,6 @@ export default function IncotermsPage() {
         <SectionHead eyebrow="FAQ" title="Incoterms, answered" />
         <FaqList faqs={faqs} />
       </Section>
-
-
-      
-    </>
+ </>
   );
 }

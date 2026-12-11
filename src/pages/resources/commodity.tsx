@@ -127,7 +127,7 @@ const css = `
 .cm-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
 .cm-h1{font-family:"Sentient",serif;font-size:clamp(36px,4.4vw,48px);line-height:1.12;font-weight:400;margin:0 0 16px;letter-spacing:-.015em;color:${C.ivory}}
 .cm-lede{font-size:18px;max-width:720px;margin:0 0 24px;color:${C.lightMutedTeal}}
-.cm-btn{appearance:none;font:inherit;font-size:15px;font-weight:700;border-radius:9px;padding:12px 22px;cursor:pointer;border:1px solid ${C.chocolateBrown};background:${C.chocolateBrown};color:${C.ivory};text-decoration:none;display:inline-block;transition:background .15s,border-color .15s}
+.cm-btn{appearance:none;font:inherit;font-size:15px;font-weight:700;border-radius:9px;padding:12px 22px;cursor:pointer;border:1px solid ${C.ivory};background:transparent;color:${C.ivory};text-decoration:none;display:inline-block;transition:background .15s,border-color .15s}
 .cm-btn:hover{background:#7f3a0c;border-color:#7f3a0c}
 .cm-btn.ghost{background:transparent;color:${C.darkTeal};border-color:${C.darkTeal}}
 .cm-btn.ghost:hover{background:${C.darkTeal};color:${C.ivory};border-color:${C.darkTeal}}

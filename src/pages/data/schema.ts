@@ -18,14 +18,14 @@ export function webPage(url: string, name: string, description: string) {
   };
 }
 
-export function breadcrumbs(items: Array<[string, string | null]>): Record<string, unknown> {
+export function breadcrumbs(items: Array<[string, string]>): Record<string, unknown> {
   return {
     "@type": "BreadcrumbList",
     itemListElement: items.map(([name, item], index) => ({
       "@type": "ListItem",
       position: index + 1,
       name,
-      ...(item ? { item } : {}),
+      item,
     })),
   };
 }

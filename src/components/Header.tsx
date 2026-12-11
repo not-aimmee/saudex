@@ -321,20 +321,7 @@ useEffect(() => {
                   >
                     Airport Codes (IATA/TCAO)
                   </Link>
-                  <Link
-                    to="/tools/chargeable_weight_calculator/"
-                    onClick={() => setNavbarToolsOpen(false) }
-                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
-                  >
-                    Chargeable Weight Calculator & CBM
-                  </Link>
-                   <Link
-                    to="/tools/container_load_calculator/"
-                    onClick={() => setNavbarToolsOpen(false) }
-                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
-                  >
-                    Container Load Calculator
-                  </Link>
+                
                    <Link
                     to="/tools/incoterms/"
                     onClick={() => setNavbarToolsOpen(false) }
@@ -349,6 +336,21 @@ useEffect(() => {
                   >
                     Freight Rate Search
                   </Link>
+                  <Link
+                    to="/tools/container_load_calculator/"
+                    onClick={() => setNavbarToolsOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Container Load Calculator
+                  </Link>
+                  <Link
+                    to="/tools/chargeable_weight_calculator/"
+                    onClick={() => setNavbarToolsOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Chargeable Weight Calculator & CBM
+                  </Link>
+                  
                 </div>
               )}
             </div>

@@ -110,7 +110,7 @@ export default function HtsCodeFinderPage() {
     url: URL,
     jsonLd: graph(
       webPage(URL, TITLE, DESC),
-      breadcrumbs([["Home", `${SITE}/`], ["Free tools", null], ["HTS code lookup", URL]]),
+      breadcrumbs([["Home", `${SITE}/`], ["HTS code lookup", URL]]),
       {
         "@type": "HowTo",
         name: "How to look up an HTS code",

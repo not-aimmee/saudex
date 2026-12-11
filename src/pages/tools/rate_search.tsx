@@ -87,7 +87,7 @@ export default function RateSearchPage() {
         areaServed: "Worldwide",
         url: URL,
       },
-      breadcrumbs([["Home", `${SITE}/`], ["Free tools", null], ["Ocean freight quote", URL]]),
+      breadcrumbs([["Home", `${SITE}/`], ["Ocean freight quote", URL]]),
       faqPage(faqs),
       organization(),
     ),
