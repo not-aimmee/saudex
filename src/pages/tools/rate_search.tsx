@@ -12,13 +12,6 @@ const DESC =
 
 const { lanes, worksheet, faqs } = rate;
 
-interface FinderState {
-  svc: string;
-  origin: string;
-  dest: string;
-  equip: string;
-  ready: string;
-}
 
 interface EnquiryState {
   name: string;
@@ -64,16 +57,7 @@ function Worksheet() {
           <FragmentRow key={item} item={item} value={get(item)} onToggle={toggle} />
         ))}
       </div>
-      <div className="ws-out" aria-live="polite">
-        {gaps.length ? (
-          <>
-            <h4>Points to confirm with your forwarder</h4>
-            <ul>{gaps.map((g) => <li key={g}>{g}</li>)}</ul>
-          </>
-        ) : (
-          <p><strong>Both offers address each checklist item.</strong> Compare the total charges, route and estimated transit before choosing.</p>
-        )}
-      </div>
+     
     </>
   );
 }
@@ -110,7 +94,6 @@ export default function RateSearchPage() {
   });
 
   const nameRef = useRef<HTMLInputElement>(null);
-  const [finder, setFinder] = useState<FinderState>({ svc: "Ocean FCL, port to port", origin: "", dest: "", equip: "20ft dry", ready: "" });
   const [form, setForm] = useState<EnquiryState>({ name: "", email: "", company: "", role: "", freq: "", cc: COUNTRY_CODES[0], phone: "", details: "" });
   const [notice, setNotice] = useState<Notice>(null);
 
@@ -120,21 +103,6 @@ export default function RateSearchPage() {
     setField("details", details);
     document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
     if (focusName) setTimeout(() => nameRef.current?.focus(), 500);
-  };
-
-  const onFinder = (e: FormEvent) => {
-    e.preventDefault();
-    goToForm(
-      [
-        `Service: ${finder.svc}`,
-        `Origin port / city: ${finder.origin || "-"}`,
-        `Destination port / city: ${finder.dest || "-"}`,
-        `Equipment / cargo size: ${finder.equip}`,
-        `Cargo-ready date: ${finder.ready || "-"}`,
-        "Cargo description: ",
-      ].join("\n"),
-      true,
-    );
   };
 
   const onEnquiry = (e: FormEvent) => {
@@ -168,39 +136,6 @@ export default function RateSearchPage() {
         <p className="lead">
           Request FCL or LCL pricing for a shipment within Southeast Asia, across Asia or to a global destination. Share your ports, cargo details and ready date; our rate team will respond with routing, validity and a clear outline of included charges, normally within one business day.
         </p>
-        <div className="finder">
-          <div className="tabs"><span className="on">Ocean FCL</span><span>Ocean LCL</span><span>Air freight</span></div>
-          <form className="frow" onSubmit={onFinder}>
-            <div className="field">
-              <label htmlFor="svc">Service</label>
-              <select id="svc" value={finder.svc} onChange={(e) => setFinder({ ...finder, svc: e.target.value })}>
-                <option>Ocean FCL, port to port</option><option>Ocean FCL, door to door</option><option>Ocean LCL</option><option>Air freight</option>
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="origin">Origin port</label>
-              <input id="origin" type="text" placeholder="e.g. Port Klang" value={finder.origin} onChange={(e) => setFinder({ ...finder, origin: e.target.value })} />
-            </div>
-            <div className="field">
-              <label htmlFor="dest">Destination port</label>
-              <input id="dest" type="text" placeholder="e.g. Singapore or Rotterdam" value={finder.dest} onChange={(e) => setFinder({ ...finder, dest: e.target.value })} />
-            </div>
-            <div className="field">
-              <label htmlFor="equip">Container or volume</label>
-              <select id="equip" value={finder.equip} onChange={(e) => setFinder({ ...finder, equip: e.target.value })}>
-                <option>20ft dry</option><option>40ft dry</option><option>40ft high cube</option><option>LCL: weight and CBM to follow</option>
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="ready">Cargo ready</label>
-              <input id="ready" type="date" value={finder.ready} onChange={(e) => setFinder({ ...finder, ready: e.target.value })} />
-            </div>
-            <button className="btn btn-teal" type="submit">Get a quote</button>
-          </form>
-          <p className="hint" style={{ margin: "14px 0 0" }}>
-            Not every carrier publishes live prices for every route. If a lane has no instant rate, this planner prepares a request for the team to check manually. <a href="#enquiry">Go to the full request form</a>
-          </p>
-        </div>
       </Hero>
 
       <Section id="pricing">

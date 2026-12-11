@@ -153,13 +153,6 @@ useEffect(() => {
                   >
                     Be Our Partner
                   </Link>
-                  <Link
-                    to="/request_a_quote/"
-                    onClick={() => setNavbarAboutOpen(false) }
-                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
-                  >
-                    Request a Quote
-                  </Link>
 
                 </div>
               )}
@@ -382,19 +375,20 @@ useEffect(() => {
                   >
                     Shipping Glossary
                   </Link>
-                  <Link
-                    to="/commodity/"
-                    onClick={() => setNavbarResourcesOpen(false) }
-                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
-                  >
-                    Commodity Shipping Guides
-                  </Link>
+    
                   <Link
                     to="/resources/hts_code_finder/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     HTS Code Finder
+                  </Link>
+                  <Link
+                    to="/commodity/"
+                    onClick={() => setNavbarResourcesOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Commodity Shipping Guides
                   </Link>
                 </div>
               )}
@@ -454,11 +448,12 @@ className={`p-2 ${navText} transition-colors`}            >
     <Link to="/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Shipping Glossary
     </Link>
-     <Link to="/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
-       Commodity Shipping Guides
-    </Link>
+     
     <Link to="/resources/hts_code_finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        HTS Code Finder
+    </Link>
+    <Link to="/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+       Commodity Shipping Guides
     </Link>
   </div>
 )}

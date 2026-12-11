@@ -40,7 +40,6 @@ const HtsCodeFinderPage = lazy(() => import("./pages/resources/hts_code_finder")
 const Team = lazy(() => import("./pages/Team"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const BeOurPartner = lazy(() => import("./pages/BeOurPartner"));
-const RequestQuotePage = lazy(() => import("./pages/request_a_quote"));
 const ShippingGlossary = lazy(() => import("./pages/resources/shipping_glossary"));
 const NfcCard = lazy(() => import("./pages/cards/nfcCard"));
 const Partnercontact = lazy(async () => {
@@ -168,7 +167,7 @@ function App() {
       <Route path="cta" element={ <Suspense fallback={null}> <Contact /></Suspense>  }/>
        <Route path="partner_contact" element={<Partnercontact/>}/>
        <Route path="partner-contact" element={<Partnercontact/>}/>
-       <Route path="request_a_quote" element={<RequestQuotePage/>} />
+
       </Route>
        <Route path="/nfcCard" element={<NfcCard/>} />
     </Routes>

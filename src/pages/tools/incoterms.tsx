@@ -170,13 +170,6 @@ export default function IncotermsPage() {
       </Hero>
 
 
-      <Section id="picker">
-        <SectionHead eyebrow="Quick picker" title="Which Incoterm fits your shipment?">
-          <p>Answer three questions and the picker suggests the three best-fitting terms to raise with your supplier.</p>
-        </SectionHead>
-        <Picker />
-      </Section>
-
       <Section id="comparison" tint>
         <SectionHead eyebrow="Incoterms chart" title="Incoterms 2020 chart: who handles what under each rule">
           <p>
@@ -201,6 +194,12 @@ export default function IncotermsPage() {
         </p>
       </Section>
 
+      <Section id="picker">
+        <SectionHead eyebrow="Quick picker" title="Which Incoterm fits your shipment?">
+          <p>Answer three questions and the picker suggests the three best-fitting terms to raise with your supplier.</p>
+        </SectionHead>
+        <Picker />
+      </Section>
       <Section id="fob-vs-cif">
         <SectionHead eyebrow="Most searched comparison" title="FOB vs CIF: what is the difference?">
           <p>
