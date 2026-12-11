@@ -353,7 +353,7 @@ useEffect(() => {
                     Incoterms Guide
                   </Link>
                    <Link
-                    to="/tools/rate-search/"
+                    to="/tools/rate_search/"
                     onClick={() => setNavbarToolsOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -379,7 +379,7 @@ useEffect(() => {
                   className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
                 >
                   <Link
-                    to="/resources/shipping-glossary/"
+                    to="/resources/shipping_glossary/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -393,7 +393,7 @@ useEffect(() => {
                     Commodity Shipping Guides
                   </Link>
                   <Link
-                    to="/resources/hts-code-finder/"
+                    to="/resources/hts_code_finder/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -460,7 +460,7 @@ className={`p-2 ${navText} transition-colors`}            >
      <Link to="/resources/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Commodity Shipping Guides
     </Link>
-    <Link to="/resources/hts-code-finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/resources/hts_code_finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        HTS Code Finder
     </Link>
   </div>
@@ -478,7 +478,7 @@ className={`p-2 ${navText} transition-colors`}            >
       Services
     </button>
 
-    <Link to="/services/impo-expo/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/services/impo_expo/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.impoexpo}
     </Link>
     <Link to="/services/fmcg/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
@@ -490,10 +490,10 @@ className={`p-2 ${navText} transition-colors`}            >
     <Link to="/services/warehousing/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.contractWarehousing}
     </Link>
-    <Link to="/services/supply-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/services/supply_chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.scc}
     </Link>
-     <Link to="/industries/cold-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+     <Link to="/industries/cold_chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.coldchain}
     </Link>
 
@@ -522,13 +522,13 @@ className={`p-2 ${navText} transition-colors`}            >
      <Link to="/industries/horeca/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.horeca}
     </Link>
-    <Link to="/industries/fmcg-industry/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/industries/fmcg_industry/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.fmcg}
     </Link>
-    <Link to="/industries/e-commerce/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/industries/e_commerce/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.ecommerce}
     </Link>
-     <Link to="/industries/food-beverages/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+     <Link to="/industries/food_beverages/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.foodnbeverages}
     </Link>
    <Link to="/industries/retail/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
@@ -577,7 +577,7 @@ className={`p-2 ${navText} transition-colors`}            >
       Incoterms Guide
     </Link>
     <Link
-      to="/tools/rate-search/"
+      to="/tools/rate_search/"
       onClick={() => setIsMenuOpen(false)}
       className="text-[#FFFFFF] font-generalsans text-left"
     >
