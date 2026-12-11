@@ -584,13 +584,13 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
 
   return (
   <main className="min-h-screen bg-white text-[#1f2a37]">
-    <section className="border-b border-[#e5eaf2] bg-[#f5f8ff]">
-      <div className="mx-auto max-w-[1500px] px-6 pb-7 pt-12 text-center md:px-10 md:pb-8 md:pt-24">
-        <h1 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#031926] md:text-5xl">
-          Freight and Logistics Glossary
+<section className="border-b border-[#254D58] bg-[#031926]">
+        <div className="mx-auto max-w-[1500px] px-6 pb-7 pt-12 text-center md:px-10 md:pb-8 md:pt-24">
+<h1 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-white md:text-5xl">
+            Freight and Logistics Glossary
         </h1>
-        <p className="mx-auto mt-7 max-w-[1200px] text-lg leading-8 text-[#254D58] md:text-xl">
-          Easy-to-understand explanations of shipping, customs, and trade terms found on your freight quotes, invoices, and import documents. Search for a term or browse alphabetically.
+<p className="mx-auto mt-7 max-w-[1200px] text-lg leading-8 text-[#bbd6d1] md:text-xl">
+            Easy-to-understand explanations of shipping, customs, and trade terms found on your freight quotes, invoices, and import documents. Search for a term or browse alphabetically.
         </p>
 
         <div className="relative mx-auto mt-8 max-w-[750px] md:mt-8">
@@ -627,11 +627,11 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
               <a
                 key={letter}
                 href={`#letter-${letter}`}
-                className={`text-sm font-normal sm:text-base md:text-2xl ${
-                  visibleLetters.has(letter)
-                    ? 'text-[#1f2a37]'
-                    : 'pointer-events-none text-[#b4b8bf]'
-                }`}
+               className={`text-sm font-normal sm:text-base md:text-2xl ${
+  visibleLetters.has(letter)
+    ? 'text-white hover:text-[#77aca2]'
+    : 'pointer-events-none text-[#468189]/60'
+}`}
               >
                 {letter}
               </a>

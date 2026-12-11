@@ -191,6 +191,7 @@ function renderPage(page) {
 const canonicalOnlyRoutes = [
   "/partner-contact/","/careers/","/be-our-partner/","/privacy-policy/","/terms-of-service/",
   "/team/","/case-studies/",
+  "/commodity/",
   "/hts-code-finder/","/tools/incoterms/","/tools/rate-search/",
   "/shipping-glossary/",
   "/industries/cold-chain/","/industries/e-commerce/","/industries/fmcg-industry/",

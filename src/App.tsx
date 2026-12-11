@@ -120,6 +120,14 @@ function App() {
        <Route path="team" element={<Team/>} />
        <Route path="case-studies" element={<CaseStudies/>} />
        <Route path="careers" element={<Careers/>} />
+       <Route path="commodity">
+        <Route index element={<CommodityGuidesPage/>} />
+        <Route path=":slug" element={<CommodityGuideRoute/>} />
+       </Route>
+       <Route path="shipping-glossary" element={<ShippingGlossary/>} />
+       <Route path="glossary" element={<ShippingGlossary/>} />
+       <Route path="glossary/:slug" element={<ShippingGlossary/>} />
+       <Route path="resources">
        <Route path="hts-code-finder" element={<HtsCodeFinderPage/>} />
        <Route path="hts_code_finder" element={<HtsCodeFinderPage/>} />
        <Route path="resources">
@@ -134,6 +142,8 @@ function App() {
        <Route path="shipping_glossary" element={<ShippingGlossary/>} />
        <Route path="glossary" element={<ShippingGlossary/>} />
        <Route path="glossary/:slug" element={<ShippingGlossary/>} />
+       </Route>
+       
        <Route path="tools">
         <Route path="chargeable-weight-calculator" element={<ChargeableWeightCalculator/>} />
         <Route path="chargeable_weight_calculator" element={<ChargeableWeightCalculator/>} />
@@ -141,9 +151,8 @@ function App() {
         <Route path="container_load_calculator" element={<ContainerLoadCalculator/>} />
         <Route path="airport_codes" element={<AirportCodesPage/>} />
          <Route path="incoterms" element={<IncotermsPage/>} />
-         <Route path="rate-search" element={<RateSearchPage/>} />
-        <Route path="IncotermsPage" element={<IncotermsPage/>} />
-        <Route path="RateSearchPage" element={<RateSearchPage/>} />
+        <Route path="rate-search" element={<RateSearchPage/>} />
+         <Route path="rate_search" element={<RateSearchPage/>} />
        </Route>
       </Route>
       <Route element={<SimpleLayout/>}>

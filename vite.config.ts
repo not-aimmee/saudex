@@ -27,6 +27,7 @@ const routes = [
   "/about-us/",
   "/team/",
   "/case-studies/",
+  "/commodity/",
   "/shipping-glossary/",
   "/hts-code-finder/",
   "/tools/incoterms/",
