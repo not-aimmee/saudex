@@ -1,11 +1,9 @@
 import { useEffect, useMemo } from "react";
-// Adjust this path to wherever you place commodityGuides.ts (see the notes in the reply).
 import { GUIDES, type Guide } from "../data/commodityGuides";
 
 /**
- * One page for every guide at /commodity/<slug>/
- * - Pass `slug` as a prop if your router gives it to you (e.g. from useParams()).
- * - Otherwise the slug is read from the last segment of the URL.
+ * Shared template for all commodity guides. The route slug can be passed in
+ * directly or read from the current URL.
  */
 
 /* ------------------------------------------------------------------ */
@@ -105,8 +103,8 @@ export default function CommodityGuidePage({ slug }: { slug?: string }) {
         <style>{css}</style>
         <section className="cg-hero">
           <div className="cg-wrap">
-            <h1 className="cg-h1">We couldn&rsquo;t find that guide</h1>
-            <p className="cg-lede">The cargo guide you asked for isn&rsquo;t available. Browse the full list instead.</p>
+            <h1 className="cg-h1">This cargo guide is unavailable</h1>
+            <p className="cg-lede">The page may have moved. Browse the guide directory to find a related cargo category.</p>
             <a className="cg-btn" href="/commodity/">All commodity guides</a>
           </div>
         </section>
@@ -120,43 +118,42 @@ export default function CommodityGuidePage({ slug }: { slug?: string }) {
 
       <section className="cg-hero">
         <div className="cg-wrap">
-          <a className="cg-back" href="/commodity/">← All commodity guides</a>
+          <a className="cg-back" href="/commodity/">← Browse cargo guides</a>
           <p className="cg-group">{guide.group}</p>
-          <h1 className="cg-h1">{guide.title}: shipping guide</h1>
+          <h1 className="cg-h1">Shipping {guide.title.toLowerCase()}</h1>
           <p className="cg-lede">{guide.summary}</p>
-          <a className="cg-btn" href="/contact/">Get a quote</a>
+          <a className="cg-btn" href="/contact/">Discuss freight options</a>
         </div>
       </section>
 
       <div className="cg-wrap">
         <div className="cg-body">
           <div className="cg-col">
-            <p className="cg-fit"><b>Equipment and mode:</b> {guide.fit}</p>
+            <p className="cg-fit"><b>Transport planning:</b> {guide.fit}</p>
 
             <section className="cg-sec">
-              <h2>Packing and loading</h2>
+              <h2>Prepare, pack and load the cargo</h2>
               <ul className="cg-list">{guide.packing.map((t) => <li key={t}>{t}</li>)}</ul>
             </section>
 
             <section className="cg-sec">
-              <h2>Documents you will need</h2>
-              <p>Every shipment needs the basics:</p>
+              <h2>Documents for the shipment</h2>
+              <p>These core transport and sales records are commonly requested:</p>
               <ul className="cg-list">{CORE_DOCS.map((t) => <li key={t}>{t}</li>)}</ul>
-              <p style={{ marginTop: 6 }}>For this cargo, expect to add:</p>
+              <p style={{ marginTop: 6 }}>Depending on the product and route, you may also need:</p>
               <ul className="cg-list">{guide.docs.map((t) => <li key={t}>{t}</li>)}</ul>
             </section>
 
             <section className="cg-sec">
-              <h2>Rules and compliance</h2>
+              <h2>Destination rules and compliance checks</h2>
               <ul className="cg-list">{guide.rules.map((t) => <li key={t}>{t}</li>)}</ul>
               <p className="cg-fine">
-                Rules differ by country and change often. Confirm current requirements with the destination authority or your customs
-                broker before you book.
+                Import and export controls vary by country and can change. Check current requirements with the relevant authority or a customs broker before tendering the cargo.
               </p>
             </section>
 
             <section className="cg-sec">
-              <h2>Common problems and how to avoid them</h2>
+              <h2>Common shipping risks and ways to reduce them</h2>
               <div className="cg-probs">
                 {guide.problems.map(([t, d]) => (
                   <div className="cg-prob" key={t}>
@@ -168,7 +165,7 @@ export default function CommodityGuidePage({ slug }: { slug?: string }) {
             </section>
 
             <section className="cg-sec">
-              <h2>HS code starting points</h2>
+              <h2>HS classification references to investigate</h2>
               <div className="cg-tw">
                 <table>
                   <thead><tr><th scope="col">HS reference</th><th scope="col">Covers</th></tr></thead>
@@ -180,23 +177,22 @@ export default function CommodityGuidePage({ slug }: { slug?: string }) {
                 </table>
               </div>
               <p className="cg-fine" style={{ marginTop: 12 }}>
-                The first six digits are shared worldwide; countries add their own digits after that. These are starting points, not a
-                classification ruling. The exact code depends on the product&rsquo;s composition, form and use.
+                The shared HS structure is harmonised through six digits; national tariff schedules may add further detail. These entries are research leads, not a classification ruling. Confirm the full code based on the product's composition, form and use in the destination market.
               </p>
             </section>
 
             <section className="cg-sec">
-              <h2>Plan your load</h2>
+              <h2>Estimate space and transport requirements</h2>
               <div className="cg-links">
-                <a href="/tools/container_load_calculator/"><b>Container load calculator</b>How many cartons or pallets fit each container size.</a>
-                <a href="/tools/chargeable_weight_calculator/"><b>Chargeable weight calculator</b>CBM, volumetric weight and LCL revenue tons.</a>
-                <a href="/tools/airport_codes/"><b>Airport code finder</b>IATA and ICAO codes for air freight bookings.</a>
+                <a href="/tools/container_load_calculator/"><b>Container load planner</b>Estimate carton or pallet capacity by container size.</a>
+                <a href="/tools/chargeable_weight_calculator/"><b>Air and LCL weight estimator</b>Work out volume, volumetric weight and chargeable weight.</a>
+                <a href="/tools/airport_codes/"><b>Airport identifier finder</b>Check IATA and ICAO codes used for air bookings.</a>
               </div>
             </section>
 
             {siblings.length > 0 && (
               <section className="cg-sec">
-                <h2>Related guides</h2>
+                <h2>More cargo guides in this category</h2>
                 <div className="cg-links">
                   {siblings.map((s) => (
                     <a key={s.slug} href={`/commodity/${s.slug}/`}><b>{s.title}</b>{s.summary.split(".")[0]}.</a>

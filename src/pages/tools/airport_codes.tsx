@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-// Type-only import (erased at build time). Adjust the path to wherever you place airports.ts.
 import type { AirportRow } from "../data/airports";
 
 /* ------------------------------------------------------------------ */
@@ -17,6 +16,7 @@ const C = {
   bone: "#e0ddcf",
   parchment: "#f1f0ea",
   ivory: "#FFFFFF",
+  white: "#FFFFFF",
   almondSilk: "#c9ada7",
   chocolateBrown: "#9D4810",
 };
@@ -40,28 +40,28 @@ type Entry = {
 
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "What is the difference between an IATA code and an ICAO code?",
-    a: "An IATA code has three characters (SIN, BLR, LAX) and is what you see on tickets, air waybills, flight schedules and baggage tags. An ICAO code has four letters (WSSS, VOBL, KLAX) and is used for flight plans, air traffic control and weather reports; its leading letters identify the region and country. Cargo paperwork uses the IATA code.",
+    q: "When should I use an IATA code rather than an ICAO code?",
+    a: "The three-character IATA code is the one normally entered on an air waybill, booking or passenger itinerary: for example, SIN for Singapore Changi or KUL for Kuala Lumpur International. The four-letter ICAO identifier is used by pilots, air traffic control and flight-planning systems. Check the carrier's instructions if a document asks for a particular format.",
   },
   {
-    q: "Which airport code goes on an air waybill?",
-    a: "The three-letter IATA code of the airport of departure and the airport of destination. Use the airport code, not a city code, unless your forwarder or airline asks for the city code. If you are unsure which airport of a multi-airport city your cargo should use, ask before you book.",
+    q: "Which code belongs in the airport boxes on an air waybill?",
+    a: "Use the three-letter IATA airport code for the departure and arrival points unless your airline or forwarder requests a different identifier. Some cities have more than one airport, so confirm the cargo terminal and airport before the booking is issued.",
   },
   {
-    q: "Is the airport code the same as a customs or port code?",
-    a: "No. The airport code identifies the airport for the airline and the booking. Customs authorities keep their own lists of ports, offices and locations, and the code that goes on a customs declaration may be different. Your customs broker or forwarder can confirm the right one for your shipment.",
+    q: "Can I use an airport code on a customs declaration?",
+    a: "Not automatically. IATA and ICAO identify airports for aviation and booking systems; customs authorities may use separate codes for ports, terminals or offices. Ask your broker which location identifier the declaration for the destination country requires.",
   },
   {
-    q: "Which airports are in this index?",
-    a: "Every large or medium airport in the OurAirports list that has an IATA code and scheduled passenger or cargo service, about 3,200 in all. Small airfields, heliports and airports without an IATA code are left out. The search results show only the codes the source actually records; none are guessed from the airport name.",
+    q: "What airports are included in this finder?",
+    a: "The list contains large and medium airports in the OurAirports snapshot that have an IATA code and scheduled passenger or cargo service—about 3,200 entries. It excludes small airfields, heliports and places without an IATA code. Codes are shown as recorded in the source rather than inferred from a place name.",
   },
   {
-    q: "Can Saudex Global arrange air freight from any of these airports?",
-    a: "Tell us the origin and destination airports, the cargo and its weight, and we will confirm what we can arrange and on which routing. Being listed here means an airport has scheduled service; it does not mean we have a direct service from every one of them.",
+    q: "Does a listing mean Saudex operates a direct service there?",
+    a: "No. The list identifies airports in the source data; it does not confirm a Saudex route or direct flight. Share your origin, destination, cargo and weight with our team and we can check available routing and handling.",
   },
   {
-    q: "How current is this list?",
-    a: "The list is a snapshot of the OurAirports data. Airports open, close and change codes from time to time, so confirm a code with your airline or forwarder before it is printed on a shipping document.",
+    q: "How should I verify an airport code before shipping?",
+    a: "This finder uses a snapshot of the community-maintained OurAirports dataset. Airports can open, close or receive new codes, so confirm the current IATA code and cargo terminal with your airline or forwarder before printing shipping documents.",
   },
 ];
 
@@ -69,7 +69,7 @@ const FAQS: { q: string; a: string }[] = [
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 const css = `
-.ap-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.ap-root{background:${C.white};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .ap-root *{box-sizing:border-box}
 .ap-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .ap-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -136,7 +136,7 @@ export default function AirportCodesPage() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    document.title = "Airport Code Finder: IATA & ICAO Codes | Saudex Global";
+    document.title = "Airport Code Finder for ASEAN & Global Air Freight | Saudex Global";
   }, []);
 
   /* load the airport index on demand so it stays out of the main bundle */
@@ -233,14 +233,12 @@ export default function AirportCodesPage() {
 
       <section className="ap-hero">
         <div className="ap-wrap">
-          <h1 className="ap-h1">Airport Code Lookup: IATA and ICAO Codes for Air Cargo</h1>
+          <h1 className="ap-h1">Airport Code Finder for ASEAN and Global Air Freight</h1>
           <p className="ap-lede">
-            Find the IATA and ICAO code of any large or medium airport with scheduled service. Search by city, airport name or code. All
-            airport data comes from the public-domain OurAirports list.
+            Find IATA and ICAO identifiers for airports across Southeast Asia and worldwide. Search by airport, city or code, from Singapore Changi to Bangkok Suvarnabhumi. The directory uses the public-domain OurAirports dataset.
           </p>
           <p className="ap-lede sm">
-            Shipping by sea? Seaports use UN/LOCODE, a different code list. Seeing a three-digit number such as 176 or 157? That is an
-            airline&rsquo;s air waybill prefix, the start of an AWB number, not an airport code.
+            Booking ocean freight instead? Seaports use UN/LOCODE, a different identifier. A three-digit number printed at the start of an air waybill is an airline prefix, not an airport code.
           </p>
         </div>
       </section>
@@ -250,15 +248,15 @@ export default function AirportCodesPage() {
         <section aria-label="Airport search">
           <div className="ap-search">
             <label className="ap-field">
-              <span className="ap-lab">City, airport or code</span>
+              <span className="ap-lab">Airport, city, IATA or ICAO code</span>
               <input
                 className="ap-in" name="airport-search" id="airport-search" type="search" autoComplete="off"
-                placeholder="Try SIN, WSSS, Singapore or Changi" value={q}
+                placeholder="Try: SIN, WSSS, Singapore or Changi" value={q}
                 onChange={(e) => setQ(e.target.value.slice(0, 60))}
               />
             </label>
             <label className="ap-field">
-              <span className="ap-lab">Country</span>
+              <span className="ap-lab">Filter by country</span>
               <select className="ap-in" name="airport-country" id="airport-country" value={cc} onChange={(e) => setCc(e.target.value)}>
                 <option value="">All countries</option>
                 {countryList.map(([code, name]) => (
@@ -270,12 +268,12 @@ export default function AirportCodesPage() {
 
           <p className="ap-meta" aria-live="polite">
             {failed
-              ? "The airport index could not be loaded. Please refresh the page."
+              ? "We couldn’t load the airport list. Please reload the page."
               : !data
-              ? "Loading the airport index…"
+              ? "Loading airport data…"
               : results.length === 0
-              ? "No airports found."
-              : `${results.length.toLocaleString("en-US")} airport${results.length === 1 ? "" : "s"}${q.trim() || cc ? " found" : " in the index"}`}
+              ? "No matching airports."
+              : `${results.length.toLocaleString("en-SG")} airport${results.length === 1 ? "" : "s"}${q.trim() || cc ? " found" : " listed"}`}
           </p>
 
           {data && results.length > 0 && (
@@ -313,7 +311,7 @@ export default function AirportCodesPage() {
             </div>
           )}
           {data && results.length === 0 && (
-            <div className="ap-tw"><p className="ap-empty">Nothing matches that search. Try a city name, part of the airport name or a three- or four-letter code.</p></div>
+            <div className="ap-tw"><p className="ap-empty">No results for that search. Try a city name, part of the airport’s name, or a three- or four-letter code.</p></div>
           )}
           {results.length > shown.length && (
             <div className="ap-more">
@@ -327,73 +325,59 @@ export default function AirportCodesPage() {
         {/* ---------------------------- guide ---------------------------- */}
         <div className="ap-body">
           <div className="ap-prose">
-            <h2>Which code to use: IATA for cargo documents, ICAO for flight operations</h2>
+            <h2>IATA and ICAO identifiers: which one belongs on your booking?</h2>
             <p>
-              For air freight, use the three-character IATA code, such as SIN, BLR or LAX. It is the code on an air waybill, a booking, a
-              flight schedule and a baggage tag. IATA assigns codes to airports and to some cities, and when a forwarder or an airline cargo
-              desk talks about &ldquo;the airport code&rdquo;, this is the one they mean.
+              On most air cargo bookings, the three-character IATA code identifies the airport: SIN for Singapore Changi, KUL for Kuala Lumpur, or BKK for Bangkok Suvarnabhumi. The same code appears on air waybills and flight schedules. Some codes identify a city rather than one airport, so confirm the exact cargo terminal when a city has multiple airports.
             </p>
             <p>
-              The four-letter ICAO code belongs to flight plans, air traffic control and weather reports. Its first letter or two point to
-              the region and country, which makes it unambiguous worldwide but rarely visible on cargo paperwork.
+              ICAO identifiers contain four letters and are used for flight plans, air traffic control and weather services. Their regional prefixes help aviation systems distinguish locations, but cargo paperwork usually asks for the IATA code.
             </p>
             <div className="ap-codes" aria-label="Examples of IATA and ICAO codes">
-              <div><b>SIN · WSSS</b>Singapore Changi. ICAO codes beginning with W cover Singapore, Malaysia and Indonesia.</div>
-              <div><b>BLR · VOBL</b>Bengaluru. V marks South Asia.</div>
-              <div><b>PVG · ZSPD</b>Shanghai Pudong. Z marks China.</div>
-              <div><b>LAX · KLAX</b>Los Angeles. K marks the contiguous United States.</div>
+              <div><b>SIN · WSSS</b>Singapore Changi Airport.</div>
+              <div><b>KUL · WMKK</b>Kuala Lumpur International Airport.</div>
+              <div><b>BKK · VTBS</b>Bangkok Suvarnabhumi Airport.</div>
+              <div><b>SGN · VVTS</b>Tan Son Nhat International Airport, Ho Chi Minh City.</div>
             </div>
             <p>
-              Some airports also carry a local code. In the United States this is the FAA identifier, which often but not always matches the
-              IATA code. Where the source records one, it appears under the ICAO code in the results. Nothing here is guessed from the
-              airport name.
+              Some aviation authorities also assign local identifiers. If one is present in the source, this finder shows it beneath the ICAO code. It does not derive missing identifiers from airport names.
             </p>
 
-            <h2>Why the right code matters for an air shipment</h2>
+            <h2>Why the right code matters on an air shipment</h2>
             <p>
-              The code decides where your rate applies. An air waybill names the origin and destination airports by IATA code, and a forwarder
-              quotes airport to airport between those two points unless the booking is door to door. Using the wrong code is a quiet way to
-              miss a consolidation: a city code where the airline wants an airport, or the passenger airport of a city whose cargo actually
-              flies from a different one.
+              Airport identifiers tell the airline and forwarder where each air leg begins and ends. A mismatch can send cargo to the wrong terminal or disrupt a consolidation, especially where a city has separate passenger and cargo airports.
             </p>
             <p>
-              Customs is a separate matter. An airport code does not replace the location or port code a customs declaration asks for, so
-              confirm that one with your broker.
+              Customs declarations may require a separate national port or location code. Confirm the correct value for the destination country with your customs broker.
             </p>
             <p>
-              Once the route is clear, work out the chargeable weight. Air freight is priced on the greater of actual and volumetric weight,
-              and our <a href="/tools/chargeable_weight_calculator/">chargeable weight calculator</a> does the maths for your cartons.
+              Once the route is confirmed, calculate the chargeable weight. Air carriers compare actual and volumetric weight; use our <a href="/tools/chargeable_weight_calculator/">chargeable-weight calculator</a> to estimate the billable figure for your cartons.
             </p>
 
             <h2>How to search</h2>
             <p>
-              Type a code or a place. SIN, WSSS, Singapore and Changi all find the same airport. An exact IATA code is ranked first, then an
-              exact ICAO code, then a code that starts with what you typed, then matches on city or airport name. When a city name is shared,
-              such as Portland in Oregon and in Maine, narrow the list with the country filter.
+              Search with a code, city or airport name. For example, SIN, WSSS, Singapore and Changi find Singapore Changi. Exact IATA and ICAO matches appear first, followed by partial code and name matches. Use the country filter to distinguish places with similar names.
             </p>
-            <p>Each result lists the IATA and ICAO codes, the airport size and the country.</p>
+            <p>            Results show recorded IATA and ICAO identifiers, airport name, city, country and size category.</p>
 
             <h2>Where the data comes from</h2>
             <p>
-              Airport names, codes and scheduled-service flags come from OurAirports, a community-maintained database released into the
-              public domain. The index holds every large or medium airport in that list that has an IATA code and scheduled service.
+              Airport names, codes and scheduled-service indicators come from OurAirports, a community-maintained database released into the public domain. This page lists its large and medium airports with IATA codes and scheduled service.
             </p>
             <p>
-              Codes change now and then as airports open, close or are renamed, so check a code with your airline or forwarder before it is
-              printed on a document.
+              Airport details can change as services open, close or move. Confirm the code and terminal with your carrier or forwarder before finalising a document.
             </p>
 
-            <h2>Next steps for your shipment</h2>
+            <h2>Plan the next step in your shipment</h2>
             <div className="ap-next">
-              <a href="/services/"><b>Air freight services</b>See how we move cargo by air, sea and land.</a>
-              <a href="/tools/chargeable_weight_calculator/"><b>Chargeable weight calculator</b>CBM, volumetric and chargeable weight for your cartons.</a>
-              <a href="/tools/container_load_calculator/"><b>Container load calculator</b>How many cartons or pallets fit a container.</a>
-              <a href="/contact/"><b>Request a quote</b>Send us your origin, destination and cargo details.</a>
+              <a href="/services/"><b>Explore freight services</b>Review air, sea and inland transport options for your cargo.</a>
+              <a href="/tools/chargeable_weight_calculator/"><b>Estimate air chargeable weight</b>Calculate carton volume, volumetric weight and LCL revenue tons.</a>
+              <a href="/tools/container_load_calculator/"><b>Plan a container load</b>Estimate carton or pallet capacity before you book.</a>
+              <a href="/contact/"><b>Discuss your shipment</b>Send us the origin, destination and cargo details for a routing check.</a>
             </div>
           </div>
 
           <section className="ap-faqs" aria-labelledby="ap-faq-h">
-            <h2 id="ap-faq-h">Airport code questions</h2>
+            <h2 id="ap-faq-h">Airport-code questions from air-freight shippers</h2>
             {FAQS.map((f) => (
               <details className="ap-faq" key={f.q}>
                 <summary>{f.q}</summary>
@@ -403,7 +387,7 @@ export default function AirportCodesPage() {
           </section>
 
           <p className="ap-credit">
-            Airport data: OurAirports, released into the public domain (<a href="https://ourairports.com/data/" rel="noopener noreferrer">ourairports.com/data</a>).
+            Airport data source: OurAirports, released into the public domain (<a href="https://ourairports.com/data/" rel="noopener noreferrer">ourairports.com/data</a>).
           </p>
         </div>
       </div>

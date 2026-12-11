@@ -15,6 +15,7 @@ const C = {
   bone: "#e0ddcf",
   parchment: "#f1f0ea",
   ivory: "#FFFFFF",
+  white: "#FFFFFF",
   almondSilk: "#c9ada7",
   chocolateBrown: "#9D4810",
 };
@@ -40,13 +41,13 @@ type Box = {
 
 const BOXES: Box[] = [
   { key: "20GP", name: "20′ General Purpose", short: "20′ GP", iso: "22G1", L: 5.898, W: 2.352, H: 2.393, doorW: 2.34, doorH: 2.28, tare: 2250, maxGross: 30480, payload: 28230, cap: 33.2,
-    note: "The workhorse for dense cargo. It usually reaches its weight limit long before it fills up." },
+    note: "Often suits dense consignments, where payload can be reached before all the available floor and cubic space is used." },
   { key: "40GP", name: "40′ General Purpose", short: "40′ GP", iso: "42G1", L: 12.032, W: 2.352, H: 2.393, doorW: 2.34, doorH: 2.28, tare: 3750, maxGross: 30480, payload: 26730, cap: 67.7,
-    note: "Twice the floor of a 20′, but a slightly lower payload because the box itself weighs more." },
+    note: "Provides close to twice the floor length of a 20-foot unit, while its greater tare leaves a lower payload in these specifications." },
   { key: "40HC", name: "40′ High Cube", short: "40′ HC", iso: "45G1", L: 12.032, W: 2.352, H: 2.698, doorW: 2.34, doorH: 2.585, tare: 3940, maxGross: 30480, payload: 26540, cap: 76.3,
-    note: "About 30 cm more internal height, often enough for one extra tier of light, bulky cartons." },
+    note: "The extra internal height—about 30 cm over a standard 40-foot box—can help with light, stackable cargo." },
   { key: "45HC", name: "45′ High Cube", short: "45′ HC", iso: "L5G1", L: 13.556, W: 2.352, H: 2.698, doorW: 2.34, doorH: 2.585, tare: 4800, maxGross: 32500, payload: 27700, cap: 86.0,
-    note: "Around 13% more cube than a 40′ HC. Supply is thinner and some inland routings restrict it." },
+    note: "Adds roughly 13% volume over a 40-foot high cube; check carrier availability and route acceptance before planning around it." },
 ];
 
 type Pallet = { key: string; label: string; l: number; w: number }; // metres
@@ -65,7 +66,7 @@ const EPS = 1e-9;
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 const fmt = (n: number, d = 0) =>
-  n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  n.toLocaleString("en-SG", { minimumFractionDigits: d, maximumFractionDigits: d });
 const parse = (s: string) => {
   const n = parseFloat(s);
   return Number.isFinite(n) ? n : NaN;
@@ -122,48 +123,48 @@ function planRects(p: number, q: number, plan: ReturnType<typeof palletPlan>) {
 /* ------------------------------------------------------------------ */
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "How many cartons fit in a 20ft container?",
-    a: "That depends on the carton's size and weight. A 20′ general purpose container is roughly 5.90 m × 2.35 m × 2.39 m inside, about 33 cubic metres, with a payload close to 28 metric tons. Type your carton dimensions into the calculator to get an estimate for a 20′, 40′, 40′ HC and 45′ HC, and to see whether space or weight runs out first.",
+    q: "How many cartons can enter a 20ft container?",
+    a: "The answer depends on carton dimensions and gross weight. A 20′ general-purpose container has approximately 5.90 m × 2.35 m × 2.39 m of internal space, roughly 33 cubic metres, and a payload near 28 metric tons. Enter the carton details to compare 20′, 40′, 40′ HC and 45′ HC options and identify the space or payload limit.",
   },
   {
-    q: "What are the internal dimensions of a 40ft high cube container?",
-    a: "Roughly 12.03 m long, 2.35 m wide and 2.70 m high inside, with a door opening near 2.34 m wide and 2.58 m high and a capacity around 76 m³. That is about 30 cm more height than a standard 40′, which can mean one extra tier of cartons. The specifications table above lists all four sizes.",
+    q: "Which internal measurements apply to a 40ft high-cube container?",
+    a: "Typical internal dimensions are about 12.03 m long, 2.35 m wide and 2.70 m high. The doorway is roughly 2.34 m wide by 2.58 m high, and published capacity is around 76 m³. It is approximately 30 cm taller than a standard 40′, often permitting an additional carton tier.",
   },
   {
-    q: "What is the maximum weight I can load into a container?",
-    a: "On paper, the payload on the container's CSC plate: maximum gross weight minus tare, typically about 28 metric tons for a 20′ and 26 to 27 for a 40′. In practice, road weight limits at origin and destination usually cap the load well below that, so check the legal limit for the trucking leg before you plan to load to the plate.",
+    q: "What weight can be loaded into a container?",
+    a: "The CSC plate supplies the container’s maximum gross and tare figures; payload is the difference. It is typically close to 28 metric tons for a 20′ and 26 to 27 metric tons for a 40′. Applicable road, rail or port limits can be lower, so the tightest limit across the journey should be checked before loading.",
   },
   {
-    q: "Should I use a 20ft or a 40ft container?",
-    a: "Choose a 20′ for dense cargo and a 40′ or 40′ high cube for light, bulky cargo. Stone, tiles, machinery and liquids tend to hit the weight limit, and two 20′ boxes carry more total weight than one 40′. Light, bulky goods hit the space limit first, so a 40′ or 40′ HC moves far more per container. The calculator shows which limit you reach in every size side by side.",
+    q: "Which size should be chosen: 20ft or 40ft?",
+    a: "A 20′ container suits dense cargo, while a 40′ or 40′ high cube suits light, bulky cargo. Stone, tiles, machinery and liquids may reach payload before space, whereas furniture, packaging and consumer goods may fill the available volume first. Compare the limiting result for each size in this calculator.",
   },
   {
-    q: "How accurate is this container load estimate?",
-    a: "Accurate enough for planning and choosing equipment, but it is not a loading instruction. It assumes a single carton size stacked the same way up in a regular block, using the best of the six possible orientations. Pallets, dunnage, bracing, mixed orientations and uneven rows at the door are left out, so a real stuffing plan usually lands a few percent lower.",
+    q: "How reliable is this container load estimate?",
+    a: "It is suitable for early planning and equipment selection, not as a loading instruction. It assumes a single item size arranged consistently in a regular block and tests six carton orientations. Pallets, dunnage, bracing, mixed orientations and door-end gaps are not fully modelled, so final loads are often lower.",
   },
   {
-    q: "How many pallets fit in a 40ft container?",
-    a: "With standard GMA 48 × 40 in pallets, 20 on the floor of a 40′ or 40′ HC: a column of 11 turned pallets (40 in along the container) beside a column of 9 lengthwise, using 2.24 m of the 2.35 m width. Euro 1200 × 800 mm pallets give 25 (15 turned beside 10 lengthwise), ISO 1200 × 1000 mm pallets give 22 on paper and often 20 to 21 in practice, and 1100 × 1100 mm pallets give 20. Switch the calculator to Pallets to see the layout for your own footprint.",
+    q: "How many pallets fit across the floor of a 40ft container?",
+    a: "A standard GMA 48 × 40 in pallet pattern holds 20 on the floor of a 40′ or 40′ HC. EUR 1200 × 800 mm pallets give 25 geometrically, ISO 1200 × 1000 mm pallets give 22, often 20 to 21 in practice, and 1100 × 1100 mm pallets give 20. Switch to Pallets to test another footprint.",
   },
   {
     q: "How many pallets fit in a 20ft container?",
-    a: "11 Euro pallets (7 turned beside 4 lengthwise), 9 GMA 48 × 40 in pallets (5 turned beside 4 lengthwise), 9 ISO 1200 × 1000 mm pallets, or 10 of the 1100 × 1100 mm square pallets, all single stacked. People often quote 10 GMA pallets, but two turned 48-inch sides need 2.44 m across and the container is only 2.35 m wide, so the tenth position does not exist without overhang.",
+    a: "At a single tier, a 20′ can geometrically hold 11 EUR pallets, 9 GMA 48 × 40 in pallets, 9 ISO 1200 × 1000 mm pallets or 10 square 1100 × 1100 mm pallets. A 10-pallet GMA claim is not possible without overhang because two 48-inch sides require 2.44 m across, while the internal width is 2.35 m.",
   },
   {
-    q: "What is the difference between a GMA pallet and a Euro pallet?",
-    a: "A GMA pallet is the North American grocery standard at 48 × 40 inches (1219 × 1016 mm), usually wooden with four-way entry. A Euro pallet (EUR or EPAL) is 1200 × 800 mm, stamped and licensed, and built for European trucks and racking. Euro pallets are narrower, so more fit across a container, but US receivers, racking and forklifts are set up for 48 × 40. Cargo bound for a US distribution centre is normally palletised on GMA or 1200 × 1000 mm footprints.",
+    q: "How does a GMA pallet differ from a Euro pallet?",
+    a: "A GMA pallet is 48 × 40 inches (1219 × 1016 mm), commonly wooden and four-way accessible. A Euro pallet (EUR or EPAL) is 1200 × 800 mm, stamped and managed through a pooling system. The Euro footprint is narrower, so it can form denser container layouts, while GMA and 1200 × 1000 mm footprints are also widely used by receiving warehouses.",
   },
   {
-    q: "Can I double-stack pallets in a container?",
-    a: "Only if two loaded pallets fit under the ceiling and the lower one can carry the upper one. Internal height is about 2.39 m in a standard box and 2.69 m in a high cube, so two 1.20 m pallets fit a high cube with a little room to spare and do not fit a standard container. The forklift must also get each pallet through the door, which is 2.28 m high on a standard box and 2.58 m on a high cube. Crushable cartons, drums and loosely wrapped goods usually ship single stacked.",
+    q: "Is double-stacking pallets in a container permitted?",
+    a: "It is feasible only when the loaded pallets fit under the ceiling and the lower tier can carry the upper tier. Internal height is about 2.39 m in a standard container and 2.69 m in a high cube. Pallets must also pass through a doorway approximately 2.28 m or 2.58 m high, respectively. Crushable cartons, drums and poorly wrapped goods are generally kept to one tier.",
   },
   {
-    q: "Why does the door opening matter if the carton fits inside?",
-    a: "Because the cargo has to get through the doors first. The opening is slightly narrower and noticeably lower than the inside of the box, particularly on a high cube, so an oversized or non-stackable item can fit the interior and still not pass the doorway. The calculator warns you when a carton's two smallest dimensions exceed the door opening.",
+    q: "Why must the door opening be checked before loading?",
+    a: "Freight must pass through the doorway before it enters the internal body. The opening is narrower and lower than the interior, particularly on high cubes, so an item may fit geometrically yet remain impossible to load. The calculator warns when the two smaller carton dimensions exceed the selected container’s doorway.",
   },
   {
-    q: "Do I need to declare the container weight to customs?",
-    a: "Not as a separate figure. Customs entries depend on the goods, their classification and their value, although the gross weights on your packing list and bill of lading should match what was loaded. Separately, SOLAS requires a Verified Gross Mass (VGM) declaration to the carrier before the container is loaded on a vessel. We can walk you through the VGM step as part of your booking.",
+    q: "Which container weight details need to be reported?",
+    a: "Weight reporting depends on the destination's customs and transport-document rules, so confirm local requirements with your broker. Keep packing-list and bill-of-lading figures consistent with the cargo actually loaded. Separately, SOLAS requires the shipper to provide the container's Verified Gross Mass (VGM) to the carrier before vessel loading.",
   },
 ];
 
@@ -171,7 +172,7 @@ const FAQS: { q: string; a: string }[] = [
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 const css = `
-.cl-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.cl-root{background:${C.white};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cl-root *{box-sizing:border-box}
 .cl-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cl-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -206,7 +207,7 @@ select.cl-in{appearance:auto}
 .cl-hint{font-size:13px;color:${C.teal}}
 .cl-warn{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:${C.vanillaCream};border:1px solid ${C.almondSilk};color:${C.chocolateBrown};font-size:14.5px;font-weight:600}
 .cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:26px;background:${C.lightMutedTeal};border:1px solid ${C.lightMutedTeal};border-radius:10px;overflow:hidden}
-.cl-res{background:${C.parchment};padding:24px;display:flex;flex-direction:column}
+.cl-res{background:${C.ivory};padding:24px;display:flex;flex-direction:column}
 .cl-res header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .cl-res h3{margin:0;font-size:17px;color:${C.inkBlack}}
 .cl-tag{font-size:12.5px;font-weight:700;background:${C.darkTeal};color:${C.ivory};border-radius:6px;padding:2px 8px}
@@ -310,7 +311,7 @@ function FloorPlan({ box, p, q, plan }: { box: Box; p: number; q: number; plan: 
         <rect key={i} x={r.x * s + 1.5} y={r.y * s + 1.5} width={r.w * s - 3} height={r.h * s - 3} rx={3}
           fill={C.mutedTeal} stroke={C.darkTeal} strokeWidth={1.5} />
       ))}
-      <text x={box.L * s - 8} y={box.W * s - 8} textAnchor="end" fontSize={20} fill={C.darkTeal} fontWeight={700}>doors →</text>
+      <text x={box.L * s - 8} y={box.W * s - 8} textAnchor="end" fontSize={20} fill={C.darkTeal} fontWeight={700}>door end →</text>
     </svg>
   );
 }
@@ -344,7 +345,7 @@ export default function ContainerLoadCalculatorPage() {
   const skipConvert = useRef(false);
 
   useEffect(() => {
-    document.title = "Container Load Calculator: Cartons & Pallets per 20ft, 40ft | Saudex Global";
+    document.title = "Container Load Calculator: Cartons and Pallets in 20ft–45ft Units | Saudex Global";
   }, []);
 
   /* read shared state once */
@@ -472,7 +473,7 @@ export default function ContainerLoadCalculatorPage() {
         space = f.n;
         const d = f.dims.map((v) => fmt(toDisp(v), lenUnit === "in" ? 1 : 0).replace(/\.0$/, ""));
         how = `${f.along} along the length × ${f.across} across × ${f.tiers} tier(s)`;
-        placed = `with each carton placed ${d[0]} × ${d[1]} × ${d[2]} ${lenUnit}.`;
+        placed = `with each carton positioned ${d[0]} × ${d[1]} × ${d[2]} ${lenUnit}.`;
         const [s1, s2] = [a, b, c].sort((x, y) => x - y);
         const fitsDoor = (s1 <= box.doorW + EPS && s2 <= box.doorH + EPS) || (s1 <= box.doorH + EPS && s2 <= box.doorW + EPS);
         doorWarn = !fitsDoor;
@@ -483,8 +484,8 @@ export default function ContainerLoadCalculatorPage() {
         space = plan.count * tiersUsed;
         how = `${plan.count} floor position(s): ${plan.lw} lengthwise column(s) × ${plan.lwPer} + ${plan.t} turned column(s) × ${plan.tPer}`;
         placed = `${tiersUsed} tier(s) at ${fmt(toDisp(c), 0)} ${lenUnit} loaded height.`;
-        if (maxTiers === 0) tierNote = `A loaded height of ${fmt(toDisp(c), 0)} ${lenUnit} is taller than this container's ${fmt(box.H, 2)} m inside.`;
-        else if (tiersUsed < tiersReq) tierNote = `Only ${tiersUsed} tier(s) clear the ${fmt(box.H, 2)} m internal height, so the count uses ${tiersUsed}.`;
+        if (maxTiers === 0) tierNote = `A loaded height of ${fmt(toDisp(c), 0)} ${lenUnit} exceeds this container’s ${fmt(box.H, 2)} m internal height.`;
+        else if (tiersUsed < tiersReq) tierNote = `Only ${tiersUsed} tier(s) fit under the ${fmt(box.H, 2)} m internal height, so the count is based on ${tiersUsed}.`;
       }
       const payloadCap = hasWt ? Math.floor(box.payload / unitKg + EPS) : Infinity;
       const per = Math.min(space, payloadCap);
@@ -541,12 +542,12 @@ export default function ContainerLoadCalculatorPage() {
 
       <section className="cl-hero">
         <div className="cl-wrap">
-          <h1 className="cl-h1">Container Load Calculator</h1>
+          <h1 className="cl-h1">Container Load Planner for Cartons and Pallets</h1>
           <p className="cl-lede">
-            Check how many of your cartons or pallets fit in a 20′, 40′, 40′ high cube or 45′ high cube container, how many containers the
-            order needs, and whether space or payload runs out first. Internal dimensions, door openings and payloads are in the{" "}
-            <a href="#container-specifications">container specifications table</a>; standard pallet counts are in the{" "}
-            <a href="#pallets-per-container">pallets-per-container table</a>.
+            Plan carton and pallet capacity for regional ASEAN or worldwide container moves. Compare 20-foot, 40-foot, high-cube and
+            45-foot options to see whether space or payload is likely to set the limit. Check unit measurements in the{" "}
+            <a href="#container-specifications">container reference</a> and compare GMA, Euro, ISO and common Asian pallet footprints in the{" "}
+            <a href="#pallets-per-container">pallet layout table</a>.
           </p>
         </div>
       </section>
@@ -555,11 +556,11 @@ export default function ContainerLoadCalculatorPage() {
         {/* ------------------------- calculator ------------------------- */}
         <section className="cl-card cl-calc" aria-label="Container load calculator">
           <div className="cl-opts">
-            <Seg<Mode> label="Load type" value={mode} onChange={setMode}
+            <Seg<Mode> label="Cargo type" value={mode} onChange={setMode}
               options={[{ v: "cartons", t: "Cartons" }, { v: "pallets", t: "Pallets" }]} />
-            <Seg<LenUnit> label="Dimensions" value={lenUnit} onChange={changeLen}
+            <Seg<LenUnit> label="Measurement unit" value={lenUnit} onChange={changeLen}
               options={[{ v: "cm", t: "cm" }, { v: "in", t: "inches" }]} />
-            <Seg<WtUnit> label="Weight" value={wtUnit} onChange={changeWt}
+            <Seg<WtUnit> label="Weight unit" value={wtUnit} onChange={changeWt}
               options={[{ v: "kg", t: "kg" }, { v: "lb", t: "lb" }]} />
           </div>
 
@@ -574,10 +575,10 @@ export default function ContainerLoadCalculatorPage() {
           ) : (
             <div className="cl-inputs">
               <label className="cl-field">
-                <span className="cl-lab">Pallet footprint</span>
+                <span className="cl-lab">Pallet base size</span>
                 <select className="cl-in" name="pallet-footprint" id="pallet-footprint" value={fp} onChange={(e) => setFp(e.target.value)}>
                   {PALLETS.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
-                  <option value="CUSTOM">Custom size</option>
+                  <option value="CUSTOM">Other size</option>
                 </select>
               </label>
               {fp === "CUSTOM" && (
@@ -588,11 +589,11 @@ export default function ContainerLoadCalculatorPage() {
               )}
               <Num label={`Loaded height incl. pallet (${lbl})`} value={pH} onChange={(v) => setPH(clean(v))} />
               <label className="cl-field">
-                <span className="cl-lab">Tiers (stacked high)</span>
+                <span className="cl-lab">Stacking levels</span>
                 <select className="cl-in" name="tiers" id="tiers" value={pTiers} onChange={(e) => setPTiers(e.target.value)}>
-                  <option value="1">1 (single stacked)</option>
-                  <option value="2">2 (double stacked)</option>
-                  <option value="3">3</option>
+                  <option value="1">1 level</option>
+                  <option value="2">2 levels</option>
+                  <option value="3">3 levels</option>
                 </select>
               </label>
               <Num label="Number of pallets" value={pQty} int onChange={(v) => setPQty(clean(v))} />
@@ -605,13 +606,13 @@ export default function ContainerLoadCalculatorPage() {
               ? `Each ${noun} is ${fmt(model.unitVol, 3)} CBM${model.hasQty ? ` · total shipment ${fmt(model.totalCbm, 2)} CBM` : ""}${
                   model.totalKg > 0 ? ` and ${fmt(model.totalKg, 0)} kg gross` : ""
                 }.`
-              : `Enter the ${noun} dimensions to see how many fit.`}
+              : `Enter the ${noun} dimensions to see how many will fit.`}
           </p>
 
           <div className="cl-tools">
-            <button type="button" className="cl-btn" onClick={copyLink}>{copied ? "Link copied" : "Copy shareable link"}</button>
-            <span className="cl-hint">Anyone who opens the link sees the same {noun} and results.</span>
-            <span className="sr" role="status" aria-live="polite">{copied ? "Shareable link copied to clipboard" : ""}</span>
+            <button type="button" className="cl-btn" onClick={copyLink}>{copied ? "Link copied" : "Copy calculation link"}</button>
+            <span className="cl-hint">The link retains the same {noun} details and calculation.</span>
+            <span className="sr" role="status" aria-live="polite">{copied ? "Calculation link copied to clipboard" : ""}</span>
           </div>
 
           {/* ---------------------------- results ---------------------------- */}
@@ -633,7 +634,7 @@ export default function ContainerLoadCalculatorPage() {
                     </div>
                     {dash ? (
                       <p className="cl-how">
-                        {model.isC ? "This carton does not fit inside the container in any orientation." : "These pallets do not fit this container."}
+                        {model.isC ? "This carton cannot fit within the container in any tested orientation." : "This pallet size cannot fit within the container."}
                       </p>
                     ) : (
                       <p className="cl-how">{r.how}, {r.placed}</p>
@@ -642,30 +643,30 @@ export default function ContainerLoadCalculatorPage() {
                     {!dash && (
                       <p className="cl-bind">
                         {r.binding === "payload"
-                          ? "Payload limit binds first: the container reaches its weight limit before it fills up."
+                          ? "Payload is the limiting factor: the weight limit arrives before usable space is filled."
                           : model.hasWt
-                          ? "Space limit binds first: the container fills up before the payload does."
-                          : "Space limit applies. Add a weight to check the payload as well."}
+                          ? "Volume is the limiting factor: usable space fills before payload is reached."
+                          : "Volume is the limit here. Add cargo weight to compare payload."}
                       </p>
                     )}
                     {!model.isC && r.plan && !dash && <FloorPlan box={box} p={model.fpL} q={model.fpW} plan={r.plan} />}
                     {r.doorWarn && (
                       <p className="cl-how" style={{ color: C.chocolateBrown, fontWeight: 600 }}>
-                        Check the doors: the two smallest sides are larger than the {fmt(box.doorW, 2)} × {fmt(box.doorH, 2)} m door opening.
+                        Check the doors: the two smallest sides exceed the {fmt(box.doorW, 2)} × {fmt(box.doorH, 2)} m door opening.
                       </p>
                     )}
                     {!dash && (
                       <ul className="cl-list">
                         <li>
-                          Space allows {fmt(r.space)} · payload allows {model.hasWt ? fmt(r.payloadCap) : "not checked"}
+                          By space: {fmt(r.space)} · by payload: {model.hasWt ? fmt(r.payloadCap) : "not checked"}
                         </li>
                         <li>
                           {model.hasWt
-                            ? `Loaded weight ${fmt(r.loaded)} kg of ${fmt(box.payload)} kg payload (${fmt((r.loaded / box.payload) * 100, 1)}%)`
+                            ? `Load weight ${fmt(r.loaded)} kg of ${fmt(box.payload)} kg payload (${fmt((r.loaded / box.payload) * 100, 1)}%)`
                             : `Payload ${fmt(box.payload)} kg (no weight entered)`}
                         </li>
                         <li>
-                          Space used {fmt(r.spaceUsed * 100, 1)}% of {fmt(box.cap, 1)} m³
+                          Volume used: {fmt(r.spaceUsed * 100, 1)}% of {fmt(box.cap, 1)} m³
                           <div className="cl-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, r.spaceUsed * 100)}%` }} /></div>
                         </li>
                         {model.hasQty && (
@@ -682,23 +683,24 @@ export default function ContainerLoadCalculatorPage() {
           )}
 
           <p className="cl-note">
-            Planning estimate: one {noun} size, stacked the same way up in a regular block
-            {model.isC ? ", using the best of six orientations" : ", using the best split of lengthwise and turned columns"}. Dunnage, bracing and mixed orientations are not modelled
-            {model.isC ? "; for palletised cargo switch to Pallets above" : ""}. The carrier&rsquo;s tariff and the equipment supplied decide the real load.
+            This is a planning estimate based on one {noun} size in a regular block
+            {model.isC ? ", testing six orientations" : ", comparing lengthwise and turned pallet columns"}. Protective materials, bracing and mixed arrangements are not fully modelled
+            {model.isC ? "; for palletised cargo, select Pallets above" : ""}. Carrier terms and the exact equipment supplied determine the actual load.
           </p>
         </section>
 
         {/* ---------------------------- tables ---------------------------- */}
         <div className="cl-body">
           <section className="cl-sec" id="pallets-per-container">
-            <h2>How many pallets fit in a 20ft, 40ft and 45ft container</h2>
+            <h2>Pallet capacity in 20ft, 40ft and 45ft units</h2>
             <p>
-              These are the floor positions for the common pallet footprints: single stacked, using the best split of lengthwise and turned
-              columns, with no weight cap. Double stacking doubles the figure where two loaded pallets clear the internal height.
+              These figures list single-tier floor positions for familiar pallet bases, using the most effective combination of
+              lengthwise and turned columns. The floor geometry alone is considered; double-stacking is possible only where two loaded
+              pallets fit below the internal roof and the lower tier can carry the upper tier.
             </p>
             <div className="cl-tw">
               <table>
-                <caption>Pallets per container by footprint and container size, single tier</caption>
+                <caption>Single-tier pallet floor capacity by base size and container</caption>
                 <thead>
                   <tr>
                     <th scope="col">Pallet</th>
@@ -716,15 +718,15 @@ export default function ContainerLoadCalculatorPage() {
               </table>
             </div>
             <p className="cl-fine">
-              These are geometric maximums on the internal floor shown in the specifications table below. Where slack is only a few
-              centimetres (ISO 1200 × 1000 in a 40′ leaves 32 mm), expect to load one fewer in practice. US receivers and racking are built
-              around the GMA 48 × 40 in footprint.
+              The table reflects geometric maximums from the internal floor measurements below. Tight clearances—such as 32 mm for an ISO
+              1200 × 1000 mm pallet in a 40′—leave little allowance for wrap or loading variation, so planning should allow a margin.
+              Receiving facilities and racking may also require a particular pallet base.
             </p>
           </section>
 
           <section className="cl-sec" id="container-specifications">
             <h2>Container specifications</h2>
-            <p>Typical internal dimensions, door openings, tare, payload and capacity for the four dry container types the calculator covers.</p>
+            <p>Reference internal measurements, doorway sizes, tare, payload and capacity for the four dry-container types in this tool.</p>
             <div className="cl-tw">
               <table>
                 <caption>Dry container internal dimensions, door openings, tare, payload and cubic capacity</caption>
@@ -757,115 +759,109 @@ export default function ContainerLoadCalculatorPage() {
               ))}
             </ul>
             <p className="cl-fine">
-              Figures follow the ISO 668 series 1 container standard and typical values published by major carriers. Internal size, tare and
-              payload differ by build year, manufacturer and carrier; the binding numbers for any one unit are stamped on its CSC
-              safety-approval plate. Payload here is maximum gross weight minus the tare shown, and road weight limits at either end often
-              cap the usable payload well below it. Confirm against your carrier&rsquo;s equipment guide before booking.
+              The figures follow the ISO 668 series 1 framework and typical carrier specifications. Internal size, tare and payload vary
+              by build, manufacturer and operator; the values for a specific unit appear on its CSC safety-approval plate. Payload is
+              calculated here as maximum gross weight minus the tare shown. Local road or rail limits can be lower than that figure.
+              Confirm the exact equipment with the operator before booking.
             </p>
           </section>
 
           <div className="cl-prose">
             <p>
-              Enter one carton size, the quantity and the weight per carton, or switch to pallets and choose a footprint. The calculator
-              estimates how many cartons or pallets fit in a 20′, 40′, 40′ high cube and 45′ high cube, draws the floor layout for pallets
-              and tells you whether space or payload runs out first. It is a planning estimate built on published internal dimensions; the
-              carrier&rsquo;s tariff and the equipment actually supplied decide the real load.
+              Enter one carton size, shipment quantity and weight per carton, or switch to pallet mode and choose a base size. The
+              calculator compares estimated carton or pallet capacity across 20′, 40′, 40′ high-cube and 45′ high-cube units, illustrates
+              pallet floor placement and identifies the volume or payload constraint. It is based on typical published dimensions; carrier
+              terms and the exact unit supplied still determine the final arrangement.
             </p>
 
-            <h2>Heavy cargo fills the payload, light cargo fills the space</h2>
+            <h2>Dense freight reaches payload; light freight reaches volume</h2>
             <p>
-              A 20′ container holds about 33 cubic metres and carries close to 28 metric tons. Anything denser than roughly 850 kg per cubic
-              metre hits the weight limit before it fills the box, which is why stone, tiles, machinery, fasteners, canned food and liquids
-              often fill a 20′ only halfway up the walls.
+              A 20′ container offers about 33 cubic metres and roughly 28 metric tons of payload. Cargo denser than approximately
+              850 kg per cubic metre can reach weight limits before the floor, walls or roof are fully used. Stone, tiles, machinery,
+              fasteners and liquids commonly follow this pattern.
             </p>
             <p>
-              So heavy cargo goes into 20′ boxes and light, bulky cargo goes into 40′ high cubes. You pay per container either way, so you
-              want the limit you reach to be the one you are paying for. Furniture, apparel, plastics, packaging and most consumer goods run
-              out of space first. Moving from a standard 40′ to a 40′ high cube often adds another tier of cartons for a modest price
-              difference, and a 45′ high cube adds about 13% more volume again.
-            </p>
-
-            <h2>Getting more into the box</h2>
-            <p>
-              Small carton changes add up. A carton whose footprint divides neatly into the 2.35 m internal width wastes far less floor than
-              one that leaves a 30 cm strip along the wall, and trimming a centimetre off the height can add a whole tier. Test a couple of
-              carton sizes in the calculator before you finalise packaging; it is the cheapest saving an importer has.
-            </p>
-            <p>
-              If you will not fill a whole container, LCL consolidation prices by revenue ton instead, with the crossover usually around 13
-              to 15 cubic metres. Work out your CBM and revenue tons with the{" "}
-              <a href="/tools/chargeable-weight-calculator">chargeable weight calculator</a>, then compare the two prices.
+              Dense freight therefore often uses 20′ units, while light, bulky freight can benefit from 40′ or high-cube units.
+              Furniture, apparel, plastics, packaging and consumer goods commonly fill space before payload. A high cube can add another
+              carton tier compared with a standard 40′, while a 45′ high cube offers about 13% additional volume.
             </p>
 
-            <h2>Payload, tare and the weight limits that really apply</h2>
+            <h2>Ways to improve container utilisation</h2>
             <p>
-              Payload is a container&rsquo;s maximum gross weight minus its tare, the weight of the empty box. Both figures are stamped on
-              the CSC plate on the door and differ from unit to unit. Read the table as typical published values, not the limit for your
-              specific container.
+              Minor packaging changes can have a large combined effect. A carton footprint that divides evenly across the 2.35 m internal
+              width leaves less unusable space than a footprint that leaves a wide strip near the wall. A centimetre or two of height
+              reduction may also create another tier. Test several sizes before approving the pack.
             </p>
             <p>
-              In practice the container&rsquo;s own payload is rarely the constraint. Road limits at origin and destination usually bite
-              first. On US interstates the federal gross vehicle weight limit often means a standard chassis and tractor can legally move
-              only part of a container&rsquo;s rated payload without an overweight permit or a specialised chassis, and ports, rail ramps and
-              some inland corridors set caps of their own. Plan around the tightest leg of the route, not the plate.
-            </p>
-            <p>
-              Verified Gross Mass (VGM) applies as well. Under SOLAS the shipper must declare the VGM (cargo, dunnage and tare together)
-              before the container can go on a vessel. Add the calculator&rsquo;s loaded weight to the tare in the table for a working VGM
-              estimate.
+              For an incomplete container, compare LCL consolidation. It is commonly assessed in revenue tons and may become relevant around
+              13 to 15 cubic metres. Calculate the shipment’s CBM and revenue tons with the{" "}
+              <a href="/tools/chargeable-weight-calculator">chargeable weight calculator</a>, then compare FCL and LCL quotations.
             </p>
 
-            <h2>How many pallets fit in a container</h2>
+            <h2>Payload, tare and operating weight limits</h2>
             <p>
-              The inside of a container is 2.35 m wide. That takes two 40-inch pallet sides (2.03 m) or two 1,000 mm sides (2.00 m), but not
-              two 48-inch or two 1,200 mm sides, so the count depends on which way the pallets face. The usual plan pairs one set of
-              lengthwise columns with one set of turned columns: a 20′ takes 11 Euro pallets (7 turned beside 4 lengthwise) or 9 GMA pallets
-              (5 turned beside 4 lengthwise); a 40′ or 40′ HC takes 25 Euro or 20 GMA; a 45′ HC takes 27 Euro or 24 GMA. The table above
-              lists every preset.
+              Payload is the maximum gross weight minus tare, the weight of the empty container. Both values are marked on the unit&rsquo;s CSC
+              plate and vary between units. The table presents typical published values, not the limit assigned to every individual box.
             </p>
             <p>
-              Those figures are the geometric maximum with zero clearance. Where slack is under a few centimetres (22 ISO 1200 × 1000
-              pallets in a 40′ leave 32 mm lengthwise), expect to lose one to overhanging stretch wrap, a bent deck board or a loader who
-              cannot square the last row. For a tight plan, count on the figure minus one and ask the loading point how they stack.
+              The container plate may not be the tightest constraint. Road, rail and port rules at the origin or destination may be lower.
+              Certain routes require specialised permits or chassis arrangements. Planning should use the lowest applicable limit across
+              the complete journey.
             </p>
             <p>
-              Double stacking doubles the count only where two loaded pallets clear the ceiling: 2.39 m in a standard box, 2.69 m in a high
-              cube. Two 1.20 m pallets fit a high cube but not a standard 40′, which is the main reason palletised consumer goods ship in
-              high cubes. The lower pallets must also carry the upper ones, so the cartons set the stacking limit, not the container.
+              Verified Gross Mass is also required for ocean transport. Under SOLAS, the shipper declares VGM—cargo, dunnage and container
+              tare combined—before vessel loading. Add the estimated load weight to the relevant tare for a working VGM estimate.
             </p>
 
-            <h2>How the estimate is calculated</h2>
+            <h2>Planning pallet layouts in containers</h2>
             <p>
-              For cartons, the calculator tries all six ways a rectangular box can sit square to the container walls and keeps the one that
-              fits the most. For each, it divides the internal length, width and height by the matching carton side, rounds each result down
-              to a whole number and multiplies the three together.
+              A container is 2.35 m wide internally. This accommodates two 40-inch pallet sides or two 1,000 mm sides, but not two 48-inch
+              or two 1,200 mm sides without overlap. Layouts therefore combine lengthwise and turned columns: a 20′ can hold 11 Euro pallets
+              or 9 GMA pallets; a 40′ or 40′ HC can hold 25 Euro or 20 GMA; and a 45′ HC can hold 27 Euro or 24 GMA. The table above lists
+              every preset footprint.
             </p>
             <p>
-              The result is a floor-loaded block with every carton the same way up. It does not mix orientations, turn end rows, or allow for
-              pallets, dunnage, airbags, bulkheads or lashing, and it is deliberately not a 3D bin-packing solver. Real stuffing plans
-              usually come in a few percent below the geometric number once bracing and uneven last rows are counted, and occasionally above
-              it when a loader mixes orientations at the door end.
+              These values assume zero clearance. Very tight layouts—22 ISO 1200 × 1000 mm pallets leave only 32 mm in one 40′ orientation—
+              may lose a position to stretch wrap, deck damage or loading tolerances. Confirm stacking practice at the loading point and
+              allow a safety margin for a critical shipment.
             </p>
             <p>
-              Weight is a separate cap: the container&rsquo;s payload divided by the weight of one carton. The lower of the two caps is what
-              the container can really take, and each result card says which one applies.
+              Double stacking doubles the count only where two loaded pallets fit under the ceiling: 2.39 m in a standard container, 2.69 m
+              in a high cube. Two 1.20 m pallets fit in a high cube but not in a standard 40′, which is the main reason palletised consumer
+              goods ship in high cubes. The lower pallets must also support the upper ones, so the cartons set the stacking limit, not the
+              container.
+            </p>
+
+            <h2>How this loading estimate works</h2>
+            <p>
+              In carton mode, the calculator tests all six rectangular orientations aligned square to the container walls and retains the
+              arrangement producing the highest count. Each orientation divides internal length, width and height by the matching carton
+              side, rounds every result down to a whole value and multiplies the totals.
             </p>
             <p>
-              Pallet mode works from the floor plan. It splits the internal width into columns, tries every mix of lengthwise and turned
-              columns, fills each column along the length and keeps the plan with the most positions. The loaded height is then checked
-              against the internal height for the tiers you asked for, and the weight per pallet, if you entered one, is checked against the
-              payload.
+              The output is a regular block with cartons in a consistent orientation. It does not model alternating rows, pallets, dunnage,
+              airbags, bulkheads or lashing, and it is not a full 3D bin-packing engine. Practical loads are often several percent below
+              the geometric count after securing space and irregular door-end rows are allowed for.
             </p>
             <p>
-              Filling a container? See our <a href="/services/">freight services</a> or{" "}
-              <a href="/contact/">ask for a quote</a>. Not enough cargo to fill one? LCL consolidation prices per revenue ton; work yours out
-              with the <a href="/tools/chargeable-weight-calculator">chargeable weight and CBM calculator</a>.
+              Weight creates a separate limit: payload divided by the weight of one carton or pallet. The lower of the volume and weight
+              limits determines the usable capacity, and each container card identifies the controlling factor.
+            </p>
+            <p>
+              Pallet mode evaluates the floor plan. It divides internal width into possible columns, tests combinations of lengthwise and
+              turned positions, fills each column along the length and retains the highest floor count. Loaded height is then checked
+              against container clearance for the selected tiers, and pallet weight is compared with payload.
+            </p>
+            <p>
+              Ready to arrange a container? Explore our <a href="/services/">freight services</a> or{" "}
+              <a href="/contact/">request a quote</a>. If the cargo is insufficient for FCL, compare LCL revenue-ton pricing using the{" "}
+              <a href="/tools/chargeable-weight-calculator">CBM and chargeable-weight calculator</a>.
             </p>
           </div>
 
           {/* ------------------------------ FAQ ------------------------------ */}
           <section className="cl-faqs" aria-labelledby="cl-faq-h">
-            <h2 id="cl-faq-h">Container loading questions</h2>
+            <h2 id="cl-faq-h">Frequently asked container-loading questions</h2>
             {FAQS.map((f) => (
               <details className="cl-faq" key={f.q}>
                 <summary>{f.q}</summary>
@@ -877,15 +873,15 @@ export default function ContainerLoadCalculatorPage() {
           <div className="cl-more">
             <a href="/tools/chargeable-weight-calculator">
               <b>CBM &amp; Chargeable Weight Calculator</b>
-              <span>Total CBM, air volumetric and DIM weight, LCL revenue tons and chargeable weight.</span>
+              <span>Review shipment CBM, air volumetric and DIM weight, LCL revenue tons and the final chargeable-weight basis.</span>
             </a>
             <a href="/services/">
               <b>Our freight services</b>
-              <span>Air, sea and land freight with customs, storage and delivery support.</span>
+              <span>Coordinate air, ocean and road transport alongside customs, storage and final delivery.</span>
             </a>
             <a href="/industries/">
               <b>Industries we serve</b>
-              <span>Retail, food, farm goods, hospitality and online sellers.</span>
+              <span>Support for retail, food, agricultural cargo, hospitality supply and e-commerce fulfilment.</span>
             </a>
           </div>
         </div>

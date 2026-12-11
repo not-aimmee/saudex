@@ -32,11 +32,15 @@ const AboutUs = lazy(() => import("./pages/aboutUs"));
 const ContainerLoadCalculator = lazy(() => import("./pages/tools/container_load_calculator"));
 const ChargeableWeightCalculator = lazy(() => import("./pages/tools/chargeable_weight_calculator"));
 const AirportCodesPage = lazy(() => import("./pages/tools/airport_codes"));
+const IncotermsPage = lazy(() => import("./pages/tools/IncotermsPage"));
+const RateSearchPage = lazy(() => import("./pages/tools/RateSearchPage"));
 const CommodityGuidesPage = lazy(() => import("./pages/resources/commodity"));
 const CommodityGuidePage = lazy(() => import("./pages/resources/commodity_guide"));
+const HtsCodeFinderPage = lazy(() => import("./pages/resources/hts_code_finder"));
 const Team = lazy(() => import("./pages/Team"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const BeOurPartner = lazy(() => import("./pages/BeOurPartner"));
+const RequestQuotePage = lazy(() => import("./pages/request_a_quote"));
 const ShippingGlossary = lazy(() => import("./pages/resources/shipping_glossary"));
 const NfcCard = lazy(() => import("./pages/cards/nfcCard"));
 const Partnercontact = lazy(async () => {
@@ -116,6 +120,12 @@ function App() {
        <Route path="team" element={<Team/>} />
        <Route path="case-studies" element={<CaseStudies/>} />
        <Route path="careers" element={<Careers/>} />
+       <Route path="hts-code-finder" element={<HtsCodeFinderPage/>} />
+       <Route path="hts_code_finder" element={<HtsCodeFinderPage/>} />
+       <Route path="resources">
+        <Route path="hts-code-finder" element={<HtsCodeFinderPage/>} />
+        <Route path="hts_code_finder" element={<HtsCodeFinderPage/>} />
+       </Route>
        <Route path="commodity">
         <Route index element={<CommodityGuidesPage/>} />
         <Route path=":slug" element={<CommodityGuideRoute/>} />
@@ -128,6 +138,10 @@ function App() {
         <Route path="chargeable_weight_calculator" element={<ChargeableWeightCalculator/>} />
         <Route path="container_load_calculator" element={<ContainerLoadCalculator/>} />
         <Route path="airport_codes" element={<AirportCodesPage/>} />
+         <Route path="incoterms" element={<IncotermsPage/>} />
+         <Route path="rate-search" element={<RateSearchPage/>} />
+        <Route path="IncotermsPage" element={<IncotermsPage/>} />
+        <Route path="RateSearchPage" element={<RateSearchPage/>} />
        </Route>
       </Route>
       <Route element={<SimpleLayout/>}>
@@ -143,6 +157,7 @@ function App() {
       <Route path="cta" element={ <Suspense fallback={null}> <Contact /></Suspense>  }/>
        <Route path="partner_contact" element={<Partnercontact/>}/>
        <Route path="partner-contact" element={<Partnercontact/>}/>
+       <Route path="request_a_quote" element={<RequestQuotePage/>} />
       </Route>
        <Route path="/nfcCard" element={<NfcCard/>} />
     </Routes>

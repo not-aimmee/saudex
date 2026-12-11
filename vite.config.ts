@@ -86,10 +86,18 @@ export default defineConfig({
     },
     rollupOptions: {
     maxParallelFileOps: 20,
+    // Zod's pure-annotation comments are benign; keep other Rollup warnings visible.
+    onwarn(warning, defaultHandler) {
+      const zodAnnotationWarning =
+        warning.code === "INVALID_ANNOTATION" &&
+        (warning.id?.includes("node_modules/zod/") ||
+          warning.id?.includes("node_modules\\zod\\"));
+
+      if (!zodAnnotationWarning) defaultHandler(warning);
+    },
     output: {
       manualChunks: {
         'react-vendor': ['react', 'react-dom'],
-        'router-vendor': ['react-router-dom'],
       },
         entryFileNames: 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',

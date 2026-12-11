@@ -11,7 +11,7 @@ export default function MainLayout() {
   return (
     <div className="overflow-x-hidden">
       <Header />
-       <Suspense fallback={<div className="min-h-screen" />}>
+       <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-[#062b31] text-white" role="status">Loading page...</div>}>
     <Outlet />
   </Suspense>
       <DeferredSection minHeight="600px">

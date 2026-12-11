@@ -1,0 +1,208 @@
+{
+ "rules": [
+  {
+   "code": "EXW",
+   "name": "Ex Works",
+   "scope": "any",
+   "mainBy": "Buyer",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged",
+   "risk": "At the seller's premises, once the goods are made available to the buyer and before they are loaded.",
+   "deliv": "Seller's named premises",
+   "text": "Under EXW, the seller makes the packed goods available at the agreed premises and has no obligation to load them or clear them for export. The buyer arranges collection, export formalities, carriage and import clearance. This allocation can be difficult when the buyer cannot complete export procedures in the seller's country. FCA at the seller's premises can make loading and export-clearance responsibilities clearer.",
+   "typical": "Domestic transactions or cases where the buyer can manage collection and export formalities at origin.",
+   "fit": "Gives the buyer control from the seller's premises, provided it can organise loading, export clearance and onward transport.",
+   "popularity": 0
+  },
+  {
+   "code": "FCA",
+   "name": "Free Carrier",
+   "scope": "any",
+   "mainBy": "Buyer",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged",
+   "risk": "At the named place: once loaded on the buyer's vehicle at the seller's site, or once placed at the carrier's disposal and ready to unload anywhere else.",
+   "deliv": "Named place at origin: the seller's site or a terminal",
+   "text": "The seller completes export clearance and delivers the goods to the buyer's nominated carrier at the named place. FCA suits many container movements because it places delivery at the real handover point, such as a terminal, rather than at vessel loading. The 2020 rules also allow the parties to agree that the buyer instructs its carrier to issue an on-board bill of lading to the seller.",
+   "typical": "Container shipments and other buyer-arranged transport where the cargo is handed to a carrier at origin.",
+   "fit": "Lets the buyer choose the main carrier while setting delivery and risk transfer at an agreed handover point.",
+   "popularity": 3
+  },
+  {
+   "code": "FAS",
+   "name": "Free Alongside Ship",
+   "scope": "sea",
+   "mainBy": "Buyer",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged",
+   "risk": "When the goods are placed alongside the vessel at the named port of shipment.",
+   "deliv": "Alongside the vessel at the port of loading",
+   "text": "With FAS, the seller clears the goods for export and places them alongside the nominated vessel at the named port. The buyer takes responsibility for loading, sea carriage and import formalities. It can suit bulk or breakbulk cargo delivered directly to the quay, but is generally not a good description of a container terminal handover.",
+   "typical": "Bulk or breakbulk shipments delivered alongside the vessel.",
+   "fit": "Useful when cargo is delivered directly to a vessel's side at the loading port.",
+   "popularity": 0
+  },
+  {
+   "code": "FOB",
+   "name": "Free On Board",
+   "scope": "sea",
+   "mainBy": "Buyer",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged",
+   "risk": "When the goods are on board the vessel at the named port of shipment.",
+   "deliv": "On board the vessel at the port of loading",
+   "text": "The seller clears the goods for export and places them on board the vessel selected by the buyer at the named port of shipment. Delivery and risk transfer occur at that point. FOB is intended for sea or inland-waterway cargo; for container traffic handed over at a terminal before loading, FCA often reflects the delivery point more accurately.",
+   "typical": "Sea shipments, especially bulk or breakbulk cargo, where the buyer selects the vessel.",
+   "fit": "Allows the buyer to arrange the sea leg while the seller handles export clearance and loading on board.",
+   "popularity": 4
+  },
+  {
+   "code": "CFR",
+   "name": "Cost and Freight",
+   "scope": "sea",
+   "mainBy": "Seller",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged",
+   "risk": "When the goods are on board the vessel at the port of shipment, even though the seller pays the freight to the destination.",
+   "deliv": "On board at origin; seller pays freight to the destination port",
+   "text": "The seller contracts and pays for sea carriage to the named destination port, but delivery and risk transfer when the goods are on board at origin. These are separate points: payment of freight to destination does not mean the seller carries transit risk throughout the voyage. The buyer should arrange insurance if needed and remains responsible for import clearance.",
+   "typical": "Sea freight where the seller arranges the main carriage and the buyer handles insurance and import formalities.",
+   "fit": "Useful when the seller books the sea leg but the buyer wants to arrange its own cargo insurance.",
+   "popularity": 2
+  },
+  {
+   "code": "CIF",
+   "name": "Cost, Insurance and Freight",
+   "scope": "sea",
+   "mainBy": "Seller",
+   "importBy": "Buyer",
+   "ins": "Seller must insure: minimum cover (Institute Cargo Clauses C level) for at least 110% of contract value",
+   "risk": "When the goods are on board the vessel at the port of shipment.",
+   "deliv": "On board at origin; seller pays freight and insurance to the destination port",
+   "text": "CIF follows the same delivery and risk point as CFR, with an added obligation for the seller to obtain the minimum insurance specified by the rule for the buyer's benefit. The default cover is limited compared with CIP. Agree on broader protection if required; risk still transfers on board at the port of shipment, and the buyer handles import clearance.",
+   "typical": "Sea shipments where the seller arranges freight and the rule's minimum cargo insurance.",
+   "fit": "Combines seller-arranged sea freight with the insurance cover required by CIF.",
+   "popularity": 2
+  },
+  {
+   "code": "CPT",
+   "name": "Carriage Paid To",
+   "scope": "any",
+   "mainBy": "Seller",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged",
+   "risk": "When the goods are handed to the first carrier, not at the destination the seller is paying to.",
+   "deliv": "Handover to the first carrier; seller pays carriage to the named destination",
+   "text": "CPT can be used with any transport mode. The seller arranges and pays carriage to the named destination, which may be inland, while delivery and risk transfer earlier when the goods are handed to the first carrier. Specify both the delivery point and the destination in the contract.",
+   "typical": "Air, road, rail or combined transport arranged by the seller.",
+   "fit": "Provides seller-booked carriage to destination while the buyer manages risk from the first-carrier handover.",
+   "popularity": 1
+  },
+  {
+   "code": "CIP",
+   "name": "Carriage and Insurance Paid To",
+   "scope": "any",
+   "mainBy": "Seller",
+   "importBy": "Buyer",
+   "ins": "Seller must insure: all-risks cover (Institute Cargo Clauses A level) for at least 110% of contract value",
+   "risk": "When the goods are handed to the first carrier.",
+   "deliv": "Handover to the first carrier; seller pays carriage and insurance to the named destination",
+   "text": "CIP adds an insurance obligation to CPT and can be used for any mode. The seller pays for carriage to the named destination and obtains the higher level of cover required under the 2020 rule. Delivery and risk still transfer when the goods are handed to the first carrier; the buyer completes import clearance.",
+   "typical": "Multimodal shipments where the seller arranges carriage and broader insurance cover.",
+   "fit": "Combines seller-arranged transport with the insurance level required by CIP.",
+   "popularity": 2
+  },
+  {
+   "code": "DAP",
+   "name": "Delivered at Place",
+   "scope": "any",
+   "mainBy": "Seller",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged (the seller carries the risk, so it usually insures its own interest)",
+   "risk": "At the named destination, with the goods ready for unloading from the arriving vehicle.",
+   "deliv": "Named destination, often the buyer's door",
+   "text": "The seller arranges and bears the cost and risk of delivery to the named destination, with the goods ready for unloading from the arriving vehicle. The buyer unloads and handles import clearance and duties. DAP can provide a delivered price while leaving local import procedures with the buyer.",
+   "typical": "Door or site delivery when the buyer will handle import clearance.",
+   "fit": "Offers delivery to an agreed destination without assigning import clearance to the seller.",
+   "popularity": 3
+  },
+  {
+   "code": "DPU",
+   "name": "Delivered at Place Unloaded",
+   "scope": "any",
+   "mainBy": "Seller",
+   "importBy": "Buyer",
+   "ins": "Neither party is obliged (the seller carries the risk to the destination)",
+   "risk": "At the named destination, once the goods have been unloaded from the arriving vehicle.",
+   "deliv": "Named destination, unloaded",
+   "text": "DPU is the only rule that requires the seller to unload the goods at the named destination. It replaced DAT in the 2020 edition, so the agreed place can be outside a terminal. The seller should accept this term only when it can arrange unloading; import clearance and duties remain with the buyer.",
+   "typical": "Deliveries to locations where the seller can arrange unloading, such as a terminal or warehouse.",
+   "fit": "Includes unloading by the seller at the named destination.",
+   "popularity": 0
+  },
+  {
+   "code": "DDP",
+   "name": "Delivered Duty Paid",
+   "scope": "any",
+   "mainBy": "Seller",
+   "importBy": "Seller",
+   "ins": "Neither party is obliged (the seller carries the risk to the destination)",
+   "risk": "At the named destination, with the goods ready for unloading.",
+   "deliv": "Named destination, with duties and import formalities settled",
+   "text": "DDP assigns the seller responsibility for delivery to the named destination, import clearance and applicable duties and taxes under the rule. Before quoting DDP, the seller should check that it can comply with local registration, declaration and payment requirements, directly or through an eligible local representative. If the seller cannot take on those tasks, DAP may be a more workable option.",
+   "typical": "Shipments where the seller can fulfil import formalities and the buyer wants a delivered arrangement.",
+   "fit": "Places import clearance and applicable duties with the seller, subject to destination-country requirements.",
+   "popularity": 1
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How do FOB and CIF split freight, insurance and risk?",
+   "a": "Both rules are for sea or inland-waterway transport, and both transfer risk when the goods are on board at the port of shipment. With FOB the buyer arranges the main carriage and any insurance. With CIF the seller pays freight to the named destination port and obtains the minimum insurance required by the rule, even though risk has already transferred to the buyer."
+  },
+  {
+   "q": "Which Incoterm should I consider for an ASEAN shipment?",
+   "a": "There is no single best term for every ASEAN route. For containers, compare FCA with FOB because the cargo is often handed over at a terminal before vessel loading. CIF or CIP may suit seller-arranged freight and insurance; DAP can cover delivery while the buyer handles import formalities. Use DDP only after confirming the seller can meet the destination country's requirements."
+  },
+  {
+   "q": "Does an Incoterm decide how freight is treated in customs value?",
+   "a": "No. Incoterms allocate delivery tasks, selected costs and risk, but each importing jurisdiction sets its own customs-valuation rules. The named term and invoice price may help show how costs are divided, but confirm with a local broker how freight, insurance and other charges must be declared."
+  },
+  {
+   "q": "Do Incoterms determine who submits advance cargo information?",
+   "a": "Not by themselves. Advance cargo and security filings are set by each destination's rules and may depend on the shipment and transport mode. Confirm who is responsible, what information is needed and the filing deadline with your carrier or customs broker."
+  },
+  {
+   "q": "Which rules are included in Incoterms 2020?",
+   "a": "Seven rules apply to any mode: EXW, FCA, CPT, CIP, DAP, DPU and DDP. The four sea and inland-waterway rules are FAS, FOB, CFR and CIF. The comparison chart summarises delivery, transport, insurance, clearance and risk for each."
+  },
+  {
+   "q": "What were the main updates in Incoterms 2020?",
+   "a": "DAT became DPU, allowing the named destination to be a place other than a terminal. The insurance requirements for CIP and CIF were clarified with different default cover levels, FCA gained an option for an on-board bill of lading, and the presentation of costs and security obligations was updated."
+  },
+  {
+   "q": "Is FCA or FOB a better fit for containers?",
+   "a": "FCA often describes container delivery more accurately because the seller typically hands the box to a carrier at a terminal before vessel loading. FOB transfers delivery and risk only once the goods are on board. Agree on the handover point and risk allocation in the contract, especially if commercial practice favours FOB."
+  },
+  {
+   "q": "Which Incoterms require the seller to arrange insurance?",
+   "a": "CIF and CIP require seller-arranged insurance, with different minimum cover levels under the 2020 rules. The parties can agree on broader protection. Under the other rules neither party is required by the Incoterm itself to insure, so decide who will cover the cargo at each stage."
+  },
+  {
+   "q": "Who is responsible for import duty under each rule?",
+   "a": "The buyer handles import clearance and duties under every rule except DDP, which assigns these tasks to the seller. The amount payable depends on the destination's tariff classification, origin rules, customs valuation and other local requirements, not on the Incoterm."
+  },
+  {
+   "q": "What should a seller check before agreeing to DDP?",
+   "a": "DDP makes the seller responsible for import clearance and applicable duties under the rule. Local registration, tax, licensing and importer requirements differ between countries. Confirm the seller can legally and operationally complete those tasks, or consider DAP with a clear agreement on who will handle clearance."
+  },
+  {
+   "q": "Do Incoterms decide when ownership transfers?",
+   "a": "No. Incoterms cover delivery, who pays which costs, and when risk transfers. Title, payment terms, remedies for breach and governing law all belong in the sales contract. It is perfectly normal for risk to have passed while title has not."
+  },
+  {
+   "q": "How do I write an Incoterm clearly in the sales contract?",
+   "a": "State the three-letter rule, the precise named place and the edition—for example, \"FCA Port Klang container yard, Incoterms 2020.\" A code without a place can leave the delivery point unclear, which affects where responsibilities and risk transfer."
+  }
+ ]
+}

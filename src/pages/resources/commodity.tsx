@@ -21,8 +21,6 @@ const C = {
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
-/* Each slug links to /commodity/<slug>/ . Rename slugs here to match  */
-/* the guide pages you create.                                         */
 /* ------------------------------------------------------------------ */
 type Guide = { slug: string; title: string; desc: string };
 type Group = { name: string; guides: Guide[] };
@@ -31,87 +29,87 @@ const GROUPS: Group[] = [
   {
     name: "Food and agriculture",
     guides: [
-      { slug: "food-and-edible-goods", title: "Food and edible goods", desc: "Keeping dry food clean, sealed and free of odours from the first pallet to the last." },
-      { slug: "refrigerated-and-perishable-goods", title: "Refrigerated and perishable goods", desc: "Fresh and frozen cargo: temperature settings, cold-chain checks and tight transit planning." },
-      { slug: "processed-and-packaged-food", title: "Processed and packaged food", desc: "Shelf-stable products, labelling, shelf life and the import rules that apply." },
-      { slug: "spices", title: "Spices", desc: "Moisture, strong smells and contamination risks for whole and ground spices." },
-      { slug: "rice", title: "Rice", desc: "Bagged and bulk rice: moisture control, pest prevention and fumigation questions." },
-      { slug: "wheat-and-grains", title: "Wheat and grains", desc: "Bulk and bagged grain: humidity, pests and the paperwork needed to clear it." },
-      { slug: "cotton", title: "Cotton", desc: "Baled cotton: fire risk, moisture damage and how bales are pressed and loaded." },
-      { slug: "agricultural-inputs", title: "Agricultural inputs", desc: "Seeds, fertiliser and farm supplies with seasonal deadlines and strict moisture limits." },
-      { slug: "general-agricultural-produce", title: "General agricultural produce", desc: "Farm raw materials shipped in volume: pests, plant-health papers and ventilation." },
+      { slug: "food-and-edible-goods", title: "Food and edible goods", desc: "Protect dry food from moisture, odours and contamination from packing through delivery." },
+      { slug: "refrigerated-and-perishable-goods", title: "Refrigerated and perishable goods", desc: "Plan chilled and frozen cargo around temperature records, cold-chain handovers and transit time." },
+      { slug: "processed-and-packaged-food", title: "Processed and packaged food", desc: "Prepare retail food for export with suitable packaging, shelf-life checks and destination-market documents." },
+      { slug: "spices", title: "Spices", desc: "Keep whole and ground spices dry, sealed and separate from neighbouring cargo." },
+      { slug: "rice", title: "Rice", desc: "Move bagged or bulk rice with attention to moisture, pests, stowage and local phytosanitary rules." },
+      { slug: "wheat-and-grains", title: "Wheat and grains", desc: "Protect bulk and bagged grains against moisture and pests, and check destination import paperwork." },
+      { slug: "cotton", title: "Cotton", desc: "Secure compressed cotton bales and manage moisture, ventilation and fire precautions." },
+      { slug: "agricultural-inputs", title: "Agricultural inputs", desc: "Coordinate seed, fertiliser and farm-supply shipments with product controls and seasonal schedules." },
+      { slug: "general-agricultural-produce", title: "General agricultural produce", desc: "Plan ventilation, pest prevention and plant-health documents for farm products moving across borders." },
     ],
   },
   {
     name: "Consumer goods, retail and e-commerce",
     guides: [
-      { slug: "beauty-and-personal-care", title: "Beauty and personal care", desc: "Creams, liquids and aerosols: leak prevention, temperature limits and labelling." },
-      { slug: "e-commerce-goods", title: "E-commerce goods", desc: "Retail-ready stock bound for fulfilment centres: carton standards, labels and preparation." },
-      { slug: "toys", title: "Toys", desc: "Fragile products and boxed packaging that must reach shelves undamaged, plus safety rules." },
+      { slug: "beauty-and-personal-care", title: "Beauty and personal care", desc: "Pack creams, liquids and aerosols to reduce leaks, manage heat exposure and meet destination labelling rules." },
+      { slug: "e-commerce-goods", title: "E-commerce goods", desc: "Prepare export stock for regional fulfilment hubs with clear carton marks and retail-ready packaging." },
+      { slug: "toys", title: "Toys", desc: "Protect boxed and breakable toys in transit and check applicable product-safety requirements." },
     ],
   },
   {
     name: "Furniture, home and hospitality",
     guides: [
-      { slug: "furniture-and-wood-products", title: "Furniture and wood products", desc: "Bulky pieces with finishes that scratch: wrapping, bracing and wood treatment rules." },
-      { slug: "mattresses-foam-and-cushioned-goods", title: "Mattresses, foam and cushioned goods", desc: "Compressed, bulky foam goods: how tightly to press them and how to keep them dry." },
-      { slug: "home-accessories-and-household-items", title: "Home accessories and household items", desc: "Mixed shapes and delicate finishes, from kitchenware to décor." },
+      { slug: "furniture-and-wood-products", title: "Furniture and wood products", desc: "Brace bulky furniture, protect vulnerable finishes and check wood-treatment requirements." },
+      { slug: "mattresses-foam-and-cushioned-goods", title: "Mattresses, foam and cushioned goods", desc: "Balance compression, moisture protection and container space for bulky foam products." },
+      { slug: "home-accessories-and-household-items", title: "Home accessories and household items", desc: "Separate fragile kitchenware and décor from heavier goods and prevent surface damage." },
     ],
   },
   {
     name: "Textiles and apparel",
     guides: [
-      { slug: "textiles-and-apparel", title: "Textiles and apparel", desc: "Garments and fabric: space planning, humidity control and mould prevention." },
+      { slug: "textiles-and-apparel", title: "Textiles and apparel", desc: "Keep garments and fabrics dry, ventilated and protected from compression during long-haul transport." },
     ],
   },
   {
     name: "Healthcare and pharmaceuticals",
     guides: [
-      { slug: "pharmaceuticals-and-healthcare", title: "Pharmaceuticals and healthcare products", desc: "Temperature control, sterility and chain of custody for regulated medical goods." },
-      { slug: "medical-devices", title: "Medical devices", desc: "High-value equipment that suffers from shock and loss of calibration." },
+      { slug: "pharmaceuticals-and-healthcare", title: "Pharmaceuticals and healthcare products", desc: "Coordinate temperature monitoring, handling records and country-specific controls for medical shipments." },
+      { slug: "medical-devices", title: "Medical devices", desc: "Protect precision equipment from impact, vibration and handling that could affect calibration." },
     ],
   },
   {
     name: "Electronics and technology",
     guides: [
-      { slug: "electronics-and-semiconductors", title: "Electronics and semiconductors", desc: "Delicate, high-value parts: static protection, shock control and secure handling." },
-      { slug: "scientific-and-technical-equipment", title: "Scientific and technical equipment", desc: "Lab and precision instruments that lose accuracy through vibration and damp." },
+      { slug: "electronics-and-semiconductors", title: "Electronics and semiconductors", desc: "Shield sensitive components from static, shock, humidity and unauthorised handling." },
+      { slug: "scientific-and-technical-equipment", title: "Scientific and technical equipment", desc: "Reduce vibration and moisture exposure for laboratory and precision instruments." },
     ],
   },
   {
     name: "Packaging and paper",
     guides: [
-      { slug: "paper-packaging-and-materials", title: "Paper packaging and materials", desc: "Paper and board that absorbs moisture and crushes under weight." },
-      { slug: "packaging-materials", title: "Packaging materials", desc: "Light but bulky film, cartons and containers: crush damage, wetting and volume." },
+      { slug: "paper-packaging-and-materials", title: "Paper packaging and materials", desc: "Prevent paper and board from absorbing moisture or collapsing under stacked cargo." },
+      { slug: "packaging-materials", title: "Packaging materials", desc: "Plan space and protect lightweight film, cartons and packaging from wetting or crushing." },
     ],
   },
   {
     name: "Machinery and industrial equipment",
     guides: [
-      { slug: "heavy-machinery-and-industrial-equipment", title: "Heavy machinery and industrial equipment", desc: "Oversized, heavy cargo: lifting, lashing, special equipment and route permits." },
-      { slug: "metals-and-fabricated-goods", title: "Metals and fabricated goods", desc: "Heavy metal products that rust and dent." },
-      { slug: "automotive-parts-and-accessories", title: "Automotive parts and accessories", desc: "Precision parts that rust and need protective packing." },
-      { slug: "tools-and-hardware", title: "Tools and hardware", desc: "Dense, sharp-edged items prone to rust and shifting in transit." },
-      { slug: "solar-and-renewable-energy-equipment", title: "Solar and renewable energy equipment", desc: "Panels and components that are fragile, high-value and costly to damage." },
-      { slug: "steel", title: "Steel", desc: "Coils, sheets, bars and sections: weight limits, securing and rust control." },
+      { slug: "heavy-machinery-and-industrial-equipment", title: "Heavy machinery and industrial equipment", desc: "Arrange lifting plans, cargo securing, suitable equipment and route checks for oversized loads." },
+      { slug: "metals-and-fabricated-goods", title: "Metals and fabricated goods", desc: "Limit corrosion, dents and movement when shipping fabricated metal products." },
+      { slug: "automotive-parts-and-accessories", title: "Automotive parts and accessories", desc: "Protect precision components from corrosion and movement with fit-for-purpose packing." },
+      { slug: "tools-and-hardware", title: "Tools and hardware", desc: "Secure dense or sharp-edged goods to prevent rust, shifting and package damage." },
+      { slug: "solar-and-renewable-energy-equipment", title: "Solar and renewable energy equipment", desc: "Handle panels and energy components carefully to reduce breakage and costly transit damage." },
+      { slug: "steel", title: "Steel", desc: "Plan weights, blocking and moisture protection for coils, sheets, bars and structural sections." },
     ],
   },
   {
     name: "Chemicals and industrial materials",
     guides: [
-      { slug: "chemicals-and-hazardous-goods", title: "Chemicals and hazardous goods", desc: "Dangerous goods classes, declarations, packing and carrier acceptance." },
-      { slug: "rubber-and-plastic-goods", title: "Rubber and plastic goods", desc: "Materials that deform in heat and need ventilation and careful stacking." },
-      { slug: "industrial-and-chemical-supplies-non-dg", title: "Industrial and chemical supplies (non-DG)", desc: "Non-hazardous industrial supplies that can still leak and face regulation." },
+      { slug: "chemicals-and-hazardous-goods", title: "Chemicals and hazardous goods", desc: "Check classification, packaging, declarations and carrier approval before tendering regulated cargo." },
+      { slug: "rubber-and-plastic-goods", title: "Rubber and plastic goods", desc: "Manage heat exposure, ventilation and stacking for products that may soften or deform." },
+      { slug: "industrial-and-chemical-supplies-non-dg", title: "Industrial and chemical supplies (non-DG)", desc: "Review packaging, leakage prevention and destination controls even when goods are not classified as dangerous." },
     ],
   },
   {
     name: "Building and construction materials",
     guides: [
-      { slug: "stone-and-mineral-products", title: "Stone and mineral products", desc: "Heavy, chip-prone stone: blocking, bracing and weight planning." },
-      { slug: "granite-and-quartz-slabs", title: "Granite and quartz slabs", desc: "Slabs shipped on A-frames: loading limits, packing and breakage control." },
-      { slug: "ceramics-and-tiles", title: "Ceramics and tiles", desc: "Heavy and brittle: pallet quality, edge protection and weight caps." },
-      { slug: "glassware-and-fragile-goods", title: "Glassware and fragile goods", desc: "Glass that fails under shock and vibration: void fill and handling marks." },
-      { slug: "non-metal-construction-materials", title: "Non-metal construction materials", desc: "Heavy, dusty materials that moisture can ruin." },
+      { slug: "stone-and-mineral-products", title: "Stone and mineral products", desc: "Stabilise heavy stone cargo with suitable blocking, bracing and weight distribution." },
+      { slug: "granite-and-quartz-slabs", title: "Granite and quartz slabs", desc: "Secure slab A-frames, observe equipment limits and reduce movement that causes cracks." },
+      { slug: "ceramics-and-tiles", title: "Ceramics and tiles", desc: "Use sound pallets and edge protection to reduce breakage in dense, fragile loads." },
+      { slug: "glassware-and-fragile-goods", title: "Glassware and fragile goods", desc: "Limit shock and vibration with effective separation, cushioning and handling instructions." },
+      { slug: "non-metal-construction-materials", title: "Non-metal construction materials", desc: "Keep heavy or dusty building materials dry, contained and stable during transport." },
     ],
   },
 ];
@@ -189,8 +187,7 @@ export default function CommodityGuidesPage() {
         <div className="cm-wrap">
           <h1 className="cm-h1">Commodity shipping guides</h1>
           <p className="cm-lede">
-            How to pack, document and clear your cargo, with a guide for each cargo type. Guides for food, farm goods, retail, hospitality
-            and online selling come first.
+            Practical preparation notes for different types of freight—from ASEAN food and farm exports to retail stock, machinery and specialist cargo moving worldwide.
           </p>
           <a className="cm-btn" href="/contact/">Get a quote</a>
         </div>
@@ -200,13 +197,12 @@ export default function CommodityGuidesPage() {
         <section className="cm-find" aria-labelledby="cm-find-h">
           <h2 id="cm-find-h">Find the guide for your cargo</h2>
           <p className="intro">
-            Choose your cargo below or search by name. Each guide explains how to pack and load the goods, which documents to prepare, the
-            rules that apply, what commonly goes wrong and where to start with HS codes.
+            Browse by cargo or search by name. Guides cover packing, loading, commonly requested documents, cross-border checks, typical handling risks and HS classification starting points.
           </p>
           <label className="cm-field">
-            <span className="cm-lab">Search by cargo type</span>
+            <span className="cm-lab">Find a guide by cargo name</span>
             <input className="cm-in" name="commodity-search" id="commodity-search" type="search" autoComplete="off"
-              placeholder="For example: rice, furniture, tiles" value={q} onChange={(e) => setQ(e.target.value.slice(0, 60))} />
+              placeholder="Try rice, electronics or stone slabs" value={q} onChange={(e) => setQ(e.target.value.slice(0, 60))} />
           </label>
           <p className="cm-count" aria-live="polite">
             {q.trim() ? `${shown} of ${TOTAL} guides` : `${TOTAL} guides`}
@@ -230,15 +226,15 @@ export default function CommodityGuidesPage() {
 
           {shown === 0 && (
             <div className="cm-empty">
-              No guide matches &ldquo;{q.trim()}&rdquo;. Try a broader word, or <a href="/contact/">tell us what you ship</a> and we will point you in the right direction.
+              Nothing matches &ldquo;{q.trim()}&rdquo;. Search with a broader cargo term, or <a href="/contact/">tell us what you are shipping</a> and we can suggest a starting point.
             </div>
           )}
         </section>
 
         <section className="cm-end" aria-label="Request a quote">
           <div>
-            <h2>Shipping a cargo that isn&rsquo;t listed, or ready to move yours?</h2>
-            <p>Tell us the cargo, the origin, the destination and the container size or weight, and we will come back with a rate and routing.</p>
+            <h2>Moving a product that is not listed?</h2>
+              <p>Share the cargo, origin, destination and packed size or weight. Our team can discuss possible routing and the information needed for a quote.</p>
           </div>
           <a className="cm-btn ghost" href="/contact/">Get a quote</a>
         </section>

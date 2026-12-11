@@ -1,0 +1,124 @@
+{
+ "lanes": [
+  {
+   "origin": "Vietnam",
+   "dest": "Singapore",
+   "title": "Vietnam to Singapore ocean freight"
+  },
+  {
+   "origin": "Thailand",
+   "dest": "Malaysia",
+   "title": "Thailand to Malaysia ocean freight"
+  },
+  {
+   "origin": "Indonesia",
+   "dest": "Singapore",
+   "title": "Indonesia to Singapore ocean freight"
+  },
+  {
+   "origin": "Malaysia",
+   "dest": "Philippines",
+   "title": "Malaysia to the Philippines ocean freight"
+  },
+  {
+   "origin": "China",
+   "dest": "Vietnam",
+   "title": "China to Vietnam ocean freight"
+  },
+  {
+   "origin": "India",
+   "dest": "Singapore",
+   "title": "India to Singapore ocean freight"
+  },
+  {
+   "origin": "Singapore",
+   "dest": "Indonesia",
+   "title": "Singapore to Indonesia ocean freight"
+  },
+  {
+   "origin": "Thailand",
+   "dest": "Philippines",
+   "title": "Thailand to the Philippines ocean freight"
+  },
+  {
+   "origin": "Vietnam",
+   "dest": "Malaysia",
+   "title": "Vietnam to Malaysia ocean freight"
+  },
+  {
+   "origin": "China",
+   "dest": "India",
+   "title": "China to India ocean freight"
+  },
+  {
+   "origin": "Singapore",
+   "dest": "Australia",
+   "title": "Singapore to Australia ocean freight"
+  },
+  {
+   "origin": "India",
+   "dest": "Middle East & Africa",
+   "title": "India to the Middle East and Africa ocean freight"
+  },
+  {
+   "origin": "Vietnam",
+   "dest": "Europe",
+   "title": "Vietnam to Europe ocean freight"
+  },
+  {
+   "origin": "Singapore",
+   "dest": "United Arab Emirates",
+   "title": "Singapore to the United Arab Emirates ocean freight"
+  },
+  {
+   "origin": "China",
+   "dest": "United States",
+   "title": "China to the United States ocean freight"
+  },
+  {
+   "origin": "Any origin",
+   "dest": "Any destination",
+   "title": "LCL shipping quote (part loads)"
+  }
+ ],
+ "worksheet": [
+  "Offer validity includes my planned cargo-ready date",
+ "The offer specifies container size or LCL weight and volume",
+ "Service scope states port-to-port or door-to-door delivery",
+ "Fuel and seasonal surcharges are identified",
+ "Origin-side charges are itemized or clearly included",
+ "Destination-side charges are itemized or clearly included",
+ "The routing shows direct service or transshipment",
+ "Estimated transit is stated for the proposed sailing"
+ ],
+ "faqs": [
+  {
+   "q": "What details should I send for a sea-freight quote?",
+   "a": "Share the loading and discharge ports, whether you need FCL or LCL, cargo dimensions and weight, the ready date, and any pickup or delivery addresses. The rate team will check routing and space, then reply with the quote scope, validity and included charges, normally within one business day."
+  },
+  {
+   "q": "Which charges are included in a sea-freight quote?",
+   "a": "The quote scope varies by service. It may include base port-to-port freight and carrier surcharges, while origin and destination items such as trucking, terminal handling and documentation should be listed separately or clearly included. Import duties, taxes and government charges are assessed under the destination country's rules and are not freight charges."
+  },
+  {
+   "q": "How can I compare offers from different forwarders?",
+   "a": "Make sure both offers cover the same equipment or LCL volume, service scope, cargo-ready period and charge items. Then compare validity, routing, estimated transit and space conditions. A direct sailing or clearer destination-cost breakdown may be worth more than a lower headline rate."
+  },
+  {
+   "q": "What should I include when requesting a 20-foot or 40-foot container rate?",
+   "a": "Specify a 20-foot dry, 40-foot dry or 40-foot high-cube container, along with the origin, destination and cargo-ready date. FCL is quoted by equipment size. If your cargo will not fill a container, request an LCL comparison using its packed dimensions and gross weight; the best option depends on the lane and local handling charges."
+  },
+  {
+   "q": "Should I choose FCL or LCL for a smaller shipment?",
+   "a": "LCL lets you share container space and is often worth comparing for smaller consignments. The charge is commonly based on the greater of metric tonnes or cubic metres, with consolidation and destination handling charges. As volume grows, a dedicated 20-foot container may compare favourably. Ask for both options on your route rather than relying on a fixed volume threshold."
+  },
+  {
+   "q": "How long does a freight quote stay valid?",
+   "a": "Use the validity dates printed on the offer; they vary by carrier, route and service. Rates can change with vessel capacity, seasonal demand, fuel adjustments and carrier surcharges. If your cargo-ready date is outside the quoted window, request an updated rate before confirming the booking."
+  },
+  {
+   "q": "Can I request an air-freight option too?",
+   "a": "Yes. Air cargo is generally rated on chargeable weight, not container size. Include the packed dimensions, gross weight, origin and destination airports, and required delivery timing so the team can compare air and sea options."
+  }
+ ]
+}

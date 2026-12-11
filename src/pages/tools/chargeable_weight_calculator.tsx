@@ -15,6 +15,7 @@ const C = {
   bone: "#e0ddcf",
   parchment: "#f1f0ea",
   ivory: "#FFFFFF",
+  white: "#FFFFFF",
   almondSilk: "#c9ada7",
   chocolateBrown: "#9D4810",
 };
@@ -31,9 +32,11 @@ const CM_PER_IN = 2.54;
 const KG_PER_LB = 0.45359237;
 const CM3_PER_IN3 = 16.387064;
 const MAX_ROWS = 20;
+const FT3_PER_M3 = 35.3146667; // cubic feet in one cubic metre
+const LB_FT3_PER_KG_M3 = 0.0624280; // kg per m³ → lb per ft³
 
 const fmt = (n: number, d = 0) =>
-  n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  n.toLocaleString("en-SG", { minimumFractionDigits: d, maximumFractionDigits: d });
 const parse = (s: string) => {
   const n = parseFloat(s);
   return Number.isFinite(n) ? n : NaN;
@@ -49,60 +52,60 @@ const DEFAULT_ROWS: Row[] = [{ id: 1, l: "120", w: "80", h: "100", pcs: "4", wt:
 /* ------------------------------------------------------------------ */
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "How do I work out chargeable weight for an air shipment?",
-    a: "Compare two totals and bill the larger one: the actual gross weight on the scale, and the volumetric weight. For volumetric weight, multiply length × width × height of each carton in centimetres, divide by 6,000 to get kilograms, then multiply by the number of identical cartons. Airlines normally round the result up to the next half kilogram. Express carriers divide by 5,000 instead, so the same carton produces a bigger number.",
+    q: "What is the method for finding chargeable weight on an air shipment?",
+    a: "Compare the shipment’s scale weight with its volume-derived weight, then use the larger figure. To get volume-derived weight in kilograms, calculate length × width × height for each carton in centimetres, divide by 6,000, and multiply by the carton quantity. Many airlines round this total upward to the nearest half kilogram. Courier operators often use a 5,000 divisor, which increases the chargeable weight for light freight.",
   },
   {
-    q: "How is dimensional weight calculated in inches and pounds?",
-    a: "Multiply length × width × height in inches and divide by the DIM factor. Air freight uses 166 cubic inches per pound, which is the 1:6000 rule expressed in imperial units. Parcel and express services such as UPS and FedEx use 139 on their standard rates, the imperial equivalent of 1:5000. The carrier bills whichever is higher, dimensional or actual weight, rounded up to the next whole pound. A 36 × 30 × 20 in carton has 21,600 in³, so its DIM weight is about 131 lb at a factor of 166.",
+    q: "How is dimensional weight determined when inches and pounds are used?",
+    a: "Multiply length × width × height in inches, then divide the result by the carrier’s dimensional factor. For general air freight, 166 cubic inches per pound corresponds to the 1:6000 rule. Many express and parcel services use 139, matching the 1:5000 rule. The higher of dimensional or actual weight is used, normally rounded up to the next whole pound. A 36 × 30 × 20 in carton occupies 21,600 in³, producing about 131 lb at a factor of 166.",
   },
   {
-    q: "How many kilograms does 1 CBM count as in air freight?",
-    a: "At the usual 1:6000 divisor, one cubic metre is counted as 166.67 kg (1,000,000 ÷ 6,000), which most quotes round to 167 kg. At the 1:5000 express divisor it is 200 kg. Cargo that weighs less than that per cubic metre is billed on its volume; anything denser is billed on its real weight.",
+    q: "What weight represents 1 CBM in air freight?",
+    a: "Using 1:6000, 1 cubic metre equals 166.67 kg (1,000,000 ÷ 6,000) and is commonly stated as 167 kg. With the 1:5000 express convention, it equals 200 kg. Shipments below that weight for each cubic metre are usually volume-billed; denser shipments are usually billed on actual gross weight.",
   },
   {
-    q: "What does CBM mean and how do I calculate it?",
-    a: "CBM stands for cubic metre, the amount of space a shipment occupies. Multiply length × width × height in metres, or multiply the centimetre figures and divide by 1,000,000, then multiply by the number of pieces. Ocean LCL rates are quoted per CBM, and consolidators use the total to plan how a container gets filled.",
+    q: "What does CBM mean and how is the quantity calculated?",
+    a: "CBM means cubic metre and describes occupied shipment volume. Multiply length × width × height in metres, or convert centimetres by multiplying the three dimensions and dividing by 1,000,000. Apply the result to every piece and add the totals. Ocean LCL quotations and consolidation plans commonly use this volume.",
   },
   {
-    q: "What is a revenue ton in LCL shipping?",
-    a: "A revenue ton is whichever is larger: one cubic metre of volume or one metric ton (1,000 kg) of weight. This is the W/M, or weight-or-measurement, rule. Four CBM weighing 2,500 kg bills as 4 revenue tons, while four CBM weighing 6,000 kg bills as 6. Most consolidators also apply a minimum charge of one revenue ton.",
+    q: "How does a revenue ton work in LCL shipping?",
+    a: "A revenue ton is whichever is greater: 1 cubic metre or 1 metric ton (1,000 kg). This is the W/M, or weight-or-measurement, basis. For example, 4 CBM weighing 2,500 kg is assessed as 4 revenue tons, while 4 CBM weighing 6,000 kg is assessed as 6. Consolidators commonly impose a minimum of one revenue ton.",
   },
   {
-    q: "Why is 1:6000 the standard air cargo divisor?",
-    a: "It is the convention used across general air cargo: 6,000 cubic centimetres of space is treated as 1 kg. It reflects the fact that an aircraft hold fills up with volume long before it reaches its weight limit. Some airlines and most express operators use 5,000, so always confirm which divisor your quote is built on.",
+    q: "Why do air cargo calculations commonly use 1:6000?",
+    a: "The general air cargo convention assigns 6,000 cubic centimetres of space a value of 1 kg because an aircraft hold can reach volumetric limits before payload limits. Individual airlines may differ, and most express operators use 5,000, so the divisor stated in the booking or tariff should always be checked.",
   },
   {
-    q: "Is the pallet included in chargeable weight?",
-    a: "Yes, both ways. The pallet's own weight counts toward gross weight and the space it takes counts toward volume. Measure the loaded pallet at its widest points, including any carton overhang and the full height from the floor, and add the pallet's weight to the gross. A standard wooden pallet usually adds somewhere around 15 to 25 kg.",
+    q: "Should a pallet be included in the chargeable weight?",
+    a: "Yes. The pallet adds both actual gross weight and shipment volume. Measure the loaded pallet at its outermost points, including overhang and total height from the floor, and include the pallet weight. A standard wooden pallet commonly contributes about 15 to 25 kg.",
   },
   {
-    q: "Which weight appears on my freight invoice?",
-    a: "That depends on how the cargo moves. Air freight is invoiced on chargeable weight in kilograms. Ocean LCL is invoiced in revenue tons using the W/M rule. A full container (FCL) is invoiced per box and uses neither, although the load still has to respect the container's payload and any road weight limits.",
+    q: "Which weight appears on a freight invoice?",
+    a: "It varies by transport mode. Air freight is normally invoiced by chargeable weight in kilograms. Ocean LCL is normally invoiced in revenue tons under the W/M rule. Full-container (FCL) shipments are priced by container and use neither figure, although payload and applicable road limits remain important.",
   },
   {
-    q: "Do import duties depend on chargeable weight?",
-    a: "Generally not. Duties follow the customs value of the goods and their tariff classification, not the freight weight. A small number of tariff lines carry specific rates based on net quantity or net weight, but those use the product's own weight rather than the carrier's chargeable weight. Calculate duty separately from freight.",
+    q: "Do customs duties use chargeable weight?",
+    a: "Generally, no. Duties are based on customs value and tariff classification, not carrier chargeable weight. A limited number of tariff lines may use a specific rate linked to net quantity or product weight, but this differs from freight weight. Duty should be calculated separately from transport charges.",
   },
   {
-    q: "Why does my quote show a different chargeable weight than this calculator?",
-    a: "The usual causes are a different divisor (5,000 instead of 6,000), a re-measure at origin that picked up carton bulge or pallet overhang, rounding applied piece by piece instead of on the shipment total, or a carrier minimum charge. Send us your packing list and we can reconcile the figures line by line. The carrier's tariff sets the final bill.",
+    q: "Why might the quoted chargeable weight differ from this estimate?",
+    a: "A quote may use another divisor, such as 5,000, or an origin re-measure may capture bulging cartons or pallet overhang. It may also round each piece before totals are combined, or apply a carrier minimum. The carrier’s tariff and final measurements determine the charge.",
   },
 ];
 
 const TERMS: [string, string][] = [
-  ["Cubic metre (CBM)", "The volume a shipment takes up, measured as length × width × height in metres."],
-  ["Chargeable weight", "The weight a carrier actually bills: the greater of actual and volumetric weight."],
-  ["Volumetric weight", "Your cargo's volume converted into a weight using the carrier's divisor."],
-  ["Revenue ton", "The LCL billing unit: the greater of 1 CBM and 1,000 kg."],
-  ["LCL", "Less than container load: your cargo shares a container with other shippers."],
+  ["Cubic metre (CBM)", "The three-dimensional capacity occupied by cargo, found from length × width × height in metres."],
+  ["Chargeable weight", "The carrier-billing weight, selected as the greater of actual gross weight or volumetric weight."],
+  ["Volumetric weight", "A weight equivalent assigned to cargo volume using a carrier-specified divisor."],
+  ["Revenue ton", "The LCL pricing measure: whichever is greater, 1 CBM or 1,000 kg."],
+  ["LCL", "Less-than-container-load freight: cargo shares container space with goods from other shippers."],
 ];
 
 /* ------------------------------------------------------------------ */
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 const css = `
-.cw-root{background:${C.parchment};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.cw-root{background:${C.white};color:${C.spaceIndigo};font-family:"GeneralSans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cw-root *{box-sizing:border-box}
 .cw-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .cw-hero{background:linear-gradient(135deg,${C.almostBlack} 0%,${C.inkBlack} 45%,${C.darkTeal} 100%);color:${C.ivory};padding:150px 0 56px}
@@ -143,7 +146,7 @@ const css = `
 .cw-btn:disabled{opacity:.4;cursor:not-allowed}
 .cw-hint{font-size:13px;color:${C.teal}}
 .cw-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:26px;background:${C.lightMutedTeal};border:1px solid ${C.lightMutedTeal};border-radius:10px;overflow:hidden}
-.cw-res{padding:22px 24px;background:${C.parchment}}
+.cw-res{padding:22px 24px;background:${C.ivory}}
 .cw-res h3{margin:0 0 6px;font-size:14px;font-weight:700;color:${C.teal}}
 .cw-big{font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;color:${C.inkBlack};font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .cw-big small{font-size:.5em;font-weight:700;margin-left:6px;color:${C.teal}}
@@ -254,7 +257,7 @@ export default function ChargeableWeightCalculatorPage() {
 
   /* page title */
   useEffect(() => {
-    document.title = "CBM & Chargeable Weight Calculator (Air, DIM, LCL) | Saudex Global";
+    document.title = "CBM & Chargeable Weight Calculator for Air and LCL Freight | Saudex Global";
   }, []);
 
   /* read shared state from the URL once */
@@ -350,6 +353,23 @@ export default function ChargeableWeightCalculatorPage() {
     };
   }, [rows, lenUnit, wtUnit, divisor]);
 
+  /* -------- results shown in the units you picked (kg/lb, cm/in) -------- */
+  const useLb = wtUnit === "lb";
+  const useIn = lenUnit === "in";
+  const wUnit = useLb ? "lb" : "kg";
+  const grossShown = useLb ? calc.kg / KG_PER_LB : calc.kg;
+  const volShown = useLb ? calc.dimLb : calc.volKg;
+  const chargeShown = useLb ? calc.chargeLb : calc.chargeKg;
+  const volumeShown = useIn ? calc.cbm * FT3_PER_M3 : calc.cbm;
+  const volumeUnit = useIn ? "ft³" : "CBM";
+  const densityText = useLb
+    ? `${fmt(calc.density * LB_FT3_PER_KG_M3, 1)} lb per ft³`
+    : `${fmt(calc.density, 1)} kg per CBM`;
+  const thresholdText = useLb
+    ? `${fmt(calc.threshold * LB_FT3_PER_KG_M3, 1)} lb per ft³`
+    : `${fmt(calc.threshold)} kg per CBM`;
+  const lclLine = useLb ? "62.4 lb per ft³" : "1,000 kg per CBM";
+
   /* ---------------------------- handlers --------------------------- */
   const setCell = (id: number, key: keyof Omit<Row, "id">, v: string) =>
     setRows((rs) => rs.map((r) => (r.id === id ? { ...r, [key]: clean(v) } : r)));
@@ -415,11 +435,11 @@ export default function ChargeableWeightCalculatorPage() {
 
       <section className="cw-hero">
         <div className="cw-wrap">
-          <h1 className="cw-h1">CBM and Chargeable Weight Calculator for Air and LCL Freight</h1>
+          <h1 className="cw-h1">Air and LCL Freight Weight Planner: CBM, DIM and Revenue Tons</h1>
           <p className="cw-lede">
-            Find out how many cubic metres your cargo occupies and which weight a carrier will really bill. Enter each carton size once and
-            get total CBM, air volumetric (DIM) weight, air chargeable weight in kilograms and pounds, and ocean LCL revenue tons, in
-            centimetres or inches, kilograms or pounds.
+            Plan regional ASEAN or worldwide consignments by comparing packed volume, air chargeable weight and ocean LCL revenue tons.
+            Enter carton sizes, quantities and gross weights to view CBM, kilogram and pound results on the W/M basis. Both metric and
+            imperial measurements are supported.
           </p>
         </div>
       </section>
@@ -428,15 +448,15 @@ export default function ChargeableWeightCalculatorPage() {
         {/* ------------------------- calculator ------------------------- */}
         <section className="cw-card cw-calc" aria-label="Chargeable weight calculator">
           <div className="cw-opts">
-            <Seg<LenUnit> label="Dimensions" value={lenUnit} onChange={changeLen}
+            <Seg<LenUnit> label="Measurement unit" value={lenUnit} onChange={changeLen}
               options={[{ v: "cm", t: "cm" }, { v: "in", t: "inches" }]} />
-            <Seg<WtUnit> label="Weight" value={wtUnit} onChange={changeWt}
+            <Seg<WtUnit> label="Weight unit" value={wtUnit} onChange={changeWt}
               options={[{ v: "kg", t: "kg" }, { v: "lb", t: "lb" }]} />
-            <Seg<Divisor> label="Air divisor" value={divisor} onChange={setDivisor}
+            <Seg<Divisor> label="Volumetric divisor" value={divisor} onChange={setDivisor}
               options={[{ v: 6000, t: "1:6000 air cargo" }, { v: 5000, t: "1:5000 express" }]} />
           </div>
 
-          <p className="cw-sub">Cargo pieces</p>
+          <p className="cw-sub">Cargo size lines</p>
           <div className="cw-head" aria-hidden="true">
             <span>Length ({lenLab})</span>
             <span>Width ({lenLab})</span>
@@ -487,50 +507,62 @@ export default function ChargeableWeightCalculatorPage() {
           ))}
 
           <div className="cw-tools">
-            <button type="button" className="cw-btn" onClick={addRow} disabled={rows.length >= MAX_ROWS}>+ Add another size</button>
-            <button type="button" className="cw-btn" onClick={copyLink}>{copied ? "Link copied" : "Copy shareable link"}</button>
-            <span className="cw-hint">Anyone who opens the link sees the same cartons and results.</span>
-            <span className="sr" role="status" aria-live="polite">{copied ? "Shareable link copied to clipboard" : ""}</span>
+            <button type="button" className="cw-btn" onClick={addRow} disabled={rows.length >= MAX_ROWS}>+ Add cargo size</button>
+            <button type="button" className="cw-btn" onClick={copyLink}>{copied ? "Link copied" : "Copy calculation link"}</button>
+            <span className="cw-hint">The shared link preserves your units, cartons and calculation.</span>
+            <span className="sr" role="status" aria-live="polite">{copied ? "Calculation link copied to clipboard" : ""}</span>
           </div>
 
           {/* ---------------------------- results ---------------------------- */}
           <div className="cw-results" aria-live="polite">
             <div className="cw-res">
               <h3>Total volume</h3>
-              <div className="cw-big">{calc.any ? fmt(calc.cbm, 2) : dash}<small>CBM</small></div>
+              <div className="cw-big">{calc.any ? fmt(volumeShown, 2) : dash}<small>{volumeUnit}</small></div>
               <p>
                 {calc.any
-                  ? `${fmt(calc.pieces)} piece(s)${calc.kg > 0 ? ` · ${fmt(calc.density, 1)} kg per CBM (loaded density)` : ""}`
-                  : "Enter length, width, height and pieces to begin."}
+                  ? `${useIn ? `${fmt(calc.cbm, 2)} CBM · ` : `${fmt(calc.cbm * FT3_PER_M3, 1)} ft³ · `}${fmt(calc.pieces)} piece(s)${calc.kg > 0 ? ` · ${densityText} (shipment density)` : ""}`
+                  : "Enter dimensions and piece quantity to begin."}
               </p>
             </div>
 
             <div className="cw-res">
               <h3>Total gross weight</h3>
-              <div className="cw-big">{calc.kg > 0 ? fmt(calc.kg, calc.kg % 1 ? 1 : 0) : dash}<small>kg</small></div>
+              <div className="cw-big">{calc.kg > 0 ? fmt(grossShown, grossShown % 1 ? 1 : 0) : dash}<small>{wUnit}</small></div>
               <p>
-                {calc.kg > 0 && wtUnit === "lb" ? `${fmt(calc.kg / KG_PER_LB, 0)} lb. ` : ""}
-                What the scale reads at the carrier, packaging and pallets included.
+                {calc.kg > 0 ? (useLb ? `${fmt(calc.kg, 1)} kg. ` : `${fmt(calc.kg / KG_PER_LB, 0)} lb. `) : ""}
+                The scale-based total, including packaging and any pallets.
               </p>
             </div>
 
             <div className="cw-res">
               <h3>Air volumetric weight (1:{fmt(divisor)})</h3>
-              <div className="cw-big">{calc.any ? fmt(calc.volKg, calc.volKg % 1 ? 1 : 0) : dash}<small>kg</small></div>
-              <p>Your volume counted as weight, at {fmt(calc.threshold)} kg per CBM.</p>
-              {calc.any && <p>DIM weight: {fmt(calc.dimLb, 2)} lb (in³ ÷ {calc.dimFactor}).</p>}
+              <div className="cw-big">{calc.any ? fmt(volShown, volShown % 1 ? 1 : 0) : dash}<small>{wUnit}</small></div>
+              <p>Volume converted to weight using {thresholdText}.</p>
+              {calc.any && (
+                <p>
+                  {useLb
+                    ? `DIM weight (in³ ÷ ${calc.dimFactor}). Metric basis: ${fmt(calc.volKg, 1)} kg.`
+                    : `DIM weight: ${fmt(calc.dimLb, 2)} lb (in³ ÷ ${calc.dimFactor}).`}
+                </p>
+              )}
             </div>
 
             <div className="cw-res hot">
               <h3>Air chargeable weight</h3>
-              <div className="cw-big">{calc.any ? fmt(calc.chargeKg, calc.chargeKg % 1 ? 1 : 0) : dash}<small>kg</small></div>
-              <p>{calc.any ? `= ${fmt(calc.chargeLb)} lb, rounded up to the next whole pound.` : ""}</p>
+              <div className="cw-big">{calc.any ? fmt(chargeShown, chargeShown % 1 ? 1 : 0) : dash}<small>{wUnit}</small></div>
+              <p>
+                {calc.any
+                  ? useLb
+                    ? `= ${fmt(calc.chargeKg, calc.chargeKg % 1 ? 1 : 0)} kg on the metric basis (nearest 0.5 kg).`
+                    : `= ${fmt(calc.chargeLb)} lb, rounded up to the nearest whole pound.`
+                  : ""}
+              </p>
               {calc.any && (
                 <p>
                   {calc.volBills || calc.kg === 0
-                    ? `Bills on volume: your cargo is lighter than ${fmt(calc.threshold)} kg per CBM. `
-                    : "Bills on actual weight: your cargo is denser than the volumetric line. "}
-                  Rounded up to the next 0.5 kg.
+                    ? `Volume basis: the shipment is below ${thresholdText}. `
+                    : "Actual-weight basis: the shipment is above the volumetric threshold. "}
+                  {useLb ? "Rounded up to the nearest whole pound." : "Rounded up to the nearest 0.5 kg."}
                 </p>
               )}
             </div>
@@ -541,9 +573,9 @@ export default function ChargeableWeightCalculatorPage() {
               {calc.any && (
                 <p>
                   {calc.lclByVolume
-                    ? "Bills on measurement: under 1,000 kg per CBM. "
-                    : "Bills on weight: over 1,000 kg per CBM. "}
-                  Consolidators normally charge a minimum of one revenue ton.
+                    ? `Volume basis: below ${lclLine}. `
+                    : `Weight basis: above ${lclLine}. `}
+                  Many consolidators apply a minimum of one revenue ton.
                 </p>
               )}
               <a className="cw-link" href="/services/">Ship it LCL →</a>
@@ -553,14 +585,14 @@ export default function ChargeableWeightCalculatorPage() {
               <h3>FCL</h3>
               <div className="cw-big" style={{ fontSize: 24 }}>Priced per container</div>
               <p>
-                Chargeable weight does not apply. Check fit and payload with the{" "}
-                <a className="inl" href="/tools/container-load-calculator">container load calculator</a>.
+                Chargeable weight is not used for FCL pricing. For a fit and payload check, open the{" "}
+                <a className="inl" href="/tools/container-load-calculator">container loading calculator</a>.
               </p>
             </div>
           </div>
 
           <p className="cw-note">
-            Planning estimates only. The carrier&rsquo;s tariff sets the final bill, and a re-measure at origin can change the chargeable weight.
+            These numbers are planning estimates. The carrier&rsquo;s tariff and any origin re-measurement govern the final charge.
           </p>
         </section>
 
@@ -568,102 +600,98 @@ export default function ChargeableWeightCalculatorPage() {
         <div className="cw-body">
           <div className="cw-prose">
             <p>
-              Carriers seldom bill on the number your scale shows. Air freight is charged on the greater of actual weight and volumetric
-              weight, and ocean LCL is charged on the greater of cubic metres and metric tons. List your cartons above and you get every figure
-              a quote is built from, which makes it easy to sanity-check a price before you commit. Treat the results as planning estimates;
-              the carrier&rsquo;s tariff always decides the final invoice.
+              Freight rates are often not based solely on the scale reading. Air transport compares actual and volumetric weight and bills
+              the larger result, while ocean LCL compares cubic metres with metric tons. This calculator shows the figures commonly used
+              in those quotations so that a prospective charge can be checked before booking. Treat each output as an estimate; the
+              applicable carrier terms and tariff decide the invoice.
             </p>
 
-            <h2>Chargeable weight: the figure your rate is multiplied by</h2>
+            <h2>Chargeable weight: the basis for freight pricing</h2>
             <p>
-              A cargo hold or a container runs out of room long before it runs out of lifting capacity. A pallet of cushions occupies the
-              same slot as a pallet of bearings, so carriers bill on whichever measure, space or weight, costs them more. That number is the
-              chargeable weight, and your per-kilo rate is applied to it.
+              Transport equipment may reach a volume limit before it reaches a payload limit. Light, bulky goods can occupy the same freight
+              position as dense, compact goods, so carriers compare both measures and charge on the one that produces a higher weight.
+              That resulting value is chargeable weight.
             </p>
             <p>
-              Three inputs per carton size are all you need: the outside dimensions of the packed piece (including the pallet if the goods
-              ship on one), how many pieces there are, and the gross weight of each. Carriers bill gross weight, not the net weight of the
-              product, so packaging, pallets, dunnage and shrink wrap all count.
+              For every carton size, enter the packed outside dimensions, the piece quantity and the gross weight of each piece. Include the
+              pallet or other handling platform when goods are shipped on one. Packaging, pallets, bracing and protective wrap are included
+              in gross weight rather than product-only net weight.
             </p>
 
-            <h2>Air freight: volumetric weight at 1:6000</h2>
+            <h2>Air freight: volume converted at 1:6000</h2>
             <p>
-              General air cargo converts space into weight at 6,000 cubic centimetres per kilogram, so a single cubic metre counts as roughly
-              167 kg. For each piece, multiply length × width × height in centimetres and divide by 6,000 to get its volumetric weight in
-              kilograms.
+              The standard air cargo convention converts 6,000 cubic centimetres of space into 1 kilogram, making 1 cubic metre roughly
+              167 kg. For each carton, multiply length × width × height in centimetres and divide by 6,000 to obtain volumetric weight.
             </p>
             <p>
-              Express and courier services usually divide by 5,000, which values a cubic metre at 200 kg and makes the same light carton more
-              expensive. Flip the divisor in the calculator to compare. Whichever divisor applies, the airline totals the volumetric weight,
-              compares it with the total actual weight and bills the larger figure, normally rounded up to the next half kilo.
+              Courier and express shipments frequently use 5,000, which assigns 200 kg to 1 cubic metre and raises the charge for the same
+              light carton. Use the divisor selector to compare both conventions. The higher of total volumetric and total gross weight is
+              generally retained, with the result rounded according to the carrier&rsquo;s rule.
             </p>
             <div className="cw-callout">
-              Quick rule: at the 6,000 divisor, cargo below about 167 kg per cubic metre is billed on volume and denser cargo on actual
-              weight. The calculator shows your loaded density so you can see which side of the line you are on, and whether tighter packing
-              would lower the bill.
+              Planning guide: with a 6,000 divisor, cargo below about 167 kg per cubic metre is normally billed on volume and denser cargo
+              on actual weight. The displayed loaded density shows which basis applies and whether improved packing could change the result.
             </div>
 
-            <h2>Dimensional (DIM) weight in inches and pounds</h2>
+            <h2>Dimensional weight: inches and pounds</h2>
             <p>
-              US carriers describe the same rule in inches and pounds and call it dimensional, or DIM, weight. Multiply length × width ×
-              height in inches and divide by the DIM factor to get pounds. Air freight uses 166 cubic inches per pound, the 1:6000 rule
-              converted to imperial units. Parcel and express services such as UPS and FedEx use 139 on standard rates, the imperial form of
-              1:5000.
+              Parcel and air quotations outside the metric system may be stated in inches and pounds and referred to as dimensional or DIM
+              weight. Multiply length × width × height in inches, then divide by the DIM factor. General air freight uses 166 cubic inches
+              per pound, the imperial form of 1:6000. Express and parcel operators often use 139, the imperial form of 1:5000.
             </p>
             <p>
-              Take a carton of 36 × 30 × 20 inches. It holds 21,600 cubic inches, so its DIM weight is 21,600 ÷ 166 ≈ 130.1, billed as 131 lb.
-              If the carton weighs 80 lb on the scale, you pay for 131 lb; if it weighs 150 lb, you pay for 150 lb. Pound figures are rounded
-              up to the next whole pound.
+              For a carton measuring 36 × 30 × 20 inches, volume is 21,600 cubic inches. At a factor of 166, DIM weight is
+              21,600 ÷ 166 ≈ 130.1 lb, typically rounded to 131 lb. An 80 lb scale weight would therefore be superseded by 131 lb,
+              whereas a 150 lb scale weight would remain 150 lb. Pounds are commonly rounded upward to a whole pound.
             </p>
             <p>
-              The calculator prints DIM weight and chargeable weight in pounds beside the kilogram figures whichever units you type in, so a
-              quote in pounds can be compared directly with one in kilos.
-            </p>
-
-            <h2>Ocean LCL: revenue tons and the W/M rule</h2>
-            <p>
-              LCL (less than container load) cargo is billed per revenue ton on a W/M, or weight-or-measurement, basis. One revenue ton is
-              the larger of one cubic metre and one metric ton. A shipment of 2 CBM weighing 1,400 kg bills as 2 revenue tons; the same 2 CBM
-              weighing 3,100 kg bills as 3.1.
-            </p>
-            <p>
-              The crossover density for ocean LCL is therefore 1,000 kg per cubic metre, six times higher than the air threshold. Furniture,
-              apparel and most consumer goods bill on measurement, while stone, tiles, machine parts and liquids often bill on weight.
-              Consolidators also set a minimum, usually one revenue ton, so a very small parcel pays as though it were a full cubic metre.
-            </p>
-            <p>
-              Once a shipment reaches roughly 13 to 15 CBM, ask for a 20-foot container price alongside the LCL quote. A full container is
-              priced per box, and the cargo is handled fewer times on the way.
+              The calculator presents DIM and chargeable weight in pounds alongside kilogram values regardless of the selected entry unit,
+              making quotations in either system easier to compare.
             </p>
 
-            <h2>FCL: chargeable weight does not apply</h2>
+            <h2>Ocean LCL: revenue tons under W/M pricing</h2>
             <p>
-              A full container load is priced per container rather than per kilo or per cubic metre. The questions that matter are whether
-              the cargo fits and whether it stays inside the box&rsquo;s payload; the{" "}
-              <a href="/tools/container-load-calculator">container load calculator</a> checks both. Keep road weight limits at origin and
-              destination in mind too, because they often cap the load before the container&rsquo;s own payload does.
+              Less-than-container-load cargo can be assessed under a W/M, or weight-or-measurement, basis. One revenue ton is whichever is
+              greater: 1 cubic metre or 1 metric ton. A 2 CBM shipment weighing 1,400 kg therefore uses 2 revenue tons; 2 CBM weighing
+              3,100 kg uses 3.1.
+            </p>
+            <p>
+              The ocean LCL crossover is 1,000 kg per cubic metre. Furniture, apparel and many consumer goods are commonly volume-based,
+              while stone, tiles, machinery and liquids are more likely to be weight-based. Consolidators may set a minimum charge,
+              frequently at one revenue ton, even for a very small parcel.
+            </p>
+            <p>
+              Around 13 to 15 CBM, compare the LCL quotation with a 20-foot container option. A full-container shipment is priced per box
+              and is often handled fewer times during the journey.
             </p>
 
-            <h2>Measure what ships, not what the spec sheet says</h2>
+            <h2>Full-container freight: chargeable weight is not applied</h2>
             <p>
-              Use the outer bulge of the packed carton, not the design dimension. Tightly packed cartons, shrink-wrapped pallets and goods
-              strapped to a skid all measure larger than drawings suggest. Airlines and container freight stations measure what actually
-              arrives, frequently with a dimensioning scanner that rounds every side up to the next centimetre.
-            </p>
-            <p>
-              For palletised air cargo the pallet counts toward both volume and weight. A standard wooden pallet adds roughly 15 to 25 kg
-              and 12 to 15 cm of height before the first carton goes on, and any overhang past the pallet footprint is measured as well.
-            </p>
-            <p>
-              If a re-measure at origin comes back larger than your booking, the difference lands on your invoice. Sending accurate
-              dimensions with the booking request is the cheapest way to avoid that.
-            </p>
-            <p>
-              Moving urgent cargo or a part load? Look at our <a href="/services/">air and sea freight services</a>, then use our{" "}
-              <a href="/contact/">contact page</a> to request a quote built on the numbers you calculated here.
+              A full-container load is normally priced per container rather than per kilogram or CBM. The key checks are available space and
+              usable payload. The{" "}
+              <a href="/tools/container-load-calculator">container loading calculator</a> reviews both. Applicable road limits at either end
+              may also restrict a load before the container&rsquo;s rated payload is reached.
             </p>
 
-            <h2>Key terms on this page</h2>
+            <h2>Measure the packed freight, not only the product specification</h2>
+            <p>
+              Record the outermost packed surface rather than a nominal design size. Carton bulge, pallet wrap and securing materials can
+              add volume. Freight terminals may scan the arriving goods and apply measurement rules that round each side upward.
+            </p>
+            <p>
+              For palletised air cargo, the pallet contributes to both volume and gross weight. Its structure and clearances affect height,
+              and overhang beyond the footprint should be included. A standard wooden pallet commonly adds about 15 to 25 kg.
+            </p>
+            <p>
+              If origin measurement exceeds the booking data, the final freight invoice may reflect the larger figure. Supplying accurate
+              packed dimensions at booking helps limit adjustments.
+            </p>
+            <p>
+              Moving urgent cargo or a part load? Review our <a href="/services/">air and sea freight options</a>, then use the{" "}
+              <a href="/contact/">enquiry page</a> to request a quote using the figures from this calculation.
+            </p>
+
+            <h2>Key terms used on this page</h2>
             <div className="cw-terms">
               {TERMS.map(([t, d]) => (
                 <div className="cw-term" key={t}>
@@ -676,7 +704,7 @@ export default function ChargeableWeightCalculatorPage() {
 
           {/* ------------------------------ FAQ ------------------------------ */}
           <section className="cw-faqs" aria-labelledby="cw-faq-h">
-            <h2 id="cw-faq-h">Chargeable weight and CBM questions</h2>
+            <h2 id="cw-faq-h">Frequent CBM and chargeable-weight questions</h2>
             {FAQS.map((f) => (
               <details className="cw-faq" key={f.q}>
                 <summary>{f.q}</summary>
@@ -689,20 +717,19 @@ export default function ChargeableWeightCalculatorPage() {
           <div className="cw-more">
             <a href="/tools/container-load-calculator">
               <b>Container Load Calculator</b>
-              <span>See how many cartons or pallets fit in a 20&prime;, 40&prime;, 40&prime; HC or 45&prime; HC container.</span>
+              <span>Estimate carton or pallet capacity across 20&prime;, 40&prime;, 40&prime; HC and 45&prime; HC containers.</span>
             </a>
             <a href="/services/">
               <b>Our freight services</b>
-              <span>Air, sea and land freight with customs, storage and delivery support.</span>
+              <span>Coordinate air, ocean and road transport alongside customs, storage and final delivery.</span>
             </a>
             <a href="/industries/">
               <b>Industries we serve</b>
-              <span>Retail, food, farm goods, hospitality and online sellers.</span>
+              <span>Support for retail, food, agricultural cargo, hospitality supply and e-commerce fulfilment.</span>
             </a>
           </div>
         </div>
 
-        <div style={{ height: 0 }} />
       </div>
     </main>
   );

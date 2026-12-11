@@ -156,6 +156,13 @@ useEffect(() => {
                   >
                     Be Our Partner
                   </Link>
+                  <Link
+                    to="/request_a_quote/"
+                    onClick={() => setNavbarAboutOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Request a Quote
+                  </Link>
 
                 </div>
               )}
@@ -338,6 +345,20 @@ useEffect(() => {
                   >
                     Container Load Calculator
                   </Link>
+                   <Link
+                    to="/tools/IncotermsPage/"
+                    onClick={() => setNavbarToolsOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Incoterms Guide
+                  </Link>
+                   <Link
+                    to="/tools/RateSearchPage/"
+                    onClick={() => setNavbarToolsOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Freight Rate Search
+                  </Link>
                 </div>
               )}
             </div>
@@ -358,18 +379,25 @@ useEffect(() => {
                   className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
                 >
                   <Link
-                    to="/shipping-glossary/"
+                    to="/resources/shipping-glossary/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     Shipping Glossary
                   </Link>
                   <Link
-                    to="/commodity/"
+                    to="/resources/commodity/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     Commodity Shipping Guides
+                  </Link>
+                  <Link
+                    to="/resources/hts_code_finder/"
+                    onClick={() => setNavbarResourcesOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    HTS Code Finder
                   </Link>
                 </div>
               )}
@@ -426,11 +454,14 @@ className={`p-2 ${navText} transition-colors`}            >
 </button>
 {drawerResourcesOpen && (
   <div className="ml-4 flex flex-col space-y-2">
-    <Link to="/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/resources/shipping-glossary/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Shipping Glossary
     </Link>
-     <Link to="/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+     <Link to="/resources/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        Commodity Shipping Guides
+    </Link>
+    <Link to="/resources/hts_code_finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+       HTS Code Finder
     </Link>
   </div>
 )}
@@ -538,6 +569,20 @@ className={`p-2 ${navText} transition-colors`}            >
     >
       Container Load Calculator
     </Link>
+    <Link
+      to="/tools/IncotermsPage/"
+      onClick={() => setIsMenuOpen(false)}
+      className="text-[#FFFFFF] font-generalsans text-left"
+    >
+      Incoterms Guide
+    </Link>
+    <Link
+      to="/tools/RateSearchPage/"
+      onClick={() => setIsMenuOpen(false)}
+      className="text-[#FFFFFF] font-generalsans text-left"
+    >
+      Freight Rate Search
+    </Link>
   </div>
 )}
 <button
@@ -565,6 +610,10 @@ className={`p-2 ${navText} transition-colors`}            >
               <Link to="/contact/"
   className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left">
         {TEXT.nav.contact}
+      </Link>
+      <Link to="/request_a_quote/"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left">
+        Request a Quote
       </Link>
             </div>
           </div>
