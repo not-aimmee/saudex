@@ -391,8 +391,8 @@ const related = named.length
               </h2>
             </div>
             <a
-              href="/glossary"
-              onClick={(event) => goTo(event, '/glossary')}
+              href="/shipping-glossary/"
+              onClick={(event) => goTo(event, '/shipping-glossary/')}
               className="hidden text-sm font-semibold text-[#254D58] transition hover:text-[#468189] sm:block"
             >
               View all terms →
