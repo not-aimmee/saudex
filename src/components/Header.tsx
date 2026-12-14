@@ -157,6 +157,14 @@ useEffect(() => {
                 </div>
               )}
             </div>
+             {/* Products */}
+            <Link
+              to="/products/"
+              onClick={() => setNavbarIndustriesOpen(false)}
+              className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
+            >
+              {TEXT.nav.products}
+            </Link>
 
 
             {/* Solutions Dropdown */}
@@ -298,6 +306,9 @@ useEffect(() => {
                 </div>
               )}
             </div>
+
+           
+
             {/*Tools  Dropdown */}
             <div className="relative">
               <button
@@ -533,6 +544,13 @@ className={`p-2 ${navText} transition-colors`}            >
     </Link>
   </div>
 )}
+<Link
+  to="/products/"
+  onClick={() => setIsMenuOpen(false)}
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+>
+  {TEXT.nav.products}
+</Link>
 <button
   onClick={() => setDrawerToolsOpen(prev => !prev)}
   className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"

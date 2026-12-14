@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Carbonated & Energy Drinks",
+    "group": "Beverages",
+    "image": "/images/categories/carbonated-energy-drinks.webp"
+  },
+  {
+    "name": "Juices, Syrups & Ready Drinks",
+    "group": "Beverages",
+    "image": "/images/categories/juices-syrups-ready-drinks.webp"
+  },
+  {
+    "name": "Water & Soda",
+    "group": "Beverages",
+    "image": "/images/categories/water-soda.webp"
+  },
+  {
+    "name": "Instant Beverages (Tea, Coffee & Mixes)",
+    "group": "Beverages",
+    "image": "/images/categories/instant-beverages-tea-coffee-mixes.webp"
+  },
+  {
+    "name": "Instant Noodles & Pasta",
+    "group": "Food",
+    "image": "/images/categories/instant-noodles-pasta.webp"
+  },
+  {
+    "name": "Biscuits, Cakes & Bakery",
+    "group": "Food",
+    "image": "/images/categories/biscuits-cakes-bakery.webp"
+  },
+  {
+    "name": "Confectionery",
+    "group": "Food",
+    "image": "/images/categories/confectionery.webp"
+  },
+  {
+    "name": "Snacks & Namkeen",
+    "group": "Food",
+    "image": "/images/categories/snacks-namkeen.svg"
+  },
+  {
+    "name": "Sweets & Desserts",
+    "group": "Food",
+    "image": "/images/categories/sweets-desserts.svg"
+  },
+  {
+    "name": "Breakfast Cereals & Health Foods",
+    "group": "Food",
+    "image": "/images/categories/breakfast-cereals-health-foods.svg"
+  },
+  {
+    "name": "Canned & Ready-to-Eat Food",
+    "group": "Food",
+    "image": "/images/categories/canned-ready-to-eat-food.svg"
+  },
+  {
+    "name": "Sauces, Spreads & Pickles",
+    "group": "Food",
+    "image": "/images/categories/sauces-spreads-pickles.svg"
+  },
+  {
+    "name": "Cooking Ingredients & Mixes",
+    "group": "Food",
+    "image": "/images/categories/cooking-ingredients-mixes.svg"
+  },
+  {
+    "name": "Spices & Seasonings",
+    "group": "Food",
+    "image": "/images/categories/spices-seasonings.svg"
+  },
+  {
+    "name": "Cooking Oils & Ghee",
+    "group": "Food",
+    "image": "/images/categories/cooking-oils-ghee.svg"
+  },
+  {
+    "name": "Rice, Flour, Pulses & Sugar",
+    "group": "Food",
+    "image": "/images/categories/rice-flour-pulses-sugar.svg"
+  },
+  {
+    "name": "Dry Fruits, Nuts & Seeds",
+    "group": "Food",
+    "image": "/images/categories/dry-fruits-nuts-seeds.svg"
+  },
+  {
+    "name": "Dairy & Creamers",
+    "group": "Food",
+    "image": "/images/categories/dairy-creamers.svg"
+  },
+  {
+    "name": "Shampoo & Personal Care",
+    "group": "Personal Care & Household",
+    "image": "/images/categories/shampoo-personal-care.svg"
+  },
+  {
+    "name": "Baby Care",
+    "group": "Personal Care & Household",
+    "image": "/images/categories/baby-care.svg"
+  },
+  {
+    "name": "Cleaning & Laundry",
+    "group": "Personal Care & Household",
+    "image": "/images/categories/cleaning-laundry.svg"
+  },
+  {
+    "name": "Kitchenware & Home",
+    "group": "Personal Care & Household",
+    "image": "/images/categories/kitchenware-home.svg"
+  },
+  {
+    "name": "Disposables & Packaging",
+    "group": "Personal Care & Household",
+    "image": "/images/categories/disposables-packaging.svg"
+  },
+  {
+    "name": "Pet Food",
+    "group": "Personal Care & Household",
+    "image": ""
+  },
+  {
+    "name": "Batteries, Electricals & Appliances",
+    "group": "General Merchandise",
+    "image": "/images/categories/batteries-electricals-appliances.svg"
+  },
+  {
+    "name": "Stationery",
+    "group": "General Merchandise",
+    "image": "/images/categories/stationery.svg"
+  },
+  {
+    "name": "Gift Packs",
+    "group": "General Merchandise",
+    "image": "/images/categories/gift-packs.svg"
+  },
+  {
+    "name": "Other Products",
+    "group": "General Merchandise",
+    "image": "/images/categories/other-products.svg"
+  }
+]

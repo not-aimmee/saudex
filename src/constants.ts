@@ -8,6 +8,7 @@ export const TEXT = {
     home: 'Home',
     services: 'Services',
     industries: 'Industries',
+    products: 'Products',
     whyUs: 'Why Choose Us',
     about: 'About',
     technology: 'Technology',
