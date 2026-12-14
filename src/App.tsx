@@ -3,7 +3,7 @@ import SimpleLayout from "./assets/simple_layout";
 import Hero from "./components/Home";
 import DeferredSection from "./components/DeferredSection";
 import Cookies from "./components/cookies";
-import { Routes, Route, useParams } from "react-router-dom";
+import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { loadWebMcpRuntime } from "./webmcpRuntime";
 const Services = lazy(() => import("./components/Services"));
@@ -29,6 +29,7 @@ const TermsOfService = lazy(() => import("./pages/terms_of_service"));
 const Freight = lazy(() => import("./pages/services/freight"));
 const Careers = lazy(() => import("./pages/careers"));
 const AboutUs = lazy(() => import("./pages/aboutUs"));
+const Products = lazy(() => import("./pages/products/products"));
 const ContainerLoadCalculator = lazy(() => import("./pages/tools/container_load_calculator"));
 const ChargeableWeightCalculator = lazy(() => import("./pages/tools/chargeable_weight_calculator"));
 const AirportCodesPage = lazy(() => import("./pages/tools/airport_codes"));
@@ -114,6 +115,7 @@ function App() {
         <Route path="cold_chain" element={<ColdChainPage/>} />
         <Route path="agriculture" element={<AgriPage/>} />
        </Route>
+       <Route path="products" element={<Products />} />
        <Route path="aboutUs" element={<AboutUs/>} />
        <Route path="about-us" element={<AboutUs/>} />
        <Route path="team" element={<Team/>} />
@@ -124,7 +126,7 @@ function App() {
         <Route path=":slug" element={<CommodityGuideRoute/>} />
        </Route>
        <Route path="shipping-glossary" element={<ShippingGlossary/>} />
-       <Route path="glossary" element={<ShippingGlossary/>} />
+       <Route path="glossary" element={<Navigate to="/shipping-glossary/" replace />} />
        <Route path="glossary/:slug" element={<ShippingGlossary/>} />
        <Route path="resources">
        <Route path="hts-code-finder" element={<HtsCodeFinderPage/>} />
