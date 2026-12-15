@@ -7,40 +7,66 @@ import { Link } from "react-router-dom";
 // Links point to your existing service pages.
 const pillars = [
   {
-    id: "impo-expo",
-    name: "Import & Export",
-    link: "/services/impo-expo/",
-    text: "Sourcing, supplier coordination and sea, air and land freight, handled end to end.",
-  },
-  {
-    id: "fmcg",
-    name: "FMCG",
-    link: "/services/fmcg/",
-    text: "Dependable everyday products, sourced for retailers and distributors in your market.",
-  },
-  {
-    id: "distribution",
-    name: "Distribution",
-    link: "/services/distribution/",
-    text: "Goods delivered to the right place, in the right quantities, on schedule.",
+    id: "cold-chain",
+    name: "Cold Chain",
+    label: "Cold Chain",
+    link: "/industries/cold-chain/",
+    text: "Refrigerated storage and transport that keeps perishable cargo at the right temperature.",
   },
   {
     id: "warehousing",
     name: "Warehousing",
+    label: "Warehousing",
     link: "/services/warehousing/",
-    text: "Safe storage and consolidation, so shipments move on when you need them to.",
+    text: "Secure storage and consolidation, with stock ready to ship when you are.",
+  },
+  {
+    id: "impo-expo",
+    name: "Import & Export",
+    label: "Import & Export",
+    link: "/services/impo-expo/",
+    text: "Supplier sourcing and coordination, plus sea, air and land freight, managed from start to finish.",
+  },
+  {
+    id: "fmcg",
+    name: "FMCG Distribution",
+    label: "FMCG",
+    link: "/services/fmcg/",
+    text: "Reliable everyday goods supplied to retailers and distributors in your region.",
+  },
+  {
+    id: "freight-forwarding",
+    name: "Freight Forwarding",
+    label: "Freight Forwarding",
+    link: "/services/freight/",
+    text: "Sea, air and land shipments arranged, tracked and delivered on your behalf.",
+  },
+  {
+    id: "supply-chain",
+    name: "Supply Chain Logistics",
+    label: "Supply Chain",
+    link: "/services/Supply-chain/",
+    text: "Coordinated planning across suppliers, inventory and shipments.",
+  },
+  {
+    id: "distribution",
+    name: "Distribution & Transportation",
+    label: "Distribution",
+    link: "/services/distribution/",
+    text: "Orders delivered to the right destination, in the right quantity, on time.",
   },
   {
     id: "customs",
-    name: "Customs",
+    name: "Customs clearance & Compliance",
+    label: "Customs",
     link: "/services/customs/",
-    text: "Paperwork and clearance managed properly, so cross-border moves stay smooth.",
+    text: "Documentation and clearance handled correctly, so borders don't slow your cargo.",
   },
 ];
 
 // Diagram layout (all values are % of the square diagram, so it scales to any screen)
 const RING_RADIUS = 37;
-const CIRCLE_SIZE = 23;
+const CIRCLE_SIZE = 24; // 8 circles on the ring: neighbours are ~28% apart, so 24% keeps a gap even on hover
 
 const positions = pillars.map((_, i) => {
   const angle = (i / pillars.length) * Math.PI * 2; // start at the top, go clockwise
@@ -77,16 +103,16 @@ export default function AboutIntro() {
   return (
     <>
     <SEO
-  title="About Saudex Global | Global Trading & Freight Forwarding"
-  description="Saudex Global is a global trading and freight forwarding company offering import and export, FMCG sourcing, distribution, warehousing and customs clearance."
+  title="About Saudex Global | Singapore Trading & Freight Forwarding Company"
+  description="Saudex Global is a Singapore-based trading and freight forwarding company. Import and export, FMCG, cold chain, warehousing, distribution and customs clearance."
   canonical="https://saudexglobal.com/about/"
   schemaMarkup={{
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Saudex Global",
     url: "https://saudexglobal.com",
-    description: "Global trading and freight forwarding company.",
-    makesOffer: ["Import & Export", "FMCG", "Distribution", "Warehousing", "Customs"].map((n) => ({
+    description: "Singapore-based trading and freight forwarding company.",
+    makesOffer: pillars.map((p) => p.name).map((n) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: n },
     })),
@@ -118,7 +144,7 @@ export default function AboutIntro() {
               color: "#77aca2",
             }}
           >
-            Who we are
+            About Saudex Global
           </motion.span>
 
           <motion.h2
@@ -131,7 +157,7 @@ export default function AboutIntro() {
               letterSpacing: "0.05em",
             }}
           >
-            Trade made simple, from source to destination.
+            Your Singapore-based partner for trading and freight forwarding.
           </motion.h2>
 
           <motion.div
@@ -140,15 +166,14 @@ export default function AboutIntro() {
             style={{ lineHeight: 1.78, maxWidth: "40ch" }}
           >
             <p>
-              Saudex Global is a global trading and freight forwarding company.
-              We link businesses with dependable products, trusted suppliers and
-              international markets.
+              Saudex Global is a Singapore-based trading and freight forwarding
+              company. We connect businesses with quality products, vetted
+              suppliers and markets across the world.
             </p>
             <p>
-              Our team takes care of sourcing, supplier coordination, freight by
-              sea, air and land, customs, warehousing and cross-border delivery,
-              so you can spend your time growing the business instead of
-              chasing shipments.
+              From sourcing and customs clearance to warehousing, cold chain,
+              freight and final delivery, one team manages the whole process, so
+              you can concentrate on running your business.
             </p>
           </motion.div>
 
@@ -157,16 +182,16 @@ export default function AboutIntro() {
             className="flex flex-wrap items-center gap-x-8 gap-y-4"
           >
             <Link
-              to="/about/"
+              to="/aboutUs/"
               className="inline-flex w-fit items-center rounded-xl bg-[#d9edf0] px-6 py-3 font-generalsans text-xs font-medium uppercase tracking-[0.15em] text-[#031926] transition-colors duration-300 hover:bg-white"
             >
-              More about us<span className="sr-only"> Saudex Global</span>
+              Learn more about us<span className="sr-only"> Saudex Global</span>
             </Link>
             <Link
               to="/services/service/"
               className="font-generalsans text-sm font-medium text-[#d9edf0] underline decoration-[#d9edf0]/30 underline-offset-4 transition-colors duration-300 hover:decoration-[#d9edf0]"
             >
-              See all services<span className="sr-only"> from Saudex Global</span>
+              Explore our services<span className="sr-only"> from Saudex Global</span>
             </Link>
           </motion.div>
         </div>
@@ -222,7 +247,7 @@ export default function AboutIntro() {
                   Saudex Global
                 </span>
                 <span className="mt-2 font-generalsans text-[0.7rem] leading-snug text-white/70 sm:text-sm">
-                  Everything between supplier and shelf
+                  Trading and logistics under one roof
                 </span>
               </div>
 
@@ -310,6 +335,7 @@ export default function AboutIntro() {
                     <Link
                       to={pillar.link}
                       title={`${pillar.name} – ${pillar.text}`}
+                      aria-label={pillar.name}
                       onMouseEnter={() => setActiveId(pillar.id)}
                       onFocus={() => setActiveId(pillar.id)}
                       onBlur={() => setActiveId(null)}
@@ -319,7 +345,7 @@ export default function AboutIntro() {
                           : "border-[#d9edf0]/40 bg-transparent shadow-[0_0_0_rgba(217,237,240,0)]"
                       }`}
                     >
-                      {pillar.name}
+                      {pillar.label}
                     </Link>
                   </motion.div>
                 </li>

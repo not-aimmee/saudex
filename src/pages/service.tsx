@@ -17,11 +17,11 @@ const C = {
   chocolateBrown: "#254d58",
 };
 
-const BG    = C.ivory;
-const FG    = C.inkBlack;
-const MUTED = C.darkTeal;
-const SUBTLE = "#336159"; // was C.mutedTeal (#77aca2), 2.4:1 on ivory — darkened to pass WCAG AA
-const RULE  = `1px solid ${C.bone}`;
+const BG     = C.inkBlack;
+const FG     = C.ivory;
+const MUTED  = C.lightMutedTeal;
+const SUBTLE = C.bone;
+const RULE   = "1px solid rgba(214,232,234,0.18)";
 
 /* ─── SAMPLE DATA — remove / replace with your own ──────── */
 const faqs = [
@@ -114,7 +114,7 @@ function FaqList({ items }: { items: { q: string; a: string }[] }) {
                 fontWeight: 600,
                 letterSpacing: "-0.01em",
                 lineHeight: 1.4,
-                color: open === i ? C.teal : FG,
+                color: open === i ? C.lightMutedTeal : FG,
                 transition: "color 0.2s",
                 flex: 1,
               }}
@@ -232,7 +232,7 @@ export default function Service() {
             >
               <div>
                 {/* Ghost index */}
-                <div style={{ fontSize: "clamp(6rem, 13vw, 13rem)", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.05em", color: `rgba(37,77,88,0.05)`, userSelect: "none", marginBottom: "1.5rem" }}>
+                <div style={{ fontSize: "clamp(6rem, 13vw, 13rem)", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.05em", color: "rgba(255,255,255,0.08)", userSelect: "none", marginBottom: "1.5rem" }}>
                   {service.index}
                 </div>
 
@@ -280,7 +280,7 @@ export default function Service() {
                     const line = e.currentTarget.querySelector(".cta-line") as HTMLElement;
                     if (line) line.style.width = "64px";
                     const text = e.currentTarget.querySelector(".cta-text") as HTMLElement;
-                    if (text) text.style.color = C.chocolateBrown;
+                    if (text) text.style.color = C.lightMutedTeal;
                   }}
                   onMouseLeave={(e) => {
                     const line = e.currentTarget.querySelector(".cta-line") as HTMLElement;
@@ -331,7 +331,7 @@ export default function Service() {
           {/* Left anchor */}
           <div
             className="px-8 md:px-16 lg:px-24 py-20 lg:py-28 flex flex-col justify-between"
-            style={{ borderRight: RULE, minHeight: "400px", backgroundColor: C.parchment }}
+            style={{ borderRight: RULE, minHeight: "400px", backgroundColor: C.darkTeal }}
           >
             <div>
               <p className="font-archivo font-medium" style={{ fontSize: "0.7rem", letterSpacing: "0.28em", textTransform: "uppercase", color: SUBTLE, marginBottom: "1.5rem" }}>
