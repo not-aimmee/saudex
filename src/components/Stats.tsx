@@ -124,8 +124,8 @@ export default function RouteMap() {
 
         <dl className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
           {STATS.map(([value, label]) => (
-            <div key={label} className="flex flex-col-reverse">
-              <dt>{label}</dt>
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-2 max-w-[18rem] leading-snug">{label}</dt>
               <dd className="font-sentient font-light text-5xl text-white">{value}</dd>
             </div>
           ))}
