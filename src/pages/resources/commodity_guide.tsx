@@ -17,12 +17,12 @@ const C = {
   teal: "#468189",
   mutedTeal: "#77aca2",
   lightMutedTeal: "#bbd6d1",
-  vanillaCream: "#f4e9cd",
-  bone: "#e0ddcf",
-  parchment: "#f1f0ea",
+  vanillaCream: "#d9edf0",
+  bone: "#d6e8ea",
+  parchment: "#edf5f6",
   ivory: "#FFFFFF",
-  almondSilk: "#c9ada7",
-  chocolateBrown: "#9D4810",
+  almondSilk: "#d6e8ea",
+  chocolateBrown: "#254d58",
 };
 
 const CORE_DOCS = [
@@ -42,7 +42,7 @@ const css = `
 .cg-h1{font-family:"Sentient",serif;font-size:clamp(36px,4.4vw,48px);line-height:1.12;font-weight:400;margin:0 0 16px;letter-spacing:-.015em;color:${C.ivory};max-width:860px}
 .cg-lede{font-size:18px;max-width:760px;margin:0 0 24px;color:${C.lightMutedTeal}}
 .cg-btn{appearance:none;font:inherit;font-size:15px;font-weight:700;border-radius:9px;padding:12px 22px;cursor:pointer;border:1px solid ${C.chocolateBrown};background:${C.chocolateBrown};color:${C.ivory};text-decoration:none;display:inline-block;transition:background .15s,border-color .15s}
-.cg-btn:hover{background:#7f3a0c;border-color:#7f3a0c}
+.cg-btn:hover{background:#254d58;border-color:#254d58}
 .cg-btn.ghost{background:transparent;color:${C.darkTeal};border-color:${C.darkTeal}}
 .cg-btn.ghost:hover{background:${C.darkTeal};color:${C.ivory}}
 .cg-root a:focus-visible,.cg-btn:focus-visible{outline:3px solid ${C.chocolateBrown};outline-offset:2px}

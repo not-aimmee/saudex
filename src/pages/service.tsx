@@ -10,11 +10,11 @@ const C = {
   teal:           "#468189",
   mutedTeal:      "#77aca2",
   lightMutedTeal: "#bbd6d1",
-  vanillaCream:   "#f4e9cd",
-  bone:           "#e0ddcf",
-  parchment:      "#f1f0ea",
+  vanillaCream:   "#d9edf0",
+  bone:           "#d6e8ea",
+  parchment:      "#edf5f6",
   ivory:          "#FFFFFF",
-  chocolateBrown: "#9D4810",
+  chocolateBrown: "#254d58",
 };
 
 const BG    = C.ivory;

@@ -278,7 +278,7 @@ const related = named.length
       <section className="border-b border-[#bbd6d1] bg-[#254D58]">
         <div className="mx-auto max-w-[1180px] px-6 pb-14 pt-10 md:px-10 md:pb-20 md:pt-12">
           <div className="mt-16 max-w-4xl md:mt-24">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#f4e9cd]">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#d9edf0]">
               {article.eyebrow}
             </p>
             <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#FFFFFF] md:text-7xl">
@@ -309,7 +309,7 @@ const related = named.length
             {article.faqs && article.faqs.length > 0 && (
   <a
     href="#faq"
-    className="block border-l-2 border-transparent py-2.5 pl-4 text-sm leading-5 text-[#254D58] transition hover:border-[#9D4810] hover:text-[#9D4810]"
+    className="block border-l-2 border-transparent py-2.5 pl-4 text-sm leading-5 text-[#254D58] transition hover:border-[#254d58] hover:text-[#254d58]"
   >
     Frequently asked questions
   </a>

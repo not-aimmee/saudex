@@ -139,7 +139,7 @@ export default function Hero() {
           <div className="hero-title-reveal">
             <h1
               aria-label="Logistics Made simple"
-              className="text-[#f4e9cd] font-sentient font-light text-left leading-[1.2] pb-2 tracking-[-0.03em] text-[clamp(3rem,8vw,7rem)]"
+              className="text-[#d9edf0] font-sentient font-light text-left leading-[1.2] pb-2 tracking-[-0.03em] text-[clamp(3rem,8vw,7rem)]"
             >
               {TEXT.hero.headline}
             </h1>
@@ -155,7 +155,7 @@ export default function Hero() {
       text-center
       text-xl
       md:text-2xl
-      text-[#f4e9cd]
+      text-[#d9edf0]
       font-generalsans
       font-light
       tracking-wide

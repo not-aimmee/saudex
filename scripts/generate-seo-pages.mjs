@@ -7,6 +7,32 @@ const baseUrl = "https://saudexglobal.com";
 
 const pages = [
   {
+    route: "/resources/hts_code_finder/",
+    title: "Global HS Code Guide: Explore Product Classifications | Saudex Global",
+    description:
+      "Explore the international Harmonized System by product description or chapter. Learn how six-digit HS codes relate to national tariff schedules and find official tariff resources.",
+    heading: "Global HS Code Guide",
+    subheading: "Explore the international Harmonized System",
+    paragraphs: [
+      "Use this guide to browse the shared international HS structure by chapter or product description.",
+      "The international Harmonized System uses six-digit subheadings as a common base. Importing countries may add national digits, statistical lines and local measures.",
+      "Before declaring goods, confirm the complete tariff code, duties and import requirements with the customs authority or a qualified customs broker in the destination country.",
+    ],
+  },
+  {
+    route: "/tools/container_load_calculator/",
+    title: "Container Load Calculator: Cartons and Pallets in 20ft-45ft Units | Saudex Global",
+    description:
+      "Calculate carton and pallet capacity for 20ft, 40ft, high-cube and 45ft containers by dimensions, weight and pallet footprint.",
+    heading: "Container Load Planner for Cartons and Pallets",
+    subheading: "Compare container capacity and payload limits",
+    paragraphs: [
+      "Plan carton and pallet capacity for 20-foot, 40-foot, high-cube and 45-foot containers.",
+      "Enter package dimensions and weight to compare available space, payload and practical loading limits.",
+      "Geometric estimates are for planning only. Check doorway clearance, local transport limits, securing requirements and the container's actual verified specifications before loading.",
+    ],
+  },
+  {
     route: "/",
     title: "Singapore Freight Forwarding & Import-Export | Saudex Global",
     description:
@@ -192,6 +218,7 @@ const canonicalOnlyRoutes = [
   "/partner-contact/","/careers/","/be-our-partner/","/privacy-policy/","/terms-of-service/",
   "/team/","/case-studies/",
   "/commodity/",
+  "/resources/hts_code_finder/","/tools/container_load_calculator/",
   "/hts-code-finder/","/tools/incoterms/","/tools/rate-search/",
   "/shipping-glossary/",
   "/industries/cold-chain/","/industries/e-commerce/","/industries/fmcg-industry/",

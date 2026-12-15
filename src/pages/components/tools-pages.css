@@ -309,8 +309,8 @@
 }
 
 .note.warn {
-  border-left-color: #d39a45;
-  background: #fff8e9;
+  border-left-color: #77aca2;
+  background: #edf5f6;
 }
 
 .picker {
@@ -734,7 +734,7 @@
 }
 
 .form-msg.err {
-  background: #fff0ef;
+  background: #edf5f6;
   color: #8c2824;
 }
 

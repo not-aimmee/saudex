@@ -6,8 +6,8 @@ const C = {
   inkBlack:  "#031926",
   darkTeal:  "#254D58",
   teal:      "#468189",
-  bone:      "#e0ddcf",
-  parchment: "#f1f0ea",
+  bone:      "#d6e8ea",
+  parchment: "#edf5f6",
   ivory:     "#FFFFFF",
 };
 

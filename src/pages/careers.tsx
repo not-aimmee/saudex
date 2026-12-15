@@ -7,8 +7,8 @@ import { careersMeta } from "./data/seoMeta";
    COLOR PALETTE — light theme with provided tokens
    ───────────────────────────────────────────── */
 const C = {
-  heroBg:      "#f1f0ea", /* parchment */
-  rolesBg:     "#e0ddcf", /* bone */
+  heroBg:      "#edf5f6", /* parchment */
+  rolesBg:     "#d6e8ea", /* bone */
   surface:     "#FFFFFF", /* ivory */
   border:      "#bbd6d1", /* light muted teal */
   heading:     "#02090f", /* almost black */
@@ -16,9 +16,9 @@ const C = {
   body:        "#254D58", /* dark teal */
   muted:       "#468189", /* teal */
   mutedLight:  "#336159", /* was #77aca2 (2.2:1 on bone bg) — darkened to pass WCAG AA */
-  accent:      "#9D4810", /* chocolate brown */
-  accentLight: "#c9ada7", /* almond silk */
-  vanilla:     "#f4e9cd", /* vanilla cream */
+  accent:      "#254d58", /* chocolate brown */
+  accentLight: "#d6e8ea", /* almond silk */
+  vanilla:     "#d9edf0", /* vanilla cream */
 };
 
 /* ─────────────────────────────────────────────
@@ -308,7 +308,7 @@ export default function Careers() {
         <HeroSection />
         <OpenRolesSection />
 
-        <section className="px-6 md:px-16 py-20" style={{ backgroundColor: "#f1f0ea" }}>
+        <section className="px-6 md:px-16 py-20" style={{ backgroundColor: "#edf5f6" }}>
           <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-2">
             <div>
               <p className="text-xs tracking-[0.25em] uppercase" style={{ color: C.accent }}>Why join us</p>

@@ -8,8 +8,8 @@ const C = {
   teal:           "#468189",
   mutedTeal:      "#77aca2",
   lightMutedTeal: "#bbd6d1",
-  bone:           "#e0ddcf",
-  parchment:      "#f1f0ea",
+  bone:           "#d6e8ea",
+  parchment:      "#edf5f6",
   ivory:          "#FFFFFF",
 };
 

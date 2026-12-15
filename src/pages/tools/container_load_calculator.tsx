@@ -1,4 +1,7 @@
 import  { useEffect, useMemo, useRef, useState } from "react";
+import { breadcrumbs, faqPage, graph, organization, webPage } from "../data/schema";
+import { SITE } from "../data/site";
+import { useSeo } from "../data/useSeo";
 
 /* ------------------------------------------------------------------ */
 /* Palette                                                             */
@@ -11,13 +14,13 @@ const C = {
   teal: "#468189",
   mutedTeal: "#77aca2",
   lightMutedTeal: "#bbd6d1",
-  vanillaCream: "#f4e9cd",
-  bone: "#e0ddcf",
-  parchment: "#f1f0ea",
+  vanillaCream: "#d9edf0",
+  bone: "#d6e8ea",
+  parchment: "#edf5f6",
   ivory: "#FFFFFF",
   white: "#FFFFFF",
-  almondSilk: "#c9ada7",
-  chocolateBrown: "#9D4810",
+  almondSilk: "#d6e8ea",
+  chocolateBrown: "#254d58",
 };
 
 /* ------------------------------------------------------------------ */
@@ -203,7 +206,7 @@ select.cl-in{appearance:auto}
 .cl-btn{appearance:none;font:inherit;font-size:14.5px;font-weight:700;border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid ${C.darkTeal};background:transparent;color:${C.darkTeal};text-decoration:none;display:inline-block;transition:background .15s,color .15s}
 .cl-btn:hover{background:${C.darkTeal};color:${C.ivory}}
 .cl-btn.solid{background:${C.chocolateBrown};border-color:${C.chocolateBrown};color:${C.ivory}}
-.cl-btn.solid:hover{background:#7f3a0c;border-color:#7f3a0c}
+.cl-btn.solid:hover{background:#254d58;border-color:#254d58}
 .cl-hint{font-size:13px;color:${C.teal}}
 .cl-warn{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:${C.vanillaCream};border:1px solid ${C.almondSilk};color:${C.chocolateBrown};font-size:14.5px;font-weight:600}
 .cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:26px;background:${C.lightMutedTeal};border:1px solid ${C.lightMutedTeal};border-radius:10px;overflow:hidden}
@@ -320,6 +323,22 @@ function FloorPlan({ box, p, q, plan }: { box: Box; p: number; q: number; plan: 
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 export default function ContainerLoadCalculatorPage() {
+  const URL = `${SITE}/tools/container_load_calculator/`;
+  const TITLE = "Container Load Calculator: Cartons and Pallets in 20ft-45ft Units | Saudex Global";
+  const DESC = "Calculate carton and pallet capacity for 20ft, 40ft, high-cube and 45ft containers by dimensions, weight and pallet footprint.";
+
+  useSeo({
+    title: TITLE,
+    description: DESC,
+    url: URL,
+    jsonLd: graph(
+      webPage(URL, TITLE, DESC),
+      breadcrumbs([["Home", `${SITE}/`], ["Container Load Calculator", URL]]),
+      faqPage(FAQS),
+      organization(),
+    ),
+  });
+
   const [mode, setMode] = useState<Mode>("cartons");
   const [lenUnit, setLenUnit] = useState<LenUnit>("cm");
   const [wtUnit, setWtUnit] = useState<WtUnit>("kg");
@@ -344,9 +363,6 @@ export default function ContainerLoadCalculatorPage() {
   const [ready, setReady] = useState(false);
   const skipConvert = useRef(false);
 
-  useEffect(() => {
-    document.title = "Container Load Calculator: Cartons and Pallets in 20ft–45ft Units | Saudex Global";
-  }, []);
 
   /* read shared state once */
   useEffect(() => {

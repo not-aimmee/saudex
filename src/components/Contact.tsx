@@ -18,12 +18,12 @@ const C = {
   teal:           "#468189",
   mutedTeal:      "#77aca2",
   lightMutedTeal: "#bbd6d1",
-  vanillaCream:   "#f4e9cd",
-  bone:           "#e0ddcf",
-  parchment:      "#f1f0ea",
+  vanillaCream:   "#d9edf0",
+  bone:           "#d6e8ea",
+  parchment:      "#edf5f6",
   ivory:          "#FFFFFF",
-  almondSilk:     "#c9ada7",
-  chocolateBrown: "#9D4810",
+  almondSilk:     "#d6e8ea",
+  chocolateBrown: "#254d58",
 };
 
 type FormState = "idle" | "submitting" | "success" | "error";

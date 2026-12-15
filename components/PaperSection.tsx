@@ -67,8 +67,8 @@ type PaperStyle = React.CSSProperties & {
 
 export function PaperSection({
   children,
-  paper = "#ece4d3",
-  grainColor = "#5a4a30",
+  paper = "#edf5f6",
+  grainColor = "#77aca2",
   grainStrength = 0.6,
   grainFrequency = 0.8,
   headingFont = "Georgia, serif",
@@ -86,7 +86,7 @@ export function PaperSection({
 
   return (
     <section
-      className={`relative shadow-[inset_0_0_80px_rgba(120,90,40,0.18)] ${className}`}
+      className={`relative shadow-[inset_0_0_80px_rgba(39,82,88,0.18)] ${className}`}
       style={style}
     >
       <div className={innerClassName}>{children}</div>
@@ -111,7 +111,7 @@ export function Emboss({
   return (
     <Tag
       className={
-        `text-6xl font-extrabold leading-tight tracking-tight text-[#e4dccb] ` +
+        `text-6xl font-extrabold leading-tight tracking-tight text-[#d9edf0] ` +
         `[text-shadow:-1px_-1px_1px_rgba(255,255,255,.9),1px_1px_2px_rgba(0,0,0,.28)] ` +
         className
       }
@@ -132,7 +132,7 @@ export function Letterpress({
   return (
     <Tag
       className={
-        `text-4xl font-bold leading-snug text-[#b5a888] ` +
+        `text-4xl font-bold leading-snug text-[#77aca2] ` +
         `[text-shadow:0_1px_0_rgba(255,255,255,.75),0_-1px_0_rgba(0,0,0,.15)] ` +
         className
       }

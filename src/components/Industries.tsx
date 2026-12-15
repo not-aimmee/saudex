@@ -279,7 +279,7 @@ export default function Industries({ includeSEO = true }: { includeSEO?: boolean
           ogImage={industriesMeta.ogImage}
         />
       )}
-      <section id="industries" className="py-9 bg-[#77aca2]/50 relative overflow-hidden">
+      <section id="industries" className="py-9 bg-[#ffffff]/70 relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -314,10 +314,10 @@ export default function Industries({ includeSEO = true }: { includeSEO?: boolean
           items={demoItems}
           speed={15}
           textColor="#031926"
-          bgColor="#bbd6d1"
-          marqueeBgColor="#f4e9cd"
-          marqueeTextColor="#254d58"
-          borderColor="#bbd6d1"
+          bgColor="#ffffff"
+          marqueeBgColor="#bbd6d1"
+          marqueeTextColor="#031926"
+          borderColor="#ffffff"
         />
       </div>
 

@@ -5,15 +5,15 @@ import { beOurPartnerMeta } from "./data/seoMeta";
 
 /* ── palette ── */
 const C = {
-  bg:          "#f1f0ea", /* parchment */
-  bgAlt:       "#e0ddcf", /* bone */
+  bg:          "#edf5f6", /* parchment */
+  bgAlt:       "#d6e8ea", /* bone */
   surface:     "#FFFFFF", /* ivory */
   border:      "#bbd6d1", /* light muted teal */
   heading:     "#02090f", /* almost black */
   body:        "#254D58", /* dark teal */
   muted:       "#468189", /* teal */
-  accent:      "#9D4810", /* chocolate brown */
-  accentLight: "#c9ada7", /* almond silk */
+  accent:      "#254d58", /* chocolate brown */
+  accentLight: "#d6e8ea", /* almond silk */
   badgeBg:     "#bbd6d1", /* light muted teal */
   dotColor:    "#77aca2", /* muted teal */
 };
@@ -68,13 +68,13 @@ export default function BeOurPartner() {
         />
         <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 pt-20 pb-16 sm:pt-32 sm:pb-24 text-center">
           <div className="flex justify-center">
-            <h1 className="font-sentient text-4xl sm:text-6xl md:text-8xl font-bold text-[#f4e9cd]">
+            <h1 className="font-sentient text-4xl sm:text-6xl md:text-8xl font-bold text-[#d9edf0]">
               <BlurText
                 text="Be Our Partner."
                 delay={120}
                 animateBy="words"
                 direction="top"
-                className="font-sentient text-4xl sm:text-6xl md:text-8xl font-bold text-[#f4e9cd]"
+                className="font-sentient text-4xl sm:text-6xl md:text-8xl font-bold text-[#d9edf0]"
               />
             </h1>
           </div>

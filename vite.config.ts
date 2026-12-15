@@ -30,6 +30,8 @@ const routes = [
   "/commodity/",
   "/shipping-glossary/",
   "/hts-code-finder/",
+  "/resources/hts_code_finder/",
+  "/tools/container_load_calculator/",
   "/tools/incoterms/",
   "/tools/rate-search/",
   "/careers/",

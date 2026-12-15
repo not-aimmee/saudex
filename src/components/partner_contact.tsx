@@ -12,12 +12,12 @@ const C = {
   teal:           "#468189",
   mutedTeal:      "#77aca2",
   lightMutedTeal: "#bbd6d1",
-  vanillaCream:   "#f4e9cd",
-  bone:           "#e0ddcf",
-  parchment:      "#f1f0ea",
+  vanillaCream:   "#d9edf0",
+  bone:           "#d6e8ea",
+  parchment:      "#edf5f6",
   ivory:          "#FFFFFF",
-  almondSilk:     "#c9ada7",
-  chocolateBrown: "#9D4810",
+  almondSilk:     "#d6e8ea",
+  chocolateBrown: "#254d58",
 };
 function Rule({ color = C.teal, opacity = 0.35 }: { color?: string; opacity?: number }) {
   return <hr style={{ borderColor: color, opacity, borderTopWidth: 1 }} className="w-full border-0 border-t" />;
@@ -169,7 +169,7 @@ export default function Partnercontact() {
         canonical={beOurPartnerMeta.canonical}
         ogImage={beOurPartnerMeta.ogImage}
       />
-      <div style={{ fontFamily: "'Outfit', sans-serif" }} className="min-h-screen bg-[#f1f0ea] text-[#031926]">
+      <div style={{ fontFamily: "'Outfit', sans-serif" }} className="min-h-screen bg-[#edf5f6] text-[#031926]">
       <section
       className="min-h-screen flex flex-col justify-end px-6 md:px-16 pb-16 pt-32 relative overflow-hidden"
       style={{ background: `linear-gradient(160deg, ${C.almostBlack} 0%, ${C.inkBlack} 40%, ${C.spaceIndigo} 100%)` }}

@@ -103,7 +103,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200"
                 >
                   {item.label}
                 </Link>
@@ -157,7 +157,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200"
                 >
                   {item.label}
                 </Link>
@@ -176,7 +176,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+                  className="text-sm font-generalsans font-light text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200"
                 >
                   {item.label}
                 </Link>
@@ -197,7 +197,7 @@ export default function Footer() {
              <li>
               <a
               href="mailto:sales@saudexglobal.com"
-      className="flex font-generalsans font-medium items-center gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+      className="flex font-generalsans font-medium items-center gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200"
     >
 <Mail className="w-4 h-4 shrink-0" />
       sales@saudexglobal.com
@@ -213,7 +213,7 @@ export default function Footer() {
               href="https://wa.me/6585351308"
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200"
    >
  <FaWhatsapp className="w-4 h-4 shrink-0" />
       +65 8535 1308
@@ -227,7 +227,7 @@ export default function Footer() {
               href="https://wa.me/601151168040"
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200"
+      className="flex items-center font-generalsans font-medium gap-2 text-sm text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200"
    >
  <FaWhatsapp className="w-4 h-4 shrink-0" />
       +60 11511 68040
@@ -270,10 +270,10 @@ export default function Footer() {
           {TEXT.footer.copyright}
         </p>
         <div className="flex items-center gap-6 font-generalsand font-light">
-          <Link to="/privacy-policy/" className="text-xs text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200">
+          <Link to="/privacy-policy/" className="text-xs text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200">
             {TEXT.nav.policy}
           </Link>
-          <Link to="/terms-of-service/" className="text-xs text-[#FFFFFF]/70 hover:text-[#f4e9cd] transition-colors duration-200">
+          <Link to="/terms-of-service/" className="text-xs text-[#FFFFFF]/70 hover:text-[#d9edf0] transition-colors duration-200">
             {TEXT.nav.terms}
           </Link>
         </div>
@@ -299,7 +299,7 @@ export default function Footer() {
             border-black/10
             bg-[#031926]/90 
             backdrop-blur-xl
-            text-[#f4e9cd]
+            text-[#d9edf0]
             hover:scale-110
             transition-all
             z-50

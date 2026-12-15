@@ -157,14 +157,7 @@ useEffect(() => {
                 </div>
               )}
             </div>
-             {/* Products */}
-            <Link
-              to="/products/"
-              onClick={() => setNavbarIndustriesOpen(false)}
-              className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
-            >
-              {TEXT.nav.products}
-            </Link>
+             
 
 
             {/* Solutions Dropdown */}
@@ -446,12 +439,12 @@ className={`p-2 ${navText} transition-colors`}            >
   shadow-2xl
 ">
             <div className="flex flex-col gap-6">
-              <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans  hover:text-[#f4e9cd] transition-colors text-left block">
+              <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans  hover:text-[#d9edf0] transition-colors text-left block">
                 {TEXT.nav.home}
               </Link>
               <button
   onClick={() => setDrawerResourcesOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left"
 >
   Resources
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerResourcesOpen ? "rotate-180" : ""}`} />
@@ -472,7 +465,7 @@ className={`p-2 ${navText} transition-colors`}            >
 )}
              <button
                 onClick={() => setDrawerServicesOpen(prev => !prev)}
-                className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+                className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left"
           >
   {TEXT.nav.services}
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerServicesOpen ? "rotate-180" : ""}`} />
@@ -514,7 +507,7 @@ className={`p-2 ${navText} transition-colors`}            >
              
               <button
   onClick={() => setDrawerIndustriesOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left"
 >
   {TEXT.nav.industries}
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerIndustriesOpen ? "rotate-180" : ""}`} />
@@ -547,13 +540,13 @@ className={`p-2 ${navText} transition-colors`}            >
 <Link
   to="/products/"
   onClick={() => setIsMenuOpen(false)}
-  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left"
 >
   {TEXT.nav.products}
 </Link>
 <button
   onClick={() => setDrawerToolsOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left"
 >
   Tools
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerToolsOpen ? "rotate-180" : ""}`} />
@@ -599,7 +592,7 @@ className={`p-2 ${navText} transition-colors`}            >
 )}
 <button
   onClick={() => setDrawerAboutOpen(prev => !prev)}
-  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left"
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left"
 >
   {TEXT.nav.about}
   <ChevronDown className={`w-4 h-4 transition-transform ${drawerAboutOpen ? "rotate-180" : ""}`} />
@@ -620,11 +613,11 @@ className={`p-2 ${navText} transition-colors`}            >
   </div>
 )}
               <Link to="/contact/"
-  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left">
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left">
         {TEXT.nav.contact}
       </Link>
       <Link to="/request_a_quote/"
-  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#f4e9cd] transition-colors text-left">
+  className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left">
         Request a Quote
       </Link>
             </div>

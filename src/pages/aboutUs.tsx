@@ -14,12 +14,12 @@ const C = {
   teal:           "#468189",   // Borders, highlights, hover accents
   mutedTeal:      "#77aca2",   // Muted labels on dark backgrounds
   lightMutedTeal: "#bbd6d1",   // Subtle text on dark
-  vanillaCream:   "#f4e9cd",   // Alt light section background
-  bone:           "#e0ddcf",   // Light section background
-  parchment:      "#f1f0ea",   // Stats section background
+  vanillaCream:   "#d9edf0",   // Alt light section background
+  bone:           "#d6e8ea",   // Light section background
+  parchment:      "#edf5f6",   // Stats section background
   ivory:          "#FFFFFF",   // Primary light background / text on dark
-  almondSilk:     "#c9ada7",
-  chocolateBrown: "#9D4810",
+  almondSilk:     "#d6e8ea",
+  chocolateBrown: "#254d58",
 };
 
 /* ─────────────────────────────────────────────

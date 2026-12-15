@@ -6,8 +6,8 @@ import Cookies from "./components/cookies";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { loadWebMcpRuntime } from "./webmcpRuntime";
-const Services = lazy(() => import("./components/Services"));
-const HowItWorks = lazy(() => import("./components/How_it_works"));
+const AboutIntro = lazy(() => import("./components/about"));
+
 const Industries = lazy(() => import("./components/Industries"));
 const Stats = lazy(() => import("./components/Stats"));
 const ServicePage = lazy(() => import("./pages/service"));
@@ -70,11 +70,9 @@ function App() {
             <>
               <Hero />
               <DeferredSection minHeight="80vh">
-                <Services includeSEO={false} />
+                <AboutIntro />
               </DeferredSection>
-              <DeferredSection minHeight="100vh">
-                <HowItWorks />
-              </DeferredSection>
+             
               <DeferredSection minHeight="540px">
                 <Industries includeSEO={false} />
               </DeferredSection>
@@ -88,7 +86,7 @@ function App() {
 
       <Route element={<MainLayout/>}>
        <Route path="services">
-        <Route index element={<Services />} />
+        <Route index element={<AboutIntro />} />
         <Route path="service" element={<ServicePage/>}/>
         <Route path="customs" element={<Customs />} />
         <Route path="distribution" element={<Distribution/>} />

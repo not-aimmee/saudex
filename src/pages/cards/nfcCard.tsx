@@ -10,21 +10,21 @@ import { SEO } from "../../components/SEO";
 /* ─── palette ───────────────────────────────────────────────────────────── */
 const C = {
   heroBg:      "#254D58", /* dark teal */
-  bodyBg:      "#f1f0ea", /* parchment */
+  bodyBg:      "#edf5f6", /* parchment */
   surface:     "#FFFFFF", /* ivory */
-  surfaceAlt:  "#e0ddcf", /* bone */
+  surfaceAlt:  "#d6e8ea", /* bone */
   border:      "#bbd6d1", /* light muted teal */
   heading:     "#02090f", /* almost black */
   inkBlack:    "#031926", /* ink black */
   body:        "#254D58", /* dark teal */
   muted:       "#336159", /* darkened for contrast */
   teal:        "#468189", /* teal */
-  accent:      "#9D4810", /* chocolate brown */
-  accentLight: "#c9ada7", /* almond silk */
-  vanilla:     "#f4e9cd", /* vanilla cream */
+  accent:      "#254d58", /* chocolate brown */
+  accentLight: "#d6e8ea", /* almond silk */
+  vanilla:     "#d9edf0", /* vanilla cream */
   heroText:    "#FFFFFF", /* ivory — on dark hero */
   heroMuted:   "#bbd6d1", /* light muted teal — on dark hero */
-  heroSub:     "#e0ddcf", /* bone — on dark hero */
+  heroSub:     "#d6e8ea", /* bone — on dark hero */
   dot:         "#77aca2", /* muted teal */
 };
 

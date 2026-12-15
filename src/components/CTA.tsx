@@ -184,7 +184,7 @@ useEffect(() => {
               }}
             >
 <motion.div
-  className="absolute inset-0 rounded-full bg-[#9d4810]"
+  className="absolute inset-0 rounded-full bg-[#254d58]"
   animate={{
     scale: fillProgress,
   }}
@@ -206,12 +206,12 @@ useEffect(() => {
               damping: 12,
             }}
             style={{
-              borderColor: fillProgress > 0.5 ? '#f4e9cd' : '#031926',
+              borderColor: fillProgress > 0.5 ? '#d9edf0' : '#031926',
             }}
                 className="
                   absolute
                   inset-0
-                  bg-[#9d4810]/30
+                  bg-[#254d58]/30
                 "
               />
 
@@ -221,19 +221,19 @@ useEffect(() => {
                      {/* Contact Text */}
             <div className="relative z-10 cursor-pointer flex flex-col items-center text-center leading-tight">
               <div className="flex flex-col items-center font-generalsans font-medium text-md leading-tight">
-                <span style={{ color: fillProgress > 0.5 ? "#f4e9cd" : "#254d58" }}>
+                <span style={{ color: fillProgress > 0.5 ? "#d9edf0" : "#254d58" }}>
                   CONNECT
                 </span>
 
                 {/* arrow is absolutely positioned so it doesn't push "WITH US" off-centre */}
                 <span
                   className="relative"
-                  style={{ color: fillProgress > 0.5 ? "#f4e9cd" : "#254d58" }}
+                  style={{ color: fillProgress > 0.5 ? "#d9edf0" : "#254d58" }}
                 >
                   WITH US
                   <ArrowUpRight
                     className="absolute left-full ml-2 top-1/2 -translate-y-[68%] w-5 h-5"
-                    style={{ color: fillProgress > 0.5 ? "#f4e9cd" : "#254d58" }}
+                    style={{ color: fillProgress > 0.5 ? "#d9edf0" : "#254d58" }}
                   />
                 </span>
               </div>

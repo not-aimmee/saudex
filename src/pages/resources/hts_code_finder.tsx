@@ -6,7 +6,7 @@ import { SITE } from "../data/site";
 import { useSeo } from "../data/useSeo";
 import { Card,  FaqList, Hero, Section, SectionHead, TableWrap, TocBar,  } from "../components/ui";
 
-const URL = `${SITE}/hts-code-finder/`;
+const URL = `${SITE}/resources/hts_code_finder/`;
 const TITLE = "Global HS Code Guide: Explore Product Classifications | Saudex Global";
 const DESC =
   "Explore the international Harmonized System by product description or chapter. Learn how six-digit HS codes relate to national tariff schedules and find official ASEAN and WTO tariff resources.";

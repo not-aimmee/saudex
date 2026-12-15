@@ -1,0 +1,27 @@
+palette:
+white
+light blue: 
+#031926
+#bbd6d1
+#77aca2
+
+
+add back later in header line : 160
+{/* Products */}
+            <Link
+              to="/products/"
+              onClick={() => setNavbarIndustriesOpen(false)}
+              className={`px-2.5 py-3 ${navText} font-generalsans font-regular text-sm tracking-wide transition-colors flex items-center gap-1 xl:text-base`}
+            >
+              {TEXT.nav.products}
+            </Link>
+
+ 
+            
+add back at line 75 in app.tsx :
+ <DeferredSection minHeight="100vh">
+                <ProductSection  />
+              </DeferredSection>     
+              
+              const ProductSection = lazy(() => import("./components/products"));
+add more services in the landing page

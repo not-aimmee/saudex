@@ -11,13 +11,13 @@ const C = {
   teal: "#468189",
   mutedTeal: "#77aca2",
   lightMutedTeal: "#bbd6d1",
-  vanillaCream: "#f4e9cd",
-  bone: "#e0ddcf",
-  parchment: "#f1f0ea",
+  vanillaCream: "#d9edf0",
+  bone: "#d6e8ea",
+  parchment: "#edf5f6",
   ivory: "#FFFFFF",
   white: "#FFFFFF",
-  almondSilk: "#c9ada7",
-  chocolateBrown: "#9D4810",
+  almondSilk: "#d6e8ea",
+  chocolateBrown: "#254d58",
 };
 
 /* ------------------------------------------------------------------ */
@@ -142,7 +142,7 @@ const css = `
 .cw-btn{appearance:none;font:inherit;font-size:14.5px;font-weight:700;border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid ${C.darkTeal};background:transparent;color:${C.darkTeal};transition:background .15s,color .15s}
 .cw-btn:hover{background:${C.darkTeal};color:${C.ivory}}
 .cw-btn.solid{background:${C.chocolateBrown};border-color:${C.chocolateBrown};color:${C.ivory}}
-.cw-btn.solid:hover{background:#7f3a0c;border-color:#7f3a0c}
+.cw-btn.solid:hover{background:#254d58;border-color:#254d58}
 .cw-btn:disabled{opacity:.4;cursor:not-allowed}
 .cw-hint{font-size:13px;color:${C.teal}}
 .cw-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:26px;background:${C.lightMutedTeal};border:1px solid ${C.lightMutedTeal};border-radius:10px;overflow:hidden}
@@ -159,7 +159,7 @@ const css = `
 .cw-res.fcl{background:${C.vanillaCream}}
 .cw-res a.inl{color:${C.chocolateBrown};font-weight:700}
 .cw-link{display:inline-block;margin-top:12px;color:${C.chocolateBrown};font-weight:700;text-decoration:none;border-bottom:2px solid ${C.chocolateBrown}}
-.cw-link:hover{color:#7f3a0c}
+.cw-link:hover{color:#254d58}
 .cw-note{margin:18px 0 0;font-size:13px;color:${C.teal}}
 .cw-body{padding:56px 0 24px}
 .cw-prose{max-width:780px}

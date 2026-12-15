@@ -78,7 +78,7 @@ export default function WhyChooseUs() {
       glowIntensity={1}
       coneSpread={25}
       animated={false}
-      colors={['#77aca2', '#bbd6d1', '#f4e9cd']}
+      colors={['#77aca2', '#bbd6d1', '#d9edf0']}
       className="h-full"  // important — fills the motion.div
     >
       <div className="backdrop-blur-sm p-8 rounded-full transition-all group h-full">
