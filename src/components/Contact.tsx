@@ -166,16 +166,14 @@ export default function Contact() {
         {/* headline block */}
         <div className="relative z-10 max-w-4xl">
           {/* overline */}
-          <p className="mb-6 text-sm font-generalsans font-light tracking-[0.3em] uppercase" style={{ color: C.almondSilk }}>
+          <p className="mb-6 text-md font-generalsans font-light tracking-[0.3em] uppercase" style={{ color: C.almondSilk }}>
             Get in Touch
           </p>
 
           {/* big split title */}
           <h1 className="leading-none font-sentient font-light" style={{ fontSize: "clamp(3rem, 10vw, 7rem)", color: C.ivory }}>
-            Contact
-            <span className="block" style={{ color: C.ivory, WebkitTextStroke: `1px ${C.ivory}` }}>
-              Us
-            </span>
+            Contact Us
+            
           </h1>
 
           {/* thin separator */}

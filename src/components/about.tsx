@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { SEO } from './SEO';
 import { Link } from "react-router-dom";
@@ -76,7 +76,38 @@ const positions = pillars.map((_, i) => {
   };
 });
 
+// The SEO tag lives in its own memoised component with a constant schema object.
+// Hover and the "settled" timer change state in AboutIntro on every re-render, and
+// without this Helmet re-processed the <head> in the middle of the entrance animation,
+// which made the circles stutter and pop in out of order.
+const ABOUT_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Saudex Global",
+  url: "https://saudexglobal.com",
+  description: "Singapore-based trading and freight forwarding company.",
+  makesOffer: pillars.map((p) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: p.name },
+  })),
+};
+
+const AboutSEO = memo(function AboutSEO() {
+  return (
+    <SEO
+      title="About Saudex Global | Singapore Trading & Freight Forwarding Company"
+      description="Saudex Global is a Singapore-based trading and freight forwarding company. Import and export, FMCG, cold chain, warehousing, distribution and customs clearance."
+      canonical="https://saudexglobal.com/about/"
+      schemaMarkup={ABOUT_SCHEMA}
+    />
+  );
+});
+
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Last circle finishes at 0.6s + (n-1)*0.12s delay + 1.2s duration. Only after that
+// should hover reactions drop the stagger delay (it was 2s, which cut in mid-animation).
+const SETTLE_MS = Math.ceil((0.6 + (pillars.length - 1) * 0.12 + 1.2) * 1000) + 300;
 
 const reveal = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -96,28 +127,13 @@ export default function AboutIntro() {
   // Once the entrance has played, hover reactions should have no stagger delay
   useEffect(() => {
     if (!shown) return;
-    const t = window.setTimeout(() => setSettled(true), 2000);
+    const t = window.setTimeout(() => setSettled(true), SETTLE_MS);
     return () => window.clearTimeout(t);
   }, [shown]);
 
   return (
     <>
-    <SEO
-  title="About Saudex Global | Singapore Trading & Freight Forwarding Company"
-  description="Saudex Global is a Singapore-based trading and freight forwarding company. Import and export, FMCG, cold chain, warehousing, distribution and customs clearance."
-  canonical="https://saudexglobal.com/about/"
-  schemaMarkup={{
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Saudex Global",
-    url: "https://saudexglobal.com",
-    description: "Singapore-based trading and freight forwarding company.",
-    makesOffer: pillars.map((p) => p.name).map((n) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: n },
-    })),
-  }}
-/>
+    <AboutSEO />
     <section
       id="about"
       aria-labelledby="about-heading"
@@ -183,15 +199,15 @@ export default function AboutIntro() {
           >
             <Link
               to="/aboutUs/"
-              className="inline-flex w-fit items-center rounded-xl bg-[#d9edf0] px-6 py-3 font-generalsans text-xs font-medium uppercase tracking-[0.15em] text-[#031926] transition-colors duration-300 hover:bg-white"
+              className="font-generalsans text-md font-medium text-[#d9edf0] underline decoration-[#d9edf0]/30 underline-offset-4 transition-colors duration-300 hover:decoration-[#d9edf0]"
             >
               Learn more about us<span className="sr-only"> Saudex Global</span>
             </Link>
             <Link
-              to="/services/service/"
-              className="font-generalsans text-sm font-medium text-[#d9edf0] underline decoration-[#d9edf0]/30 underline-offset-4 transition-colors duration-300 hover:decoration-[#d9edf0]"
+              to="/Contact/"
+              className="font-generalsans text-md font-medium text-[#d9edf0] underline decoration-[#d9edf0]/30 underline-offset-4 transition-colors duration-300 hover:decoration-[#d9edf0]"
             >
-              Explore our services<span className="sr-only"> from Saudex Global</span>
+              Request a quote<span className="sr-only"> from Saudex Global</span>
             </Link>
           </motion.div>
         </div>
@@ -271,7 +287,7 @@ export default function AboutIntro() {
               ))}
             </motion.div>
 
-            {/* The five stages, marked up as a list of links inside a nav so crawlers
+            {/* The eight stages, marked up as a list of links inside a nav so crawlers
                 and screen readers read them as the site's service links.
                 The outer wrapper sits at the final spot and never animates. The inner
                 element only animates transforms (x, y, scale) and opacity, which the

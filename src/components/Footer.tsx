@@ -236,7 +236,7 @@ export default function Footer() {
              <li className="text-sm font-generalsans font-light text-[#FFFFFF]/50">
   Business Hours
 </li>
-<li className="flex items-start gap-2 text-sm font-generalsans font-medium text-[#FFFFFF]/70">
+<li className="flex items-start gap-2 text-sm font-generalsans font-medium text-[#FFFFFF]/70 ">
   <Clock className="w-4 h-4 shrink-0" />
   <span>
     {/* ADDRESS_LINE_1 */}
