@@ -90,9 +90,10 @@ export default function RouteMap() {
         <h2
           id="routes-heading"
           className="font-sentient font-light text-4xl md:text-5xl text-white"
-          style={{ letterSpacing: "0.05em", lineHeight: 1.35 }}
+          style={{ letterSpacing: "0.04em", lineHeight: 1.55 }}
         >Global Trading &amp; Logistics Solutions from Singapore</h2>
-        <p className="mt-5 mb-10 max-w-3xl" style={{ letterSpacing: "0.02em", lineHeight: 1.78 }}>Saudex Global combines international trading with sea, air, and land freight, all from our Singapore base. We source, supply, and ship, so you get one reliable partner for your cargo.</p>
+        <p className="mt-5 mb-10 max-w-6xl text-lg" style={{ letterSpacing: "0.02em", lineHeight: 1.78 }}>
+          Source quality products and move them worldwide by sea, air or land. Saudex Global handles the sourcing, supply and shipping so you don't have to.          </p>
 
         <svg viewBox="0 0 1184 580" className="block w-full h-auto" role="img" aria-labelledby="routes-map-title routes-map-desc">
           <title id="routes-map-title">Saudex Global trading and shipping routes from Singapore to worldwide markets</title>
@@ -137,9 +138,8 @@ export default function RouteMap() {
           ))}
         </dl>
 
-        <p className="mt-12 max-w-3xl">
-          Saudex Global is a Singapore-based trading and freight forwarding company. We connect suppliers and buyers worldwide and handle the shipping, so your goods move from source to destination with speed and confidence.
-        </p>
+        <p className="mt-12 max-w-6xl text-lg">
+From our Singapore hub, Saudex Global delivers end-to-end trading and freight solutions across the Middle East, Africa, South Asia, Southeast Asia and Australia. We handle product sourcing, supplier vetting, customs clearance, warehousing, cold chain and sea, air and land freight, all managed by one dedicated team. Whether you're importing from Asia or shipping to the Gulf, we move your cargo from source to final destination with speed, transparency and confidence.        </p>
       </div>
     </section>
   );
