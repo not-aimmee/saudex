@@ -259,10 +259,13 @@ function FlowingMenuItem({
 const demoItems: MenuItem[] = [
   { link: '/industries/fmcg-industry/', text: 'FMCG', image: '/images/marquee/in32-marquee.webp' },
   { link: '/industries/horeca/', text: 'HoReCa', image: '/images/marquee/horeca-marquee.webp' },
+  { link: '/industries/plywood/', text: 'Plywood', image: '/images/marquee/plywood-marquee.webp' },
   { link: '/industries/e-commerce/', text: 'E-Commerce', image: '/images/marquee/s33-marquee.webp' },
+  { link: '/industries/heavyMachinery/', text: 'Heavy Machinery', image: '/images/marquee/heavy-marquee.webp' },
   { link: '/industries/food-beverages/', text: 'Food & Beverages', image:'/images/marquee/i1-marquee.webp'},
+    { link: '/industries/agriculture/', text: 'Agri-Commodities', image: '/images/marquee/i37-marquee.webp' },
   { link: '/industries/retail/', text: 'Retail & Wholesale ', image: '/images/marquee/retail-marquee.webp' },
-  { link: '/industries/agriculture/', text: 'Agri-Commodities', image: '/images/marquee/i37-marquee.webp' },
+
 ]
 
 export default function Industries({ includeSEO = true }: { includeSEO?: boolean }) {

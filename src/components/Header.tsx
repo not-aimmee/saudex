@@ -267,11 +267,25 @@ useEffect(() => {
                     {TEXT.industriesDropdown.fmcg}
                   </Link>
                    <Link
+                    to="/industries/plywood/"
+                    onClick={() => setNavbarIndustriesOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Plywood
+                  </Link>
+                   <Link
                     to="/industries/e-commerce/"
                     onClick={() => setNavbarIndustriesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     {TEXT.industriesDropdown.ecommerce}
+                  </Link>
+                   <Link
+                    to="/industries/heavyMachinery/"
+                    onClick={() => setNavbarIndustriesOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    Heavy Machinery
                   </Link>
                   <Link
                     to="/industries/food-beverages/"
@@ -523,8 +537,14 @@ className={`p-2 ${navText} transition-colors`}            >
     <Link to="/industries/fmcg_industry/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.fmcg}
     </Link>
+    <Link to="/industries/plywood/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+      Plywood
+    </Link>
     <Link to="/industries/e_commerce/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.ecommerce}
+    </Link>
+    <Link to="/industries/heavyMachinery/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+      Heavy Machinery
     </Link>
      <Link to="/industries/food_beverages/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.foodnbeverages}

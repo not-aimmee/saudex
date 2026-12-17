@@ -24,6 +24,8 @@ const FMCGPage = lazy(() => import("./pages/industries/fmcg_industry"));
 const AgriPage = lazy(() => import("./pages/industries/agriculture"));
 const RetailPage = lazy(() => import("./pages/industries/retail"));
 const FoodBevPage = lazy(() => import("./pages/industries/food_beverages"));
+const HeavyMachineryPage = lazy(() => import("./pages/industries/heavyMachinery"));
+const PlywoodPage = lazy(() => import("./pages/industries/plywood"));
 const PrivacyPolicy = lazy(() => import("./pages/privacy_policy"));
 const TermsOfService = lazy(() => import("./pages/terms_of_service"));
 const Freight = lazy(() => import("./pages/services/freight"));
@@ -112,6 +114,8 @@ function App() {
         <Route path="cold-chain" element={<ColdChainPage/>} />
         <Route path="cold_chain" element={<ColdChainPage/>} />
         <Route path="agriculture" element={<AgriPage/>} />
+        <Route path="plywood" element={<PlywoodPage/>} />
+        <Route path="heavyMachinery" element={<HeavyMachineryPage/>} />
        </Route>
        <Route path="products" element={<Products />} />
        <Route path="aboutUs" element={<AboutUs/>} />

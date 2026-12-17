@@ -216,6 +216,26 @@ export const retailWholesaleMeta: PageMeta = {
   ogImage:   OG,
 };
 
+export const plywoodMeta: PageMeta = {
+  title: "Plywood & Engineered Wood Supply and Logistics | SAUDEX GLOBAL",
+  description:
+    "Supply and transport of commercial, marine, and shuttering plywood, blockboard, and MDF. Moisture-protected delivery, batch inspection, and FSC and PEFC chain-of-custody documentation.",
+  keywords:
+    "plywood supply, marine plywood, shuttering plywood, engineered wood panels, blockboard and MDF supply, plywood transport, FSC certified plywood, construction timber logistics",
+  canonical: `${BASE_URL}/industries/plywood/`,
+  ogImage:   OG,
+};
+
+export const heavyMachineryMeta: PageMeta = {
+  title: "Heavy Machinery & Equipment Transport | SAUDEX GLOBAL",
+  description:
+    "Sourcing and transport of excavators, cranes, loaders, and industrial equipment. Route surveys, permits, escorts, lowbed trailers, and documented lift plans for safe delivery.",
+  keywords:
+    "heavy machinery transport, heavy equipment logistics, oversized load transport, lowbed trailer delivery, crane and excavator transport, heavy haul logistics, machinery sourcing",
+  canonical: `${BASE_URL}/industries/heavyMachinery/`,
+  ogImage:   OG,
+};
+
 /* ════════════════════════════════════════════
    SERVICE PAGES
    (add or rename to match your actual services)
