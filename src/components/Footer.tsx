@@ -29,7 +29,7 @@ export default function Footer() {
   ];
 
   const services = [
-    { label: 'Cold Chain', to: '/industries/cold_chain/' },
+    { label: 'Cold Chain', to: '/industries/cold-chain/' },
     { label: 'Warehousing', to: '/services/warehousing/' },
     { label: 'Import - Export', to: '/services/impo-expo/' },
     { label: 'FMCG Distribution', to: '/services/fmcg/' },
@@ -45,7 +45,7 @@ export default function Footer() {
     { label: 'Plywood', to: '/industries/plywood'},
     { label: 'E-Commerce', to:'/industries/e-commerce/'},
     { label: 'Food & Beverage', to:'/industries/food-beverages/'},
-    { label: 'Heavy Machinery', to: '/industries/heavyMachinery'},
+    { label: 'Heavy Machinery', to: '/industries/heavy-machinery/'},
     { label: 'Retail and Wholesale', to:'/industries/retail/'},
     { label: 'Agri-Commodities & Palm Oil', to:'/industries/agriculture/'},
 
@@ -54,7 +54,7 @@ export default function Footer() {
 
   const company = [
     { label: 'About Us', to: '/about-us/' },
-    { label: 'Tools', to:'/tools/chargeable_weight_calculator/'},
+    { label: 'Tools', to:'/tools/chargeable-weight-calculator/'},
     { label: 'Resources', to:'/shipping-glossary/'},
     { label: 'Careers', to: '/careers/' },
     { label: 'Be Our Partner', to: '/be-our-partner/' },

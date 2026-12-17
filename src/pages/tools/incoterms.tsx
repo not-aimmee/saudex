@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { incoterms } from "../data";
 import { breadcrumbs, faqPage, graph, organization, webPage } from "../data/schema";
 import { SITE } from "../data/site";
-import { useSeo } from "../data/useSeo";
+import { useSeo } from "../data/use-seo";
 import { Card, FaqList, Hero, Section, SectionHead, TableWrap} from "../components/ui";
 import type { IncotermRule } from "../data";
 

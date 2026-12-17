@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { TEXT } from '../constants';
 import { SEO } from './SEO';
-import { homeMeta } from '../pages/data/seoMeta';
+import { homeMeta } from '../pages/data/seo-meta';
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);

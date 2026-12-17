@@ -281,7 +281,7 @@ useEffect(() => {
                     {TEXT.industriesDropdown.ecommerce}
                   </Link>
                    <Link
-                    to="/industries/heavyMachinery/"
+                    to="/industries/heavy-machinery/"
                     onClick={() => setNavbarIndustriesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -333,7 +333,7 @@ useEffect(() => {
                   className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
                 >
                   <Link
-                    to="/tools/airport_codes/"
+                    to="/tools/airport-codes/"
                     onClick={() => setNavbarToolsOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -355,14 +355,14 @@ useEffect(() => {
                     Freight Rate Search
                   </Link>
                   <Link
-                    to="/tools/container_load_calculator/"
+                    to="/tools/container-load-calculator/"
                     onClick={() => setNavbarToolsOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     Container Load Calculator
                   </Link>
                   <Link
-                    to="/tools/chargeable_weight_calculator/"
+                    to="/tools/chargeable-weight-calculator/"
                     onClick={() => setNavbarToolsOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -397,7 +397,7 @@ useEffect(() => {
                   </Link>
     
                   <Link
-                    to="/resources/hts_code_finder/"
+                    to="/resources/hts-code-finder/"
                     onClick={() => setNavbarResourcesOpen(false) }
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
@@ -469,7 +469,7 @@ className={`p-2 ${navText} transition-colors`}            >
        Shipping Glossary
     </Link>
      
-    <Link to="/resources/hts_code_finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/resources/hts-code-finder/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
        HTS Code Finder
     </Link>
     <Link to="/commodity/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
@@ -502,10 +502,10 @@ className={`p-2 ${navText} transition-colors`}            >
     <Link to="/services/warehousing/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.contractWarehousing}
     </Link>
-    <Link to="/services/supply_chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/services/supply-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.scc}
     </Link>
-     <Link to="/industries/cold_chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+     <Link to="/industries/cold-chain/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.coldchain}
     </Link>
 
@@ -534,19 +534,19 @@ className={`p-2 ${navText} transition-colors`}            >
      <Link to="/industries/horeca/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.horeca}
     </Link>
-    <Link to="/industries/fmcg_industry/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/industries/fmcg-industry/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.fmcg}
     </Link>
     <Link to="/industries/plywood/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       Plywood
     </Link>
-    <Link to="/industries/e_commerce/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/industries/e-commerce/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.ecommerce}
     </Link>
-    <Link to="/industries/heavyMachinery/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/industries/heavy-machinery/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       Heavy Machinery
     </Link>
-     <Link to="/industries/food_beverages/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+     <Link to="/industries/food-beverages/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.industriesDropdown.foodnbeverages}
     </Link>
    <Link to="/industries/retail/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
@@ -574,21 +574,21 @@ className={`p-2 ${navText} transition-colors`}            >
 {drawerToolsOpen && (
   <div className="ml-4 flex flex-col space-y-2">
     <Link
-      to="/tools/airport_codes/"
+      to="/tools/airport-codes/"
       onClick={() => setIsMenuOpen(false)}
       className="text-[#FFFFFF] font-generalsans text-left"
     >
       Airport Codes (IATA/TCAO)
     </Link>
     <Link
-      to="/tools/chargeable_weight_calculator/"
+      to="/tools/chargeable-weight-calculator/"
       onClick={() => setIsMenuOpen(false)}
       className="text-[#FFFFFF] font-generalsans text-left"
     >
       Chargeable Weight Calculator &amp; CBM
     </Link>
     <Link
-      to="/tools/container_load_calculator/"
+      to="/tools/container-load-calculator/"
       onClick={() => setIsMenuOpen(false)}
       className="text-[#FFFFFF] font-generalsans text-left"
     >

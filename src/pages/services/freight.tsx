@@ -1,6 +1,6 @@
-import { ServicePage, type ServicePageData } from "./ServicePage"
+import { ServicePage, type ServicePageData } from "./service-template"
 import { SEO } from "../../components/SEO";
-import { freightForwardingMeta } from "../data/seoMeta"
+import { freightForwardingMeta } from "../data/seo-meta"
 
 const globalFreight: ServicePageData = {
   heroTag: "Freight Forwarding",

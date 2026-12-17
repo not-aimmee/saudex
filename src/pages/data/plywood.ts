@@ -1,4 +1,4 @@
-import type { IndustryPageData } from "../IndustryPage";
+import type { IndustryPageData } from "../industry-page";
 
 export const plywoodData: IndustryPageData = {
   industry: "Plywood & Engineered Wood",

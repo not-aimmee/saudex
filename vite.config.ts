@@ -1,66 +1,7 @@
 import { defineConfig } from "vite";
-import { writeFileSync, existsSync } from "fs";
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-
-const routes = [
-  "/",
-  "/industries/",
-  "/services/",
-  "/contact/",
-  "/partner-contact/",
-  "/industries/cold-chain/",
-  "/industries/e-commerce/",
-  "/industries/fmcg-industry/",
-  "/industries/food-beverages/",
-  "/industries/horeca/",
-  "/industries/retail/",
-  "/industries/agriculture/",
-  "/services/customs/",
-  "/services/distribution/",
-  "/services/fmcg/",
-  "/services/freight/",
-  "/services/impo-expo/",
-  "/services/supply-chain/",
-  "/services/warehousing/",
-  "/about-us/",
-  "/team/",
-  "/case-studies/",
-  "/commodity/",
-  "/shipping-glossary/",
-  "/hts-code-finder/",
-  "/resources/hts_code_finder/",
-  "/tools/container_load_calculator/",
-  "/tools/incoterms/",
-  "/tools/rate-search/",
-  "/careers/",
-  "/be-our-partner/",
-  "/privacy-policy/",
-  "/terms-of-service/",
-];
-
-const trailingSlashSitemap = {
-  name: "trailing-slash-sitemap",
-  apply: "build" as const,
-  closeBundle() {
-    const distDir = path.resolve(__dirname, "dist");
-    if (!existsSync(distDir)) return; // build failed earlier, don't hide the real error
-
-    const urls = [...new Set(routes)].map(
-      (route) => `    <url><loc>https://saudexglobal.com${route}</loc></url>`,
-    );
-    const sitemapXml = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...urls,
-      '</urlset>',
-      '',
-    ].join('\n');
-
-    writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml);
-  },
-};
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -69,7 +10,6 @@ export default defineConfig({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
-    trailingSlashSitemap,
   ],
   base:'/',
   resolve: {

@@ -24,4 +24,6 @@ add back at line 75 in app.tsx :
               </DeferredSection>     
               
               const ProductSection = lazy(() => import("./components/products"));
-add more services in the landing page
+
+
+

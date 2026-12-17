@@ -1,4 +1,4 @@
-import type { IndustryPageData } from "../IndustryPage";
+import type { IndustryPageData } from "../industry-page";
 
 export const agriCommoditiesData: IndustryPageData = {
   industry: "Agri-Commodities & Palm Oil",

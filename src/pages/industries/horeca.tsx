@@ -1,8 +1,8 @@
-import { IndustryPage } from "../IndustryPage";
-import { horecaData } from "../data/horecaData";
+import { IndustryPage } from "../industry-page";
+import { horecaData } from "../data/horeca-data";
 import { SEO } from "../../components/SEO";
 
-import { horecaMeta } from "../data/seoMeta";
+import { horecaMeta } from "../data/seo-meta";
 
 const horecaSchema = {
   "@context": "https://schema.org",

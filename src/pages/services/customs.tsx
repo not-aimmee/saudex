@@ -1,6 +1,6 @@
-import { ServicePage, type ServicePageData } from "./ServicePage"
+import { ServicePage, type ServicePageData } from "./service-template"
 import { SEO } from "../../components/SEO";
-import { customsLogisticsMeta } from "../data/seoMeta"
+import { customsLogisticsMeta } from "../data/seo-meta"
 const globalFreight: ServicePageData = {
   heroTag: "Custom Clearance",
   heading: " Nothing waits at the border.",

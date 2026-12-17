@@ -32,3 +32,17 @@
 /industries/fmcg_industry/  /industries/fmcg-industry/   301
 /industries/food_beverages  /industries/food-beverages/  301
 /industries/food_beverages/ /industries/food-beverages/  301
+/industries/heavyMachinery /industries/heavy-machinery/ 301
+/industries/heavyMachinery/ /industries/heavy-machinery/ 301
+/tools/airport_codes /tools/airport-codes/ 301
+/tools/airport_codes/ /tools/airport-codes/ 301
+/tools/chargeable_weight_calculator /tools/chargeable-weight-calculator/ 301
+/tools/chargeable_weight_calculator/ /tools/chargeable-weight-calculator/ 301
+/tools/container_load_calculator /tools/container-load-calculator/ 301
+/tools/container_load_calculator/ /tools/container-load-calculator/ 301
+/resources/hts_code_finder /resources/hts-code-finder/ 301
+/resources/hts_code_finder/ /resources/hts-code-finder/ 301
+/tools/rate_search /tools/rate-search/ 301
+/tools/rate_search/ /tools/rate-search/ 301
+/nfcCard /nfc-card/ 301
+/nfcCard/ /nfc-card/ 301

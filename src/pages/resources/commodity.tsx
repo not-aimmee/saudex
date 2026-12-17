@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { SEO } from "../../components/SEO";
+import { SITE } from "../data/site";
 
 /* ------------------------------------------------------------------ */
 /* Palette                                                             */
@@ -161,10 +163,6 @@ const css = `
 export default function CommodityGuidesPage() {
   const [q, setQ] = useState("");
 
-  useEffect(() => {
-    document.title = "Commodity Shipping Guides by Cargo Type | Saudex Global";
-  }, []);
-
   const groups = useMemo(() => {
     const tokens = norm(q).split(/\s+/).filter(Boolean);
     if (!tokens.length) return GROUPS;
@@ -178,8 +176,41 @@ export default function CommodityGuidesPage() {
   }, [q]);
 
   const shown = groups.reduce((n, g) => n + g.guides.length, 0);
+  const title = "Commodity Shipping Guides by Cargo Type | Saudex Global";
+  const description =
+    "Browse practical shipping guides by cargo type, covering packing, loading, documents, cross-border checks, handling risks and HS classification starting points.";
+  const canonical = `${SITE}/commodity/`;
+  const schemaMarkup = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description,
+      },
+      {
+        "@type": "ItemList",
+        itemListElement: GROUPS.flatMap((group) => group.guides).map((guide, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: guide.title,
+            url: `${SITE}/commodity/${guide.slug}/`,
+          })),
+      },
+    ],
+  };
 
   return (
+    <>
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      breadcrumbName="Commodity Shipping Guides"
+      schemaMarkup={schemaMarkup}
+    />
     <main className="cm-root" id="main-content">
       <style>{css}</style>
 
@@ -233,5 +264,6 @@ export default function CommodityGuidesPage() {
 
       </div>
     </main>
+    </>
   );
 }

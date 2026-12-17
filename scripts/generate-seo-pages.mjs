@@ -7,7 +7,7 @@ const baseUrl = "https://saudexglobal.com";
 
 const pages = [
   {
-    route: "/resources/hts_code_finder/",
+    route: "/resources/hts-code-finder/",
     title: "Global HS Code Guide: Explore Product Classifications | Saudex Global",
     description:
       "Explore the international Harmonized System by product description or chapter. Learn how six-digit HS codes relate to national tariff schedules and find official tariff resources.",
@@ -20,7 +20,7 @@ const pages = [
     ],
   },
   {
-    route: "/tools/container_load_calculator/",
+    route: "/tools/container-load-calculator/",
     title: "Container Load Calculator: Cartons and Pallets in 20ft-45ft Units | Saudex Global",
     description:
       "Calculate carton and pallet capacity for 20ft, 40ft, high-cube and 45ft containers by dimensions, weight and pallet footprint.",
@@ -164,8 +164,8 @@ function renderPage(page) {
   html = replaceRequired(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`, "title");
   html = replaceRequired(
     html,
-    /<meta name="description" content="[^"]*"\s*\/>/,
-    `<meta name="description" content="${description}" />`,
+    /<meta name="description" content="[^"]*"(?: data-rh="true")?\s*\/>/,
+    `<meta name="description" content="${description}" data-rh="true" />`,
     "meta description",
   );
   html = replaceRequired(
@@ -176,32 +176,32 @@ function renderPage(page) {
   );
   html = replaceRequired(
     html,
-    /<meta property="og:title" content="[^"]*">/,
-    `<meta property="og:title" content="${title}">`,
+    /<meta property="og:title" content="[^"]*"(?: data-rh="true")?>/,
+    `<meta property="og:title" content="${title}" data-rh="true">`,
     "Open Graph title",
   );
   html = replaceRequired(
     html,
-    /<meta property="og:description" content="[^"]*">/,
-    `<meta property="og:description" content="${description}">`,
+    /<meta property="og:description" content="[^"]*"(?: data-rh="true")?>/,
+    `<meta property="og:description" content="${description}" data-rh="true">`,
     "Open Graph description",
   );
   html = replaceRequired(
     html,
-    /<meta property="og:url" content="[^"]*">/,
-    `<meta property="og:url" content="${canonical}">`,
+    /<meta property="og:url" content="[^"]*"(?: data-rh="true")?>/,
+    `<meta property="og:url" content="${canonical}" data-rh="true">`,
     "Open Graph URL",
   );
   html = replaceRequired(
     html,
-    /<meta name="twitter:title" content="[^"]*">/,
-    `<meta name="twitter:title" content="${title}">`,
+    /<meta name="twitter:title" content="[^"]*"(?: data-rh="true")?>/,
+    `<meta name="twitter:title" content="${title}" data-rh="true">`,
     "Twitter title",
   );
   html = replaceRequired(
     html,
-    /<meta name="twitter:description" content="[^"]*">/,
-    `<meta name="twitter:description" content="${description}">`,
+    /<meta name="twitter:description" content="[^"]*"(?: data-rh="true")?>/,
+    `<meta name="twitter:description" content="${description}" data-rh="true">`,
     "Twitter description",
   );
   html = replaceRequired(
@@ -210,15 +210,127 @@ function renderPage(page) {
     `<div id="root">${renderFallback(page)}</div>`,
     "React root",
   );
+  const structuredData = page.route === "/" ? undefined : {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${canonical}#webpage`,
+        url: canonical,
+        name: page.title,
+        description: page.description,
+        breadcrumb: { "@id": `${canonical}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical}#breadcrumb`,
+        itemListElement: breadcrumbItems(page.route, page.heading, canonical),
+      },
+    ],
+  };
+  if (structuredData) {
+    const schemaScript = `<script type="application/ld+json" data-rh="true">${JSON.stringify(structuredData).replaceAll("<", "\\u003c")}</script>`;
+    html = html.replace("</head>", `${schemaScript}\n</head>`);
+  }
 
   return html;
+}
+
+function breadcrumbItems(route, heading, canonical) {
+  const items = [{ name: "Home", item: `${baseUrl}/` }];
+  const segments = route.split("/").filter(Boolean);
+  if (segments.length > 1) {
+    const section = segments[0];
+    const parentRoutes = {
+      industries: "/industries/",
+      services: "/services/",
+      glossary: "/shipping-glossary/",
+      commodity: "/commodity/",
+    };
+    const parentRoute = parentRoutes[section];
+    if (parentRoute) {
+      const parentNames = {
+        industries: "Industries",
+        services: "Services",
+        glossary: "Freight Glossary",
+        commodity: "Commodity Guides",
+      };
+      items.push({ name: parentNames[section], item: `${baseUrl}${parentRoute}` });
+    }
+  }
+  items.push({ name: heading, item: canonical.split(/[?#]/, 1)[0] });
+  return items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    item: item.item,
+  }));
+}
+
+function titleFromRoute(route) {
+  const slug = route.split("/").filter(Boolean).pop() ?? "";
+  const acronyms = new Set([
+    "aci", "ahtn", "awb", "baf", "cbm", "cfs", "cif", "dap", "ddp", "eu",
+    "fca", "fcl", "fob", "gst", "hs", "iata", "icao", "icc", "lcl", "ltl",
+    "teu", "us", "vat",
+  ]);
+  return slug
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((word) => acronyms.has(word) ? word.toUpperCase() : `${word[0].toUpperCase()}${word.slice(1)}`)
+    .join(" ");
+}
+
+function generatedPage(route) {
+  const titleCase = titleFromRoute(route);
+  if (route.startsWith("/glossary/")) {
+    const term = titleCase || "Freight term";
+    return {
+      route,
+      title: `${term}: Meaning, How It Works & Example | Saudex Global`,
+      description: `Learn what ${term} means in freight, customs and international trade, when it applies, and how it can affect a shipment.`,
+      heading: term,
+      subheading: "Freight glossary definition",
+      paragraphs: [
+        `${term} is a term used in freight, customs or international trade. This page explains its role in a shipment and the practical details to check.`,
+        "Use the freight glossary to find related shipping terms and understand the documents, responsibilities and costs involved.",
+      ],
+    };
+  }
+  if (route.startsWith("/commodity/") && route !== "/commodity/") {
+    const cargo = titleCase || "Cargo";
+    return {
+      route,
+      title: `${cargo}: Shipping Guide | Saudex Global`,
+      description: `Plan ${cargo.toLowerCase()} freight with practical guidance on packing, transport, documentation, handling risks and cross-border checks.`,
+      heading: `Shipping ${cargo.toLowerCase()}`,
+      subheading: `${cargo} cargo guide`,
+      paragraphs: [
+        `Plan ${cargo.toLowerCase()} shipments around the cargo's packing, handling, transport and destination requirements.`,
+        "Review the shipment dimensions, weight, handling needs and destination rules with your carrier or customs broker before booking.",
+      ],
+    };
+  }
+  const pageName = titleCase || "Saudex Global";
+  return {
+    route,
+    title: `${pageName} | Saudex Global`,
+    description: `Explore Saudex Global information about ${pageName.toLowerCase()}, freight and international logistics.`,
+    heading: pageName,
+    subheading: "Freight and logistics information",
+    paragraphs: [
+      `Explore information about ${pageName.toLowerCase()} and the freight, trade or logistics services related to your shipment.`,
+      "Contact Saudex Global for details about available services and shipment requirements.",
+    ],
+  };
 }
 
 const canonicalOnlyRoutes = [
   "/partner-contact/","/careers/","/be-our-partner/","/privacy-policy/","/terms-of-service/",
   "/team/","/case-studies/",
   "/commodity/",
-  "/resources/hts_code_finder/","/tools/container_load_calculator/",
+  "/industries/plywood/","/industries/heavy-machinery/",
+  "/resources/hts-code-finder/","/tools/container-load-calculator/",
   "/hts-code-finder/","/tools/incoterms/","/tools/rate-search/",
   "/shipping-glossary/",
   "/industries/cold-chain/","/industries/e-commerce/","/industries/fmcg-industry/",
@@ -227,18 +339,71 @@ const canonicalOnlyRoutes = [
   "/services/impo-expo/","/services/supply-chain/","/services/warehousing/",
 ];
 
-for (const route of canonicalOnlyRoutes) {
-  const canonical = `${baseUrl}${route}`;
-  let html = template.replace(/<link rel="preload" as="image" href="\/images\/indus-hero\.webp"[^>]*>\s*/, "");
-  html = replaceRequired(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonical}" />`, "canonical link");
-  html = replaceRequired(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${canonical}">`, "Open Graph URL");
-  const outputPath = join(outputDirectory, route.slice(1), "index.html");
-  mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, html);
-}
+const sitemap = readFileSync(join(outputDirectory, "sitemap.xml"), "utf8");
+const sitemapRoutes = [...sitemap.matchAll(/<loc>https:\/\/saudexglobal\.com([^<]*)<\/loc>/g)]
+  .map((match) => match[1]);
+const pagesByRoute = new Map(pages.map((page) => [page.route, page]));
+const additionalRoutes = [
+  "/tools/airport-codes/",
+  "/tools/chargeable-weight-calculator/",
+];
+const toolPages = [
+  {
+    route: "/shipping-glossary/",
+    title: "Freight and Logistics Glossary | Saudex Global",
+    description: "Search clear explanations of shipping, customs, freight and international trade terms found on freight quotes, invoices and import documents.",
+    heading: "Freight and Logistics Glossary",
+    subheading: "Search shipping, customs and trade terms",
+    paragraphs: [
+      "Find clear explanations of shipping, customs and international trade terms used on freight quotes, invoices and import documents.",
+      "Search for a term or browse the glossary alphabetically to understand how it applies to your shipment.",
+    ],
+  },
+  {
+    route: "/commodity/",
+    title: "Commodity Shipping Guides by Cargo Type | Saudex Global",
+    description: "Browse practical shipping guides by cargo type, covering packing, loading, documents, cross-border checks, handling risks and HS classification starting points.",
+    heading: "Commodity shipping guides",
+    subheading: "Practical preparation notes for different types of freight",
+    paragraphs: [
+      "Browse practical shipping guides for food, retail stock, machinery and specialist cargo moving worldwide.",
+      "Guides cover packing, loading, documents, cross-border checks, handling risks and HS classification starting points.",
+    ],
+  },
+  {
+    route: "/tools/airport-codes/",
+    title: "Airport Code Finder for ASEAN & Global Air Freight | Saudex Global",
+    description: "Find IATA and ICAO airport identifiers for air-freight bookings across Southeast Asia and worldwide. Search airport names, cities, countries or codes.",
+    heading: "Airport Code Finder",
+    subheading: "Find IATA and ICAO identifiers for air freight",
+    paragraphs: [
+      "Search airport names, cities, countries, IATA codes and ICAO identifiers used in air-freight bookings.",
+      "Confirm the current airport code and cargo terminal with your airline or forwarder before preparing shipping documents.",
+    ],
+  },
+  {
+    route: "/tools/chargeable-weight-calculator/",
+    title: "CBM & Chargeable Weight Calculator for Air and LCL Freight | Saudex Global",
+    description: "Calculate shipment volume, air volumetric and chargeable weight, and LCL revenue tons using metric or imperial carton dimensions.",
+    heading: "CBM and Chargeable Weight Calculator",
+    subheading: "Plan air and LCL freight weight",
+    paragraphs: [
+      "Calculate carton volume, air volumetric weight, chargeable weight and LCL revenue tons using metric or imperial measurements.",
+      "Carrier rules and rounding vary, so confirm the applicable divisor and billing method before booking.",
+    ],
+  },
+];
+for (const page of toolPages) pagesByRoute.set(page.route, page);
 
-for (const page of pages) {
-  const outputPath = join(outputDirectory, page.route.slice(1), "index.html");
+const routes = new Set([
+  ...canonicalOnlyRoutes,
+  ...sitemapRoutes,
+  ...additionalRoutes,
+  ...pagesByRoute.keys(),
+]);
+for (const route of routes) {
+  const page = pagesByRoute.get(route) ?? generatedPage(route);
+  const outputPath = join(outputDirectory, route.slice(1), "index.html");
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, renderPage(page));
 }

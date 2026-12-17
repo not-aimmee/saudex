@@ -3,7 +3,7 @@ import emailjs from "@emailjs/browser";
 import { CalendarDays, Check, Clock3, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useWebMCP } from "usewebmcp";
 import { SEO } from "./SEO";
-import { beOurPartnerMeta } from "../pages/data/seoMeta";
+import { beOurPartnerMeta } from "../pages/data/seo-meta";
 const C = {
   almostBlack:    "#02090f",
   inkBlack:       "#031926",

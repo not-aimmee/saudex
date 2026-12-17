@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SEO } from "../components/SEO";
-import { careersMeta } from "./data/seoMeta";
+import { careersMeta } from "./data/seo-meta";
 
 /* ─────────────────────────────────────────────
    COLOR PALETTE — light theme with provided tokens

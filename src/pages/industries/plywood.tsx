@@ -1,7 +1,7 @@
-import { IndustryPage } from "../IndustryPage";
+import { IndustryPage } from "../industry-page";
 import { plywoodData } from "../data/plywood";
 import { SEO } from "../../components/SEO"
-import { plywoodMeta } from "../data/seoMeta";
+import { plywoodMeta } from "../data/seo-meta";
 
 const plywoodSchema = {
   "@context": "https://schema.org",

@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { useRef, useEffect, useState } from 'react'
 import { gsap } from 'gsap'
 import { SEO } from './SEO';
-import { industriesMeta } from '../pages/data/seoMeta';
+import { industriesMeta } from '../pages/data/seo-meta';
 
 /* ─── FlowingMenu (exact ReactBits implementation) ───────────── */
 
@@ -261,7 +261,7 @@ const demoItems: MenuItem[] = [
   { link: '/industries/horeca/', text: 'HoReCa', image: '/images/marquee/horeca-marquee.webp' },
   { link: '/industries/plywood/', text: 'Plywood', image: '/images/marquee/plywood-marquee.webp' },
   { link: '/industries/e-commerce/', text: 'E-Commerce', image: '/images/marquee/s33-marquee.webp' },
-  { link: '/industries/heavyMachinery/', text: 'Heavy Machinery', image: '/images/marquee/heavy-marquee.webp' },
+  { link: '/industries/heavy-machinery/', text: 'Heavy Machinery', image: '/images/marquee/heavy-marquee.webp' },
   { link: '/industries/food-beverages/', text: 'Food & Beverages', image:'/images/marquee/i1-marquee.webp'},
     { link: '/industries/agriculture/', text: 'Agri-Commodities', image: '/images/marquee/i37-marquee.webp' },
   { link: '/industries/retail/', text: 'Retail & Wholesale ', image: '/images/marquee/retail-marquee.webp' },

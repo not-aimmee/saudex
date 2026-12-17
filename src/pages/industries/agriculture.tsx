@@ -1,7 +1,7 @@
-import { IndustryPage } from "../IndustryPage";
+import { IndustryPage } from "../industry-page";
 import { agriCommoditiesData } from "../data/agriculture";
 import { SEO } from "../../components/SEO"
-import { agriCommoditiesMeta } from "../data/seoMeta";
+import { agriCommoditiesMeta } from "../data/seo-meta";
 
 const agricultureSchema = {
   "@context": "https://schema.org",

@@ -22,8 +22,8 @@ const legacyRedirects = {
   '/services/Supply_chain/': '/services/supply-chain/',
   '/services/supply_chain': '/services/supply-chain/',
   '/services/supply_chain/': '/services/supply-chain/',
-  '/services/import_export': '/services/import-export/',
-  '/services/import_export/': '/services/import-export/',
+  '/services/import_export': '/services/impo-expo/',
+  '/services/import_export/': '/services/impo-expo/',
   '/industries/cold_chain': '/industries/cold-chain/',
   '/industries/cold_chain/': '/industries/cold-chain/',
   '/industries/e_commerce': '/industries/e-commerce/',
@@ -31,7 +31,21 @@ const legacyRedirects = {
   '/industries/fmcg_industry': '/industries/fmcg-industry/',
   '/industries/fmcg_industry/': '/industries/fmcg-industry/',
   '/industries/food_beverages': '/industries/food-beverages/',
-  '/industries/food_beverages/': '/industries/food-beverages/'
+  '/industries/food_beverages/': '/industries/food-beverages/',
+  '/industries/heavyMachinery': '/industries/heavy-machinery/',
+  '/industries/heavyMachinery/': '/industries/heavy-machinery/',
+  '/tools/airport_codes': '/tools/airport-codes/',
+  '/tools/airport_codes/': '/tools/airport-codes/',
+  '/tools/chargeable_weight_calculator': '/tools/chargeable-weight-calculator/',
+  '/tools/chargeable_weight_calculator/': '/tools/chargeable-weight-calculator/',
+  '/tools/container_load_calculator': '/tools/container-load-calculator/',
+  '/tools/container_load_calculator/': '/tools/container-load-calculator/',
+  '/resources/hts_code_finder': '/resources/hts-code-finder/',
+  '/resources/hts_code_finder/': '/resources/hts-code-finder/',
+  '/tools/rate_search': '/tools/rate-search/',
+  '/tools/rate_search/': '/tools/rate-search/',
+  '/nfcCard': '/nfc-card/',
+  '/nfcCard/': '/nfc-card/'
 };
 
 const html = fs.readFileSync(sourceFile, 'utf8');

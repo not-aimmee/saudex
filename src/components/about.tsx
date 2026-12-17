@@ -198,7 +198,7 @@ export default function AboutIntro() {
             className="flex flex-wrap items-center gap-x-8 gap-y-4"
           >
             <Link
-              to="/aboutUs/"
+              to="/about-us/"
               className="font-generalsans text-md font-medium text-[#d9edf0] underline decoration-[#d9edf0]/30 underline-offset-4 transition-colors duration-300 hover:decoration-[#d9edf0]"
             >
               Learn more about us<span className="sr-only"> Saudex Global</span>

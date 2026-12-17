@@ -1,6 +1,7 @@
 // src/components/SEO.tsx
 import { Helmet } from "react-helmet-async";
 import { useLayoutEffect } from "react";
+import { withBreadcrumbs, type JsonLd } from "../pages/data/schema";
 
 interface SEOProps {
   title?: string;
@@ -10,7 +11,8 @@ interface SEOProps {
   ogImage?: string;             // absolute URL to OG image
   ogType?: "website" | "article";
   noIndex?: boolean;           // set true on drafts / internal pages
-  schemaMarkup?: object | object[];
+  schemaMarkup?: JsonLd;
+  breadcrumbName?: string;
 }
 
 const SITE_NAME = "Saudex Global";           // ← change this
@@ -26,6 +28,7 @@ export function SEO({
   ogType = "website",
   noIndex = false,
   schemaMarkup ,
+  breadcrumbName,
 }: SEOProps) {
   const normalizePath = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
   const isCurrentPage =
@@ -33,6 +36,9 @@ export function SEO({
     typeof window === "undefined" ||
     normalizePath(new URL(canonical, window.location.origin).pathname) ===
       normalizePath(window.location.pathname);
+  const structuredData = noIndex
+    ? undefined
+    : withBreadcrumbs(schemaMarkup, canonical, title, breadcrumbName);
 
   useLayoutEffect(() => {
     if (!canonical || !isCurrentPage) return;
@@ -72,9 +78,9 @@ export function SEO({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image"       content={ogImage} />
       {/*schema markup */}
-      {schemaMarkup && (
+      {structuredData && (
         <script type="application/ld+json">
-          {JSON.stringify(schemaMarkup)}
+          {JSON.stringify(structuredData)}
         </script>
       )}
     </Helmet>

@@ -1,8 +1,8 @@
-import { IndustryPage } from "../IndustryPage";
-import { retailWholesaleData } from "../data/retailWholesaleData";
+import { IndustryPage } from "../industry-page";
+import { retailWholesaleData } from "../data/retail-wholesale-data";
 import { SEO } from "../../components/SEO";
 
-import { retailWholesaleMeta } from "../data/seoMeta";
+import { retailWholesaleMeta } from "../data/seo-meta";
 
 const retailWholesaleSchema = {
   "@context": "https://schema.org",
