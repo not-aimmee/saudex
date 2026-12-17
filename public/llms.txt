@@ -1,43 +1,73 @@
 # Saudex Global
 
-> Saudex Global is a Singapore-registered logistics, import/export and freight forwarding company serving businesses across Asia and the Middle East, with a focus on the Singapore–GCC–APAC trade corridor.
+> Saudex Global is a Singapore-based logistics and freight-forwarding company helping businesses move cargo by air, sea, and land, with related customs, import-export, warehousing, distribution, and supply-chain services.
 
-Key facts:
+## About and contact
 
-- Based in Singapore; main lanes: All over the world
-- Modes: sea, air and land freight
-- Typical cargo: food & beverage, FMCG, agricultural commodities (incl. palm oil), retail and e-commerce goods
-- To get a quote, use the Contact page or email sales
+- [About Saudex Global](https://saudexglobal.com/about-us/): Company background and logistics services.
+- [Contact and request a quote](https://saudexglobal.com/contact/): Contact the sales team about a shipment or service.
+- [Partnership enquiries](https://saudexglobal.com/partner-contact/): Contact Saudex Global about partnership opportunities.
+- Email: [sales@saudexglobal.com](mailto:sales@saudexglobal.com)
+- Singapore phone: +65 8535 1308
+- Malaysia phone: +60 11511 68040
+- Office: 10 Anson Rd, #33-03 International Plaza, Singapore 079903
+- Customer service hours: Monday-Friday, 9:00 AM-5:00 PM
 
 ## Services
 
-- [Import & Export](https://saudexglobal.com/services/impo-expo/): Supplier sourcing and coordination for [products/markets]
-- [Freight Forwarding](https://saudexglobal.com/services/freight/): Sea, air and land freight on [key lanes]; [FCL/LCL, etc.]
-- [Customs Clearance](https://saudexglobal.com/services/customs/): Documentation and compliance for [Singapore/GCC] clearance
-- [Warehousing](https://saudexglobal.com/services/warehousing/): Storage and inventory management at [location(s)]
-- [Distribution](https://saudexglobal.com/services/distribution/): Last-mile and regional delivery in [regions]
-- [FMCG Distribution](https://saudexglobal.com/services/fmcg/): Distribution specifically for consumer goods brands, [how it differs]
-- [Supply Chain](https://saudexglobal.com/services/Supply_chain/): Consulting and end-to-end planning
+- [Freight forwarding](https://saudexglobal.com/services/freight/): Air, sea, and land freight.
+- [Import and export](https://saudexglobal.com/services/impo-expo/): Import-export coordination.
+- [Customs clearance](https://saudexglobal.com/services/customs/): Customs documentation and compliance support.
+- [Warehousing](https://saudexglobal.com/services/warehousing/): Warehousing and inventory support.
+- [Distribution](https://saudexglobal.com/services/distribution/): Distribution and transportation.
+- [FMCG distribution](https://saudexglobal.com/services/fmcg/): Distribution services for consumer goods.
+- [Supply chain](https://saudexglobal.com/services/supply-chain/): Supply-chain coordination.
+- [All services](https://saudexglobal.com/services/): Service overview.
 
 ## Industries
 
-- [Food & Beverage](https://saudexglobal.com/industries/food_beverages/): [temperature control, halal, etc.]
-- [Agriculture](https://saudexglobal.com/industries/agriculture/): Commodities including palm oil
-- [HoReCa](https://saudexglobal.com/industries/horeca/): Supply to hotels, restaurants and catering
-- [FMCG](https://saudexglobal.com/industries/fmcg_industry/): Consumer goods logistics
-- [Retail](https://saudexglobal.com/industries/retail/): Retail and wholesale support
-- [E-Commerce](https://saudexglobal.com/industries/e_commerce/): Fulfilment and shipping
+- [Agriculture and agri-commodities](https://saudexglobal.com/industries/agriculture/)
+- [Food and beverages](https://saudexglobal.com/industries/food-beverages/)
+- [Cold chain](https://saudexglobal.com/industries/cold-chain/)
+- [E-commerce](https://saudexglobal.com/industries/e-commerce/)
+- [FMCG](https://saudexglobal.com/industries/fmcg-industry/)
+- [Hospitality, restaurants, and catering (HoReCa)](https://saudexglobal.com/industries/horeca/)
+- [Retail and wholesale](https://saudexglobal.com/industries/retail/)
+- [Heavy machinery](https://saudexglobal.com/industries/heavy-machinery/)
+- [Plywood](https://saudexglobal.com/industries/plywood/)
+- [All industries](https://saudexglobal.com/industries/)
 
-## Company
+## Resources and tools
 
-- [About Us](https://saudexglobal.com/about-us/): Background and team
-- [Contact](https://saudexglobal.com/Contact/): Request a quote
-- [Sales email](mailto:sales@saudexglobal.com)
-- [Be Our Partner](https://saudexglobal.com/BeOurPartner/): Partnership opportunities
+- [Freight and logistics glossary](https://saudexglobal.com/shipping-glossary/): Search shipping, customs, and trade terms.
+- [Commodity shipping guides](https://saudexglobal.com/commodity/): Cargo-specific preparation and shipping guidance.
+- [HS code finder](https://saudexglobal.com/resources/hts-code-finder/): Browse the international Harmonized System and related tariff resources.
+- [Airport code finder](https://saudexglobal.com/tools/airport-codes/): Search IATA and ICAO airport identifiers.
+- [Chargeable-weight calculator](https://saudexglobal.com/tools/chargeable-weight-calculator/): Estimate shipment volume, air chargeable weight, and LCL revenue tons.
+- [Container load calculator](https://saudexglobal.com/tools/container-load-calculator/): Estimate carton and pallet capacity for common containers.
+- [Incoterms guide](https://saudexglobal.com/tools/incoterms/): Review trade-term responsibilities.
+- [Rate search](https://saudexglobal.com/tools/rate-search/): Search available freight rate information.
 
-## Optional
+## AI agent and WebMCP information
 
+- [AI catalog](https://saudexglobal.com/.well-known/ai-catalog.json): Website pages, capabilities, and representative queries.
+- [Agentic Resource Discovery manifest](https://saudexglobal.com/.well-known/ard.json): Machine-readable website resource descriptions.
+- [WebMCP tool manifest](https://saudexglobal.com/.well-known/webmcp.json): Names, descriptions, and input schemas for the site's browser tools.
+
+The site registers these WebMCP tools on its contact forms:
+
+- `get_saudex_contact_info`: Read-only; returns customer-service hours, email, phone numbers, and office address. No input is required.
+- `submit_contact_enquiry`: Sends an enquiry to the sales team. Required fields are `fullName`, `email`, `service`, and `message`; `phone` is optional. This sends a real enquiry, so only submit it when the user explicitly asks and confirms the details.
+
+WebMCP tools run in a compatible browser context; they are not public HTTP API endpoints. Do not claim live shipment tracking or quote availability from these tools.
+
+## Crawl and URL references
+
+- [XML sitemap](https://saudexglobal.com/sitemap.xml): Canonical URLs for the site's public pages.
+- [Robots.txt](https://saudexglobal.com/robots.txt): Crawler guidance and sitemap location.
+- [Privacy policy](https://saudexglobal.com/privacy-policy/)
+- [Terms of service](https://saudexglobal.com/terms-of-service/)
 - [Careers](https://saudexglobal.com/careers/)
-- [Privacy Policy](https://saudexglobal.com/privacy_policy/)
-- [Terms of Service](https://saudexglobal.com/terms_of_service/)
 - [LinkedIn](https://www.linkedin.com/company/saudexglobal/)
+
+Information on this site is general guidance, not a binding freight quote, customs ruling, or guarantee of service availability. Confirm current route, carrier, and destination requirements before booking or declaring goods.

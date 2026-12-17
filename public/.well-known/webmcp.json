@@ -2,28 +2,30 @@
   "version": "1.0",
   "tools": [
     {
-      "name": "freight_inquiry",
-      "description": "Handle freight forwarding inquiries",
+      "name": "get_saudex_contact_info",
+      "description": "Get SAUDEX GLOBAL's customer service hours, email, phone numbers, and office address.",
       "inputSchema": {
         "type": "object",
-        "properties": {
-          "origin": { "type": "string" },
-          "destination": { "type": "string" },
-          "weight": { "type": "number" },
-          "dimensions": { "type": "string" }
-        },
-        "required": ["origin", "destination", "weight"]
+        "properties": {}
       }
     },
     {
-      "name": "cargo_tracking",
-      "description": "Track shipment status",
+      "name": "submit_contact_enquiry",
+      "description": "Submit a freight, warehousing, or logistics enquiry to SAUDEX GLOBAL's sales team. Only submit after the user confirms the enquiry details.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "tracking_id": { "type": "string" }
+          "fullName": { "type": "string", "description": "Full name of the person making the enquiry" },
+          "email": { "type": "string", "description": "Contact email address" },
+          "phone": { "type": "string", "description": "Contact phone number (optional)" },
+          "service": {
+            "type": "string",
+            "enum": ["air", "sea", "land", "customs", "warehouse", "distribution", "scc", "cross_border", "other"],
+            "description": "Service the enquiry relates to"
+          },
+          "message": { "type": "string", "description": "Details of the enquiry, such as cargo, route, volume, and timing" }
         },
-        "required": ["tracking_id"]
+        "required": ["fullName", "email", "service", "message"]
       }
     }
   ]
