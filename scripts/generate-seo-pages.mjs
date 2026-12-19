@@ -10,7 +10,7 @@ const pages = [
     route: "/resources/hts-code-finder/",
     title: "Global HS Code Guide: Explore Product Classifications | Saudex Global",
     description:
-      "Explore the international Harmonized System by product description or chapter. Learn how six-digit HS codes relate to national tariff schedules and find official tariff resources.",
+      "Browse the international Harmonized System by product or chapter. Learn how six-digit HS codes relate to national tariff schedules and find official tariff resources.",
     heading: "Global HS Code Guide",
     subheading: "Explore the international Harmonized System",
     paragraphs: [
@@ -385,7 +385,7 @@ const toolPages = [
     route: "/tools/rate-search/",
     title: "Sea Freight Quotes for ASEAN and Worldwide Routes | Saudex Global",
     description:
-      "Request FCL or LCL sea-freight pricing for ASEAN, intra-Asia and worldwide routes. Share your ports, cargo and ready date to receive routing, quote validity and charge details.",
+      "Request FCL or LCL sea-freight quotes across ASEAN, Asia and global routes. Share ports, cargo and ready date for routing, validity and charge details.",
     heading: "Ocean Freight Quote: FCL and LCL",
     subheading: "Request sea-freight pricing for ASEAN and worldwide routes",
     paragraphs: [

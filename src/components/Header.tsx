@@ -252,19 +252,20 @@ useEffect(() => {
                   onMouseLeave={() => setNavbarIndustriesOpen(false)}
                   className="absolute left-0 mt-0 w-64 bg-white rounded-md shadow-lg py-2 border border-gray-100"
                 >
-                  <Link
-                    to="/industries/horeca/"
-                    onClick={() => setNavbarIndustriesOpen(false) }
-                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
-                  >
-                    {TEXT.industriesDropdown.horeca}
-                  </Link>
+                 
                   <Link
                     to="/industries/fmcg-industry/"
                     onClick={() => setNavbarIndustriesOpen(false)}
                     className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
                   >
                     {TEXT.industriesDropdown.fmcg}
+                  </Link>
+                   <Link
+                    to="/industries/horeca/"
+                    onClick={() => setNavbarIndustriesOpen(false) }
+                    className="block w-full text-left px-4 py-2.5 font-generalsans font-regular text-sm text-[#031926] hover:bg-gray-50 hover:text-[#468189] transition-colors"
+                  >
+                    {TEXT.industriesDropdown.horeca}
                   </Link>
                    <Link
                     to="/industries/plywood/"

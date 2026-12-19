@@ -9,7 +9,7 @@ import { Card,  FaqList, Hero, Section, SectionHead, TableWrap, TocBar,  } from 
 const URL = `${SITE}/resources/hts-code-finder/`;
 const TITLE = "Global HS Code Guide: Explore Product Classifications | Saudex Global";
 const DESC =
-  "Explore the international Harmonized System by product description or chapter. Learn how six-digit HS codes relate to national tariff schedules and find official ASEAN and WTO tariff resources.";
+  "Browse the international Harmonized System by product or chapter. Learn how six-digit HS codes relate to national tariff schedules and find official tariff resources.";
 
 const { sections, faqs } = hts;
 

@@ -8,7 +8,7 @@ import { Card,  FaqList, Hero, Section, SectionHead } from "../components/ui";
 const URL = `${SITE}/tools/rate-search/`;
 const TITLE = "Sea Freight Quotes for ASEAN and Worldwide Routes | Saudex Global";
 const DESC =
-  "Request FCL or LCL sea-freight pricing for ASEAN, intra-Asia and worldwide routes. Share your ports, cargo and ready date to receive routing, quote validity and charge details.";
+  "Request FCL or LCL sea-freight quotes across ASEAN, Asia and global routes. Share ports, cargo and ready date for routing, validity and charge details.";
 
 const { lanes, worksheet, faqs } = rate;
 
