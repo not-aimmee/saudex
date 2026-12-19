@@ -382,6 +382,18 @@ const toolPages = [
     ],
   },
   {
+    route: "/tools/rate-search/",
+    title: "Sea Freight Quotes for ASEAN and Worldwide Routes | Saudex Global",
+    description:
+      "Request FCL or LCL sea-freight pricing for ASEAN, intra-Asia and worldwide routes. Share your ports, cargo and ready date to receive routing, quote validity and charge details.",
+    heading: "Ocean Freight Quote: FCL and LCL",
+    subheading: "Request sea-freight pricing for ASEAN and worldwide routes",
+    paragraphs: [
+      "Request FCL or LCL pricing for a shipment within Southeast Asia, across Asia or to a global destination.",
+      "Share your ports, cargo details and ready date to receive routing, quote validity and charge details.",
+    ],
+  },
+  {
     route: "/tools/chargeable-weight-calculator/",
     title: "CBM & Chargeable Weight Calculator for Air and LCL Freight | Saudex Global",
     description: "Calculate shipment volume, air volumetric and chargeable weight, and LCL revenue tons using metric or imperial carton dimensions.",
