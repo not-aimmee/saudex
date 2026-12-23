@@ -327,7 +327,7 @@ function generatedPage(route) {
 
 const canonicalOnlyRoutes = [
   "/partner-contact/","/careers/","/be-our-partner/","/privacy-policy/","/terms-of-service/",
-  "/team/","/case-studies/","/products/",
+  "/team/","/products/",
   "/commodity/",
   "/industries/plywood/","/industries/heavy-machinery/",
   "/resources/hts-code-finder/","/tools/container-load-calculator/",

@@ -127,14 +127,7 @@ export const teamMeta: PageMeta = {
   ogImage: OG,
 };
 
-export const caseStudiesMeta: PageMeta = {
-  title: "Case Studies | SAUDEX GLOBAL",
-  description:
-    "See how Saudex Global has helped clients across FMCG, cold chain, and customs clearance move faster and cut costs across the Singapore–GCC–Asia-Pacific corridor.",
-  keywords: "Saudex Global case studies, logistics results, customs clearance case study",
-  canonical: `${BASE_URL}/case-studies/`,
-  ogImage: OG,
-};
+
 
 export const beOurPartnerMeta: PageMeta = {
   title: "Be Our Partner | SAUDEX GLOBAL",
