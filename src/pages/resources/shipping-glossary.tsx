@@ -680,10 +680,10 @@ function GlossaryIndex({ navigate }: { navigate: (href: string) => void }) {
                 {terms.map((term) => (
                   <li key={term.slug}>
                     <a
-                      href={`/glossary/${term.slug}`}
+                      href={`/glossary/${term.slug}/`}
                       onClick={(event) => {
                         event.preventDefault()
-                        navigate(`/glossary/${term.slug}`)
+                        navigate(`/glossary/${term.slug}/`)
                       }}
                       className="group flex min-h-[70px] items-center justify-between gap-4 rounded-md  bg-[#f2f5fa] px-6 py-4 text-[15px] leading-8 text-[#1f2a37] transition-colors duration-200 hover:bg-[#254D58] hover:text-[#FFFFFF]"
                     >

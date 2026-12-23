@@ -811,7 +811,7 @@ export default function ContainerLoadCalculatorPage() {
             <p>
               For an incomplete container, compare LCL consolidation. It is commonly assessed in revenue tons and may become relevant around
               13 to 15 cubic metres. Calculate the shipment’s CBM and revenue tons with the{" "}
-              <a href="/tools/chargeable-weight-calculator">chargeable weight calculator</a>, then compare FCL and LCL quotations.
+              <a href="/tools/chargeable-weight-calculator/">chargeable weight calculator</a>, then compare FCL and LCL quotations.
             </p>
 
             <h2>Payload, tare and operating weight limits</h2>
@@ -871,7 +871,7 @@ export default function ContainerLoadCalculatorPage() {
             <p>
               Ready to arrange a container? Explore our <a href="/services/">freight services</a> or{" "}
               <a href="/contact/">request a quote</a>. If the cargo is insufficient for FCL, compare LCL revenue-ton pricing using the{" "}
-              <a href="/tools/chargeable-weight-calculator">CBM and chargeable-weight calculator</a>.
+              <a href="/tools/chargeable-weight-calculator/">CBM and chargeable-weight calculator</a>.
             </p>
           </div>
 
@@ -887,7 +887,7 @@ export default function ContainerLoadCalculatorPage() {
           </section>
 
           <div className="cl-more">
-            <a href="/tools/chargeable-weight-calculator">
+            <a href="/tools/chargeable-weight-calculator/">
               <b>CBM &amp; Chargeable Weight Calculator</b>
               <span>Review shipment CBM, air volumetric and DIM weight, LCL revenue tons and the final chargeable-weight basis.</span>
             </a>

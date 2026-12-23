@@ -188,7 +188,7 @@ export default function GlossaryDetail({
     article?.metaDescription ??
     article?.summary ??
     `${term.name} is a freight, customs, or trade term. Browse the glossary for related shipping explanations.`
-  const canonical = `${SITE}/glossary/${term.slug}`
+  const canonical = `${SITE}/glossary/${term.slug}/`
   const pageSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -388,8 +388,8 @@ const related = named.length
             {related.map((relatedTerm) => (
               <a
                 key={relatedTerm.slug}
-                href={`/glossary/${relatedTerm.slug}`}
-                onClick={(event) => goTo(event, `/glossary/${relatedTerm.slug}`)}
+                href={`/glossary/${relatedTerm.slug}/`}
+                onClick={(event) => goTo(event, `/glossary/${relatedTerm.slug}/`)}
                 className="group flex min-h-28 items-center justify-between gap-5 rounded-md border border-[#bbd6d1] bg-white px-6 py-5 text-base font-semibold text-[#031926] transition duration-200 hover:border-[#254D58] hover:bg-[#254D58] hover:text-[#FFFFFF]"
               >
                 <span>{relatedTerm.name}</span>

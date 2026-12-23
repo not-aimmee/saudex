@@ -605,7 +605,7 @@ export default function ChargeableWeightCalculatorPage() {
               <div className="cw-big" style={{ fontSize: 24 }}>Priced per container</div>
               <p>
                 Chargeable weight is not used for FCL pricing. For a fit and payload check, open the{" "}
-                <a className="inl" href="/tools/container-load-calculator">container loading calculator</a>.
+                <a className="inl" href="/tools/container-load-calculator/">container loading calculator</a>.
               </p>
             </div>
           </div>
@@ -688,7 +688,7 @@ export default function ChargeableWeightCalculatorPage() {
             <p>
               A full-container load is normally priced per container rather than per kilogram or CBM. The key checks are available space and
               usable payload. The{" "}
-              <a href="/tools/container-load-calculator">container loading calculator</a> reviews both. Applicable road limits at either end
+              <a href="/tools/container-load-calculator/">container loading calculator</a> reviews both. Applicable road limits at either end
               may also restrict a load before the container&rsquo;s rated payload is reached.
             </p>
 
@@ -734,7 +734,7 @@ export default function ChargeableWeightCalculatorPage() {
 
           {/* -------------------------- related links -------------------------- */}
           <div className="cw-more">
-            <a href="/tools/container-load-calculator">
+            <a href="/tools/container-load-calculator/">
               <b>Container Load Calculator</b>
               <span>Estimate carton or pallet capacity across 20&prime;, 40&prime;, 40&prime; HC and 45&prime; HC containers.</span>
             </a>
