@@ -214,7 +214,7 @@ export default function Products() {
       <SEO
         title="Our Products | Saudex Global"
         description="Explore the Saudex Global product catalogue by category."
-        canonical="https://saudexglobal.com/products"
+        canonical="https://saudexglobal.com/products/"
       />
 
       <main className="min-h-screen bg-white text-[#031926]">

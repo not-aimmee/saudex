@@ -34,7 +34,7 @@ export default function Footer() {
     { label: 'Import - Export', to: '/services/impo-expo/' },
     { label: 'FMCG Distribution', to: '/services/fmcg/' },
     { label: 'Freight Forwarding', to: '/services/freight/' },
-    { label: 'Supply Chain Logistics', to: '/services/Supply_chain/' },
+    { label: 'Supply Chain Logistics', to: '/services/supply-chain/' },
     { label: 'Distribution & Transportation', to: '/services/distribution/' },
     { label: 'Customs Clearance & Compliance', to: '/services/customs/' },
   ];
@@ -42,7 +42,7 @@ export default function Footer() {
   const industries=[
     { label: 'HoReCa', to:'/industries/horeca/'},
     { label: 'FMCG', to:'/industries/fmcg-industry/'},
-    { label: 'Plywood', to: '/industries/plywood'},
+    { label: 'Plywood', to: '/industries/plywood/'},
     { label: 'E-Commerce', to:'/industries/e-commerce/'},
     { label: 'Food & Beverage', to:'/industries/food-beverages/'},
     { label: 'Heavy Machinery', to: '/industries/heavy-machinery/'},

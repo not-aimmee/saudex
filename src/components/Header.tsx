@@ -491,7 +491,7 @@ className={`p-2 ${navText} transition-colors`}            >
       Services
     </button>
 
-    <Link to="/services/impo_expo/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
+    <Link to="/services/impo-expo/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
       {TEXT.servicesDropdown.impoexpo}
     </Link>
     <Link to="/services/fmcg/" onClick={() => setIsMenuOpen(false)} className="text-[#FFFFFF] font-generalsans text-left">
@@ -637,7 +637,7 @@ className={`p-2 ${navText} transition-colors`}            >
   className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left">
         {TEXT.nav.contact}
       </Link>
-      <Link to="/request_a_quote/"
+      <Link to="/contact/"
   className="flex items-center justify-between text-[#FFFFFF] font-generalsans hover:text-[#d9edf0] transition-colors text-left">
         Request a Quote
       </Link>

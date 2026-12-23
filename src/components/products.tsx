@@ -59,7 +59,7 @@ const items = [
     countLabel: `${group.categories.length} categories`,
     categories: group.categories,
     cover: group.categories.find((c) => c.image)?.image ?? "",
-    to: "/products",
+    to: "/products/",
     cta: `Explore ${group.name}`,
   })),
   {
@@ -70,7 +70,7 @@ const items = [
     countLabel: `${(categoryData as Category[]).length} categories`,
     categories: [] as Category[],
     cover: groups[0]?.categories.find((c) => c.image)?.image ?? "",
-    to: "/products",
+    to: "/products/",
     cta: "View everything",
   },
 ];

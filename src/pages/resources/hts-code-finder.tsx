@@ -245,7 +245,7 @@ export default function HtsCodeFinderPage() {
         </SectionHead>
         <div className="grid g4">
           {[["Vietnam to Singapore", "Regional ocean freight FCL and LCL"], ["Thailand to Malaysia", "ASEAN sea-freight route"], ["Singapore to Australia", "ASEAN to Oceania freight"], ["Vietnam to Europe", "Worldwide ocean freight"]].map(([t, d]) => (
-            <Link key={t} className="tool-link" to="/tools/rate-search#enquiry"><b>{t}</b><span>{d}</span></Link>
+            <Link key={t} className="tool-link" to="/tools/rate-search/#enquiry"><b>{t}</b><span>{d}</span></Link>
           ))}
         </div>
       </Section>

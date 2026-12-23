@@ -45,7 +45,7 @@ const pillars = [
     id: "supply-chain",
     name: "Supply Chain Logistics",
     label: "Supply Chain",
-    link: "/services/Supply-chain/",
+    link: "/services/supply-chain/",
     text: "Coordinated planning across suppliers, inventory and shipments.",
   },
   {
@@ -204,7 +204,7 @@ export default function AboutIntro() {
               Learn more about us<span className="sr-only"> Saudex Global</span>
             </Link>
             <Link
-              to="/Contact/"
+              to="/contact/"
               className="font-generalsans text-md font-medium text-[#d9edf0] underline decoration-[#d9edf0]/30 underline-offset-4 transition-colors duration-300 hover:decoration-[#d9edf0]"
             >
               Request a quote<span className="sr-only"> from Saudex Global</span>
