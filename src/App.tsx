@@ -40,7 +40,6 @@ const RateSearchPage = lazy(() => import("./pages/tools/rate-search"));
 const CommodityGuidesPage = lazy(() => import("./pages/resources/commodity"));
 const CommodityGuidePage = lazy(() => import("./pages/resources/commodity-guide"));
 const HtsCodeFinderPage = lazy(() => import("./pages/resources/hts-code-finder"));
-const Team = lazy(() => import("./pages/team"));
 const BeOurPartner = lazy(() => import("./pages/be-our-partner"));
 const ShippingGlossary = lazy(() => import("./pages/resources/shipping-glossary"));
 const NfcCard = lazy(() => import("./pages/cards/nfc-card"));
@@ -120,7 +119,7 @@ function App() {
        <Route path="products" element={<Products />} />
        <Route path="aboutUs" element={<Navigate to="/about-us/" replace />} />
        <Route path="about-us" element={<AboutUs/>} />
-       <Route path="team" element={<Team/>} />
+      
      
        <Route path="careers" element={<Careers/>} />
        <Route path="commodity">

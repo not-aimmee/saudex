@@ -118,15 +118,6 @@ export const careersMeta: PageMeta = {
   ogImage: OG,
 };
 
-export const teamMeta: PageMeta = {
-  title: "Our Team | SAUDEX GLOBAL",
-  description:
-    "Meet the logistics experts behind SAUDEX GLOBAL's freight forwarding, customs, and supply chain solutions across Singapore, the GCC, and Asia-Pacific.",
-  keywords: "Saudex Global team, logistics leadership, supply chain experts",
-  canonical: `${BASE_URL}/team/`,
-  ogImage: OG,
-};
-
 
 
 export const beOurPartnerMeta: PageMeta = {
