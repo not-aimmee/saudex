@@ -46,3 +46,9 @@
 /tools/rate_search/ /tools/rate-search/ 301
 /nfcCard /nfc-card/ 301
 /nfcCard/ /nfc-card/ 301
+/glossary/letter-of-credit-l-c*     /glossary/letter-of-credit-lc/        301
+/glossary/bill-of-lading-b-l*       /glossary/bill-of-lading-bl/          301
+/glossary/pickup-and-delivery-pd    /glossary/pickup-and-delivery-pd/     301
+/industries/fmcg/                   /industries/fmcg-industry/            301
+/services/TCL/                      /services/                            301
+/hts-code-finder/                   /resources/hts-code-finder/           301

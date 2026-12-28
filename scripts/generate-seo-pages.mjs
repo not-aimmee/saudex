@@ -1,5 +1,6 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { createServer } from "vite";
 
 const outputDirectory = join(process.cwd(), "dist");
 const template = readFileSync(join(outputDirectory, "index.html"), "utf8");
@@ -281,19 +282,35 @@ function titleFromRoute(route) {
     .join(" ");
 }
 
+// Load the real glossary articles so each static page has its own content.
+// The "expanded-" files are loaded last, so they win, as they do in the app.
+const vite = await createServer({ server: { middlewareMode: true }, appType: "custom" });
+const articles = {};
+const files = readdirSync("src/pages/glossary_data").sort(
+  (a, b) => a.startsWith("expanded-") - b.startsWith("expanded-"),
+);
+for (const file of files) {
+  Object.assign(articles, (await vite.ssrLoadModule(`/src/pages/glossary_data/${file}`)).articles);
+}
+await vite.close();
+
 function generatedPage(route) {
   const titleCase = titleFromRoute(route);
   if (route.startsWith("/glossary/")) {
     const term = titleCase || "Freight term";
+    const article = articles[route.split("/")[2]];
+    if (!article) throw new Error(`No glossary article for ${route}`);
+    const text = (s) => [s.title, ...(s.paragraphs ?? []), ...(s.bullets ?? []), ...(s.steps ?? [])];
     return {
       route,
-      title: `${term}: Meaning, How It Works & Example | Saudex Global`,
-      description: `Learn what ${term} means in freight, customs and international trade, when it applies, and how it can affect a shipment.`,
+      title: article.title ?? `${term}: Meaning, How It Works & Example | Saudex Global`,
+      description: article.metaDescription ?? article.summary,
       heading: term,
       subheading: "Freight glossary definition",
       paragraphs: [
-        `${term} is a term used in freight, customs or international trade. This page explains its role in a shipment and the practical details to check.`,
-        "Use the freight glossary to find related shipping terms and understand the documents, responsibilities and costs involved.",
+        article.summary,
+        ...article.sections.flatMap((s) => [...text(s), ...(s.subsections ?? []).flatMap(text)]),
+        ...(article.faqs ?? []).flatMap((f) => [f.question, f.answer]),
       ],
     };
   }
@@ -327,12 +344,13 @@ function generatedPage(route) {
 
 const canonicalOnlyRoutes = [
   "/partner-contact/","/careers/","/be-our-partner/","/privacy-policy/","/terms-of-service/",
-  "/team/","/products/",
+  "/products/",
   "/commodity/",
   "/industries/plywood/","/industries/heavy-machinery/",
   "/resources/hts-code-finder/","/tools/container-load-calculator/",
-  "/hts-code-finder/","/tools/incoterms/","/tools/rate-search/",
+  "/tools/incoterms/","/tools/rate-search/",
   "/shipping-glossary/",
+  "/nfc-card/",
   "/industries/cold-chain/","/industries/e-commerce/","/industries/fmcg-industry/",
   "/industries/food-beverages/","/industries/horeca/","/industries/retail/","/industries/agriculture/",
   "/services/customs/","/services/distribution/","/services/fmcg/","/services/freight/",
@@ -417,5 +435,10 @@ for (const route of routes) {
   const page = pagesByRoute.get(route) ?? generatedPage(route);
   const outputPath = join(outputDirectory, route.slice(1), "index.html");
   mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, renderPage(page));
+  let html = renderPage(page);
+  // The NFC card page is meant to stay out of search results.
+  if (route === "/nfc-card/") {
+    html = html.replace("</head>", `<meta name="robots" content="noindex" data-rh="true">\n</head>`);
+  }
+  writeFileSync(outputPath, html);
 }

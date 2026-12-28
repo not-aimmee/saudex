@@ -54,7 +54,11 @@ const withoutHomepagePreload = html.replace(
   '',
 ).replace(/<link rel="preload" as="font" type="font\/otf" href="[^"]+" crossorigin>\s*/g, '');
 const redirectScript = `<script src="/404-redirect.js" defer></script>`;
-const withRedirect = withoutHomepagePreload.replace('</head>', `${redirectScript}\n</head>`);
+const withRedirect = withoutHomepagePreload
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Page not found | Saudex Global</title>')
+  .replace(/<link rel="canonical"[^>]*>\s*/, '')
+  .replace(/<div id="root">[\s\S]*<\/main><\/div>/, '<div id="root"></div>')
+  .replace('</head>', `<meta name="robots" content="noindex">\n${redirectScript}\n</head>`);
 fs.writeFileSync(targetFile, withRedirect, 'utf8');
 
 const redirectModule = `(() => {

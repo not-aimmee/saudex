@@ -1,7 +1,7 @@
 import type { Article } from '../resources/glossary-detail'
 
 export const articles: Record<string, Article> = {
-  'general-order-go-warehouse': {
+  'general-order-g-o-warehouse': {
     eyebrow: 'Freight glossary',
     metaDescription: 'A US General Order warehouse holds imported cargo that is not entered or cleared within the allowed time. Learn why cargo may be moved there.',
     summary: 'A General Order (G.O.) warehouse is a customs-controlled facility where certain uncleared imported cargo may be stored.',

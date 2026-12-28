@@ -175,6 +175,7 @@ function App() {
       </Route>
        <Route path="/nfc-card" element={<NfcCard/>} />
        <Route path="/nfcCard" element={<Navigate to="/nfc-card/" replace />} />
+       <Route path="*" element={<main style={{ padding: "4rem 2rem", textAlign: "center" }}><h1>Page not found</h1><a href="/">Go to the homepage</a></main>} />
     </Routes>
     </Suspense>
   

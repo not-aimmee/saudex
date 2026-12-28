@@ -220,7 +220,6 @@ export default function GlossaryDetail({
           description={description}
           canonical={canonical}
           breadcrumbName={term.name}
-          noIndex
           schemaMarkup={pageSchema}
         />
         <main className="min-h-screen px-6 py-24 text-[#031926]" aria-busy={!loadError}>
