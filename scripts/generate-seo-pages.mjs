@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createServer } from "vite";
 
@@ -123,6 +123,23 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+// Plain <a> links in the static HTML, so crawlers that skip JavaScript can find every page.
+const hubs = {
+  "/": ["/tools/", "/resources/"],
+  "/services/": ["/services/"],
+  "/industries/": ["/industries/"],
+  "/commodity/": ["/commodity/"],
+  "/shipping-glossary/": ["/glossary/"],
+};
+
+function renderChildLinks(route) {
+  const items = [...routes]
+    .filter((r) => r !== route && (hubs[route] ?? []).some((prefix) => r.startsWith(prefix)))
+    .sort()
+    .map((r) => `<li><a href="${r}">${escapeHtml(titleFromRoute(r))}</a></li>`);
+  return items.length ? `<ul>${items.join("")}</ul>` : "";
+}
+
 function renderFallback(page) {
   const navigation = [
     ["/", "Home"],
@@ -130,6 +147,14 @@ function renderFallback(page) {
     ["/industries/", "Industries"],
     ["/about-us/", "About"],
     ["/contact/", "Contact"],
+    ["/products/", "Products"],
+    ["/shipping-glossary/", "Freight Glossary"],
+    ["/commodity/", "Commodity Guides"],
+    ["/careers/", "Careers"],
+    ["/be-our-partner/", "Be Our Partner"],
+    ["/partner-contact/", "Partner Contact"],
+    ["/privacy-policy/", "Privacy Policy"],
+    ["/terms-of-service/", "Terms of Service"],
   ]
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join(" | ");
@@ -142,6 +167,7 @@ function renderFallback(page) {
     <h1>${escapeHtml(page.heading)}</h1>
     <h2>${escapeHtml(page.subheading)}</h2>
     ${paragraphs}
+    ${renderChildLinks(page.route)}
   </main>`;
 }
 
@@ -234,6 +260,25 @@ function renderPage(page) {
     html = html.replace("</head>", `${schemaScript}\n</head>`);
   }
 
+  // Article markup for glossary terms and commodity guides. No data-rh, so React Helmet leaves it in place.
+  const [section, slug] = page.route.split("/").filter(Boolean);
+  if (slug && (section === "glossary" || section === "commodity")) {
+    const dates = articleDates[section === "glossary" ? articleFiles[slug] : "src/pages/data/commodity-guides.ts"];
+    const organization = { "@type": "Organization", name: "SAUDEX GLOBAL", url: `${baseUrl}/` };
+    const article = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: page.title.replace(/ \| Saudex Global$/, ""),
+      description: page.description,
+      mainEntityOfPage: canonical,
+      image: `${baseUrl}/images/indus.webp`,
+      author: organization,
+      publisher: organization,
+      ...(dates && { datePublished: dates.published, dateModified: dates.modified }),
+    };
+    html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(article).replaceAll("<", "\\u003c")}</script>\n</head>`);
+  }
+
   return html;
 }
 
@@ -286,11 +331,16 @@ function titleFromRoute(route) {
 // The "expanded-" files are loaded last, so they win, as they do in the app.
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom" });
 const articles = {};
+const articleFiles = {};
+const datesFile = "scripts/article-dates.json";
+const articleDates = existsSync(datesFile) ? JSON.parse(readFileSync(datesFile, "utf8")) : {};
 const files = readdirSync("src/pages/glossary_data").sort(
   (a, b) => a.startsWith("expanded-") - b.startsWith("expanded-"),
 );
 for (const file of files) {
-  Object.assign(articles, (await vite.ssrLoadModule(`/src/pages/glossary_data/${file}`)).articles);
+  const loaded = (await vite.ssrLoadModule(`/src/pages/glossary_data/${file}`)).articles;
+  Object.assign(articles, loaded);
+  for (const slug of Object.keys(loaded ?? {})) articleFiles[slug] = `src/pages/glossary_data/${file}`;
 }
 await vite.close();
 

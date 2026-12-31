@@ -1,0 +1,210 @@
+{
+  "src/pages/glossary_data/a.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/b.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/c.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/d.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/e.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-a.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-b.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-d.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-e.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-f.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-g.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-h.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-i.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-j.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-k.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-l.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-m.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-n.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-o.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-p.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-q.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-r.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-s.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-t.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-u.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-v.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-w.ts": {
+    "published": "2026-12-09T22:24:42+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-x.ts": {
+    "published": "2026-12-10T16:37:26+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-y.ts": {
+    "published": "2026-12-10T16:37:26+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/expanded-z.ts": {
+    "published": "2026-12-10T16:37:26+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/f.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/g.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-29T01:10:53+05:30"
+  },
+  "src/pages/glossary_data/h.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/i.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/j.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/k.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/l.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/m.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/n.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/o.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/p.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/q.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/r.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/s.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/t.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/u.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/v.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/w.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/x.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/y.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/glossary_data/z.ts": {
+    "published": "2026-12-02T22:39:15+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  },
+  "src/pages/data/commodity-guides.ts": {
+    "published": "2026-12-10T18:15:17+05:30",
+    "modified": "2026-12-17T22:11:11+05:30"
+  }
+}
