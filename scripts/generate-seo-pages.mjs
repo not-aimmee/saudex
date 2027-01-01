@@ -123,6 +123,26 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function truncateAtWord(value, maxLength) {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const shortened = normalized.slice(0, maxLength + 1);
+  const lastSpace = shortened.lastIndexOf(" ");
+  return `${shortened.slice(0, lastSpace > 0 ? lastSpace : maxLength).trim().replace(/[,:;-]+$/, "")}...`;
+}
+
+function seoTitle(title) {
+  if (title.length <= 60) return title;
+  const suffix = title.match(/\s\|\s[^|]+$/)?.[0] ?? "";
+  const brandSuffix = suffix && suffix.length < 24 ? suffix : " | Saudex Global";
+  const base = truncateAtWord(title.replace(/\s\|\s[^|]+$/, ""), 60 - brandSuffix.length - 3);
+  return `${base.replace(/\.\.\.$/, "")}${brandSuffix}`.slice(0, 60);
+}
+
+function seoDescription(description) {
+  return truncateAtWord(description, 160);
+}
+
 // Plain <a> links in the static HTML, so crawlers that skip JavaScript can find every page.
 const hubs = {
   "/": ["/tools/", "/resources/"],
@@ -179,8 +199,8 @@ function replaceRequired(html, pattern, replacement, label) {
 }
 
 function renderPage(page) {
-  const title = escapeHtml(page.title);
-  const description = escapeHtml(page.description);
+  const title = escapeHtml(seoTitle(page.title));
+  const description = escapeHtml(seoDescription(page.description));
   const canonical = `${baseUrl}${page.route}`;
   let html = template;
 
@@ -353,8 +373,8 @@ function generatedPage(route) {
     const text = (s) => [s.title, ...(s.paragraphs ?? []), ...(s.bullets ?? []), ...(s.steps ?? [])];
     return {
       route,
-      title: article.title ?? `${term}: Meaning, How It Works & Example | Saudex Global`,
-      description: article.metaDescription ?? article.summary,
+      title: seoTitle(article.title ?? `${term}: Meaning, How It Works & Example | Saudex Global`),
+      description: seoDescription(article.metaDescription ?? article.summary),
       heading: term,
       subheading: "Freight glossary definition",
       paragraphs: [
@@ -376,6 +396,44 @@ function generatedPage(route) {
         `Plan ${cargo.toLowerCase()} shipments around the cargo's packing, handling, transport and destination requirements.`,
         "Review the shipment dimensions, weight, handling needs and destination rules with your carrier or customs broker before booking.",
       ],
+    };
+  }
+  const routeFallbacks = {
+    "/services/fmcg/": ["FMCG Distribution and Retail Logistics", "Plan distribution, demand, packaging and store delivery for fast-moving consumer goods.", "SAUDEX GLOBAL can coordinate inventory planning, warehousing, multi-stop transport and retailer documentation for FMCG brands and distributors.", "Services can cover ambient or temperature-controlled storage, promotional fulfilment and route planning across wholesale and modern trade channels.", "Share SKU, volume, origin, destination and delivery timing to discuss an operating plan.", "FMCG Distribution | SAUDEX GLOBAL", "Explore FMCG distribution, retail logistics, warehousing and delivery support across modern and general trade channels."],
+    "/services/distribution/": ["Distribution Logistics", "Build dependable delivery plans for stock moving between warehouses, retailers and end customers.", "Our distribution services can connect transport, consolidation, warehousing and final-mile delivery into one coordinated programme.", "Route planning and delivery controls help businesses manage frequency, service levels and exceptions across local or regional networks.", "Tell us the cargo, service area and delivery schedule to identify the right distribution approach.", "Distribution | SAUDEX GLOBAL", "Explore distribution logistics, route planning, warehousing and on-time delivery for regional supply chains."],
+    "/careers/": ["Careers at SAUDEX GLOBAL", "Help build practical logistics and supply chain services for businesses around the world.", "SAUDEX GLOBAL brings together trade, freight, operations, technology and customer support expertise.", "Career opportunities may span logistics planning, operations, business development, administration and customer service.", "Review open roles and contact our team if you are interested in future opportunities.", "Careers | SAUDEX GLOBAL", "Explore career opportunities at SAUDEX GLOBAL and help build more reliable global logistics solutions."],
+    "/services/warehousing/": ["Warehousing and Inventory Services", "Use secure storage and inventory workflows to support distribution and global trade.", "Our warehousing approach can combine receiving, put-away, stock control, picking and dispatch with transport planning.", "Cold, ambient and specialist handling requirements can be reviewed before goods arrive.", "Share pallet or carton quantities, storage period and handling needs to discuss a suitable warehouse plan.", "Warehousing | SAUDEX GLOBAL", "Explore warehousing, inventory management, distribution and logistics support for local and international supply chains."],
+    "/industries/cold-chain/": ["Cold Chain Logistics", "Move temperature-sensitive cargo through controlled storage and transport.", "SAUDEX GLOBAL helps plan cold-chain routes, handling points and monitoring for food, beverage, pharmaceutical and other sensitive goods.", "Requirements should be confirmed for temperature range, packing, excursion limits, documentation and delivery timing.", "Tell us the cargo, origin, destination and temperature range to assess a suitable cold-chain plan.", "Cold Chain Logistics | SAUDEX GLOBAL", "Explore temperature-controlled logistics, cold storage and monitored distribution for sensitive cargo."],
+    "/privacy-policy/": ["Privacy Policy", "Learn how SAUDEX GLOBAL handles personal information on this website and through our services.", "This policy explains the types of information collected, why it is used and the choices available to users.", "Website, contact and service information may be used to respond to enquiries, improve our site and meet legal obligations.", "Use the contact details on this page for privacy questions or requests.", "Privacy Policy | SAUDEX GLOBAL", "Read SAUDEX GLOBAL's privacy policy covering website data, enquiries, cookies and personal information rights."],
+    "/industries/agriculture/": ["Agriculture and Agri-Commodity Logistics", "Move bulk and packaged agricultural goods with the handling and documentation they require.", "SAUDEX GLOBAL can help plan sourcing, packing, freight, storage and cross-border delivery for agricultural cargo.", "Sensitive commodities may need moisture control, temperature limits, quality checks or approved handling facilities.", "Share commodity type, volume, origin and destination to discuss a practical route.", "Agriculture Logistics | SAUDEX GLOBAL", "Explore agricultural commodity logistics, bulk transport, storage and cross-border supply chain support."],
+    "/services/impo-expo/": ["Import and Export Logistics", "Coordinate international shipping, documents and customs requirements for cross-border trade.", "SAUDEX GLOBAL supports import and export planning across air, sea and land transport.", "We can help teams identify the required shipment information, review the route and align freight with customs and delivery steps.", "Share the origin, destination, commodity and expected date to start planning.", "Import and Export Logistics | SAUDEX GLOBAL", "Explore import and export logistics, freight forwarding, customs support and global supply chain services."],
+    "/industries/e-commerce/": ["E-Commerce Logistics and Fulfilment", "Support online orders with storage, fulfilment and dependable last-mile delivery.", "SAUDEX GLOBAL can connect inventory, pick-and-pack, packaging, courier hand-off and return workflows.", "Planning should include SKU dimensions, order profiles, delivery areas, carrier cut-offs and reverse logistics.", "Share order volumes and destination coverage to discuss a fulfilment model.", "E-Commerce Logistics | SAUDEX GLOBAL", "Explore e-commerce fulfilment, pick-and-pack, inventory and last-mile delivery support."],
+    "/services/freight/": ["Freight Forwarding Services", "Plan international and regional cargo movement by air, sea or land.", "SAUDEX GLOBAL compares routing, transit, handling and documentation requirements for each shipment.", "The recommended mode depends on cargo type, size, weight, urgency and destination requirements.", "Share the origin, destination, cargo details and ready date for a freight plan.", "Freight Forwarding | SAUDEX GLOBAL", "Explore air, sea and land freight forwarding, route planning and shipment support from SAUDEX GLOBAL."],
+    "/industries/horeca/": ["HoReCa Logistics", "Supply hotels, restaurants and catering operations with reliable food and hospitality deliveries.", "SAUDEX GLOBAL can coordinate sourcing, storage, consolidated ordering and scheduled distribution.", "Service planning should consider perishable goods, delivery windows, order accuracy and product handling requirements.", "Share product categories, outlets and delivery frequency to discuss a route.", "HoReCa Logistics | SAUDEX GLOBAL", "Explore logistics for hotels, restaurants and catering, including supply, storage and scheduled delivery."],
+    "/industries/food-beverages/": ["Food and Beverage Logistics", "Manage the storage and movement of ambient, chilled and frozen food and beverage products.", "SAUDEX GLOBAL can coordinate inventory controls, temperature management, transport and delivery documentation.", "Food safety, batch traceability and shelf-life requirements should be confirmed before dispatch.", "Share product type, temperature range, pallet volume and destination to assess a plan.", "Food and Beverage Logistics | SAUDEX GLOBAL", "Explore food and beverage logistics with storage, temperature control and distribution support."],
+    "/services/customs/": ["Customs Clearance Services", "Prepare customs filings and coordinate clearance steps for imported and exported goods.", "SAUDEX GLOBAL can help review required documents, commodity data, valuation information and destination procedures.", "Import rules, taxes and licensing vary by country and commodity, so verification with the relevant authority or broker is essential.", "Share the trade route and shipment details to identify the next clearance steps.", "Customs Clearance | SAUDEX GLOBAL", "Explore customs clearance, trade documents, import support and export compliance services."],
+    "/industries/fmcg-industry/": ["FMCG Industry Logistics", "Coordinate demand, inventory and distribution for fast-moving consumer goods.", "SAUDEX GLOBAL supports FMCG brands and distributors with warehousing, transport and retail delivery planning.", "Plans can include promotions, high-volume lanes, general trade coverage and modern retail requirements.", "Share SKU profile, volume and delivery area to discuss the operating model.", "FMCG Industry Logistics | SAUDEX GLOBAL", "Explore FMCG logistics, demand planning, distribution and retail delivery solutions."],
+    "/industries/retail/": ["Retail and Wholesale Logistics", "Keep stores and wholesale channels supplied with shelf-ready, traceable deliveries.", "SAUDEX GLOBAL can coordinate replenishment, cross-docking, inventory visibility and distribution scheduling.", "Store deliveries may require appointments, cartons or pallets, labelling and proof of delivery.", "Share store count, order profile and locations to plan the route.", "Retail Logistics | SAUDEX GLOBAL", "Explore retail distribution, wholesale logistics, replenishment and store delivery support."],
+    "/products/": ["Logistics Products and Solutions", "Explore the product-focused services and supply options available from SAUDEX GLOBAL.", "Our solutions may combine trading, sourcing, freight, storage and distribution for business requirements.", "The right configuration depends on the product, volume, origin, destination and handling needs.", "Contact our team with the product category and shipment details for guidance.", "Products | SAUDEX GLOBAL", "Explore SAUDEX GLOBAL products and logistics solutions for sourcing, transport and distribution."],
+    "/industries/plywood/": ["Plywood and Engineered Wood Logistics", "Plan the sourcing and transport of plywood, MDF and engineered wood panels.", "SAUDEX GLOBAL can help coordinate moisture protection, packing, container loading and destination delivery.", "Wood classification, treatment rules and import documentation should be verified for the destination.", "Share panel type, grade, dimensions and volume to discuss a loading plan.", "Plywood Logistics | SAUDEX GLOBAL", "Explore plywood and engineered wood sourcing, packing, freight and logistics support."],
+    "/tools/incoterms/": ["Incoterms 2020 Reference", "Understand responsibilities, costs and risk transfer under the 11 Incoterms 2020 rules.", "Use the chart and comparison guidance to identify delivery, transport and customs responsibilities.", "An Incoterm does not cover every contract term, such as title to goods or dispute procedures.", "Confirm the selected rule, named place and governing contract with a trade adviser before signing.", "Incoterms 2020 Guide | SAUDEX GLOBAL", "Explore all 11 Incoterms 2020 rules, responsibilities, risk transfer and practical shipment examples."],
+    "/industries/heavy-machinery/": ["Heavy Machinery Transport", "Plan the route, permits and handling required for machinery and oversized equipment.", "SAUDEX GLOBAL can coordinate route surveys, loading, escorts, lowbed or flat-rack transport and delivery.", "Dimensions, gross weight, centre of gravity and lifting points must be verified before booking.", "Share equipment specifications and origin-destination details to assess a transport plan.", "Heavy Machinery Transport | SAUDEX GLOBAL", "Explore heavy machinery transport, route planning, permits, lifting and oversized load logistics."],
+    "/partner-contact/": ["Partner Contact", "Contact SAUDEX GLOBAL about logistics, technology and referral partnerships.", "Share your capability, market coverage and proposed partnership model with our team.", "We review opportunities based on service fit, compliance, operating capacity and mutual customer value.", "Use the partner contact form to send your company and contact details.", "Partner Contact | SAUDEX GLOBAL", "Contact SAUDEX GLOBAL to discuss logistics, technology, referral and service partnerships."],
+    "/services/supply-chain/": ["Supply Chain Logistics", "Connect sourcing, freight, storage and distribution in a coordinated supply chain plan.", "SAUDEX GLOBAL helps businesses review inventory, transport, customs and delivery decisions across the end-to-end flow.", "A suitable programme depends on suppliers, SKUs, lead times, destinations and service-level targets.", "Share your current network and operational priorities to identify improvement opportunities.", "Supply Chain Logistics | SAUDEX GLOBAL", "Explore supply chain planning, freight, warehousing, distribution and end-to-end logistics support."],
+    "/be-our-partner/": ["Partner with SAUDEX GLOBAL", "Join a logistics partner network built around complementary services and responsible growth.", "Opportunities may include referrals, reseller arrangements and technology or operational collaborations.", "We assess each proposal for service quality, market fit, compliance and customer benefit.", "Share your company profile and partnership idea through the enquiry form.", "Be Our Partner | SAUDEX GLOBAL", "Explore partnership opportunities with SAUDEX GLOBAL across logistics, technology and referrals."],
+    "/terms-of-service/": ["Terms of Service", "Review the terms that apply to use of the SAUDEX GLOBAL website and services.", "These terms cover website use, service enquiries, shipment responsibilities and relevant limitations.", "Specific transportation and commercial terms may be stated in a separate quotation or signed agreement.", "Contact SAUDEX GLOBAL if you have questions about these terms.", "Terms of Service | SAUDEX GLOBAL", "Review the terms of use for the SAUDEX GLOBAL website and logistics services."],
+  };
+  const routeFallback = routeFallbacks[route];
+  if (routeFallback) {
+    const [heading, subheading, ...fallback] = routeFallback;
+    const [title, description] = fallback.splice(fallback.length - 2);
+    return {
+      route,
+      title,
+      description,
+      heading,
+      subheading,
+      paragraphs: fallback,
     };
   }
   const pageName = titleCase || "Saudex Global";

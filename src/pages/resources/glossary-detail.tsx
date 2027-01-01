@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { SEO } from '../../components/SEO'
+import { SEO, seoDescription, seoTitle } from '../../components/SEO'
 import { SITE } from '../data/site'
 
 const letterLoaders: Record<string, () => Promise<{ articles: Record<string, Article> }>> = {
@@ -183,11 +183,12 @@ export default function GlossaryDetail({
 
   const article =
     loaded?.slug === term.slug ? loaded.article : null
-  const title = article?.title ?? `${term.name}: Meaning, How It Works & Example | Saudex Global`
-  const description =
+  const title = seoTitle(article?.title ?? `${term.name}: Meaning, How It Works & Example | Saudex Global`)
+  const description = seoDescription(
     article?.metaDescription ??
     article?.summary ??
     `${term.name} is a freight, customs, or trade term. Browse the glossary for related shipping explanations.`
+  )
   const canonical = `${SITE}/glossary/${term.slug}/`
   const pageSchema = {
     "@context": "https://schema.org",

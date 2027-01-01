@@ -19,6 +19,26 @@ const SITE_NAME = "Saudex Global";           // ← change this
 const BASE_URL  = "https://saudexglobal.com";    // ← change this
 const DEFAULT_OG_IMAGE = `${BASE_URL}/images/indus.webp`;
 
+export function truncateAtWord(value: string, maxLength: number) {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const shortened = normalized.slice(0, maxLength + 1);
+  const lastSpace = shortened.lastIndexOf(" ");
+  return `${shortened.slice(0, lastSpace > 0 ? lastSpace : maxLength).trim().replace(/[,:;-]+$/, "")}...`;
+}
+
+export function seoTitle(title: string) {
+  if (title.length <= 60) return title;
+  const suffix = title.match(/\s\|\s[^|]+$/)?.[0] ?? "";
+  const brandSuffix = suffix && suffix.length < 24 ? suffix : " | Saudex Global";
+  const base = truncateAtWord(title.replace(/\s\|\s[^|]+$/, ""), 60 - brandSuffix.length - 3);
+  return `${base.replace(/\.\.\.$/, "")}${brandSuffix}`.slice(0, 60);
+}
+
+export function seoDescription(description: string) {
+  return truncateAtWord(description, 160);
+}
+
 export function SEO({
   title,
   description,
@@ -30,6 +50,8 @@ export function SEO({
   schemaMarkup ,
   breadcrumbName,
 }: SEOProps) {
+  const normalizedTitle = title ? seoTitle(title) : undefined;
+  const normalizedDescription = seoDescription(description);
   const normalizePath = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
   const isCurrentPage =
     !canonical ||
@@ -38,7 +60,7 @@ export function SEO({
       normalizePath(window.location.pathname);
   const structuredData = noIndex
     ? undefined
-    : withBreadcrumbs(schemaMarkup, canonical, title, breadcrumbName);
+    : withBreadcrumbs(schemaMarkup, canonical, normalizedTitle, breadcrumbName);
 
   useLayoutEffect(() => {
     if (!canonical || !isCurrentPage) return;
@@ -59,14 +81,14 @@ export function SEO({
   return (
     <Helmet>
       {/* ── Primary ───────────────────────────────────── */}
-      {title && <title>{title}</title>}
-      <meta name="description" content={description} />
+      {normalizedTitle && <title>{normalizedTitle}</title>}
+      <meta name="description" content={normalizedDescription} />
       {keywords && <meta name="keywords" content={keywords} />}
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
 
       {/* ── Open Graph ────────────────────────────────── */}
-      {title && <meta property="og:title" content={title} />}
-      <meta property="og:description" content={description} />
+      {normalizedTitle && <meta property="og:title" content={normalizedTitle} />}
+      <meta property="og:description" content={normalizedDescription} />
       <meta property="og:type"        content={ogType} />
       <meta property="og:image"       content={ogImage} />
       <meta property="og:site_name"   content={SITE_NAME} />
@@ -74,8 +96,8 @@ export function SEO({
 
       {/* ── Twitter Card ──────────────────────────────── */}
       <meta name="twitter:card"        content="summary_large_image" />
-      {title && <meta name="twitter:title" content={title} />}
-      <meta name="twitter:description" content={description} />
+      {normalizedTitle && <meta name="twitter:title" content={normalizedTitle} />}
+      <meta name="twitter:description" content={normalizedDescription} />
       <meta name="twitter:image"       content={ogImage} />
       {/*schema markup */}
       {structuredData && (
