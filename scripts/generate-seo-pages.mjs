@@ -291,6 +291,14 @@ function renderFallback(page) {
   const paragraphs = page.paragraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
     .join("\n");
+  const sections = (page.sections ?? [])
+    .map(
+      ({ heading, paragraphs: sectionParagraphs }) =>
+        `<section><h2>${escapeHtml(heading)}</h2>${sectionParagraphs
+          .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+          .join("\n")}</section>`,
+    )
+    .join("\n");
   const relatedTerms = page.related ?? [];
   const relatedLinks = relatedTerms.length
     ? `<section aria-labelledby="related-glossary-terms"><h2 id="related-glossary-terms">Terms related to ${escapeHtml(page.heading)}</h2><ul>${relatedTerms
@@ -303,6 +311,7 @@ function renderFallback(page) {
     <h1>${escapeHtml(page.heading)}</h1>
     <h2>${escapeHtml(shortHeading(page.subheading))}</h2>
     ${paragraphs}
+    ${sections}
     ${relatedLinks}
     ${renderChildLinks(page.route)}
   </main>`;
@@ -484,6 +493,8 @@ function titleFromRoute(route) {
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom" });
 const articles = {};
 const articleFiles = {};
+const { GUIDES } = await vite.ssrLoadModule("/src/pages/data/commodity-guides.ts");
+const commodityGuides = Object.fromEntries(GUIDES.map((guide) => [guide.slug, guide]));
 const datesFile = "scripts/article-dates.json";
 const articleDates = existsSync(datesFile) ? JSON.parse(readFileSync(datesFile, "utf8")) : {};
 const files = readdirSync("src/pages/glossary_data").sort(
@@ -527,16 +538,37 @@ function generatedPage(route) {
     };
   }
   if (route.startsWith("/commodity/") && route !== "/commodity/") {
-    const cargo = titleCase || "Cargo";
+    const slug = route.split("/")[2];
+    const guide = commodityGuides[slug];
+    if (!guide) throw new Error(`No commodity guide for ${route}`);
+    const cargo = guide.title || titleCase || "Cargo";
     return {
       route,
       title: `${cargo}: Shipping Guide | Saudex Global`,
       description: `Plan ${cargo.toLowerCase()} freight with practical guidance on packing, transport, documentation, handling risks and cross-border checks.`,
       heading: `Shipping ${cargo.toLowerCase()}`,
       subheading: `${cargo} cargo guide`,
-      paragraphs: [
-        `Plan ${cargo.toLowerCase()} shipments around the cargo's packing, handling, transport and destination requirements.`,
-        "Review the shipment dimensions, weight, handling needs and destination rules with your carrier or customs broker before booking.",
+      paragraphs: [guide.summary],
+      sections: [
+        {
+          heading: `${cargo}: packing and transport`,
+          paragraphs: [guide.fit, ...guide.packing],
+        },
+        {
+          heading: `${cargo}: documents and destination rules`,
+          paragraphs: [
+            ...guide.docs.map((document) => `Document to check: ${document}.`),
+            ...guide.rules,
+          ],
+        },
+        {
+          heading: `${cargo}: common shipping risks`,
+          paragraphs: guide.problems.map(([risk, advice]) => `${risk}: ${advice}`),
+        },
+        {
+          heading: `${cargo}: HS code starting points`,
+          paragraphs: guide.hs.map(([heading, goods]) => `${heading}: ${goods}.`),
+        },
       ],
     };
   }
@@ -636,6 +668,8 @@ const toolPages = [
     paragraphs: [
       "Browse practical shipping guides for food, retail stock, machinery and specialist cargo moving worldwide.",
       "Guides cover packing, loading, documents, cross-border checks, handling risks and HS classification starting points.",
+      "Use each guide to prepare questions for your carrier, supplier or customs broker. Check the product's handling needs and the destination's current rules before booking.",
+      "HS headings are starting points, not final classifications. Confirm the full tariff code with the importing country's official schedule.",
     ],
   },
   {

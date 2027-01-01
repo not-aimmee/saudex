@@ -506,7 +506,7 @@ export const articles: Record<string, Article> = {
   },
   "freight-prepaid-and-freight-collect": {
     "eyebrow": "Freight glossary",
-    "title": "Freight Prepaid and Freight Collect",
+    "title": "Freight Prepaid and Freight Collect | Saudex Global",
     "metaDescription": "Freight prepaid means the shipper pays freight at origin; freight collect means the consignee pays at destination. Learn the difference, how it appears on the bill of lading, how it relates to Incoterms such as CIF and FOB, the risks of collect shipments and best practice.",
     "summary": "Freight prepaid means the shipper pays the freight charges at origin; freight collect means the consignee pays them at destination.",
     "sections": [
