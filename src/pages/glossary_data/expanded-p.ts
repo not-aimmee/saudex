@@ -2152,7 +2152,7 @@ export const articles: Record<string, Article> = {
   },
   "prohibited-and-restricted-goods": {
     "eyebrow": "Freight glossary",
-    "title": "Prohibited vs Restricted Goods: Key Differences | Saudex Global",
+    "title": "Prohibited and Restricted Goods",
     "metaDescription": "Prohibited goods are banned from import or export; restricted goods need permits or meet conditions. Learn the common categories, examples, how to check rules and the penalties for breaches.",
     "summary": "Prohibited goods are goods that are banned from import or export, while restricted goods can be moved only with a permit, licence or by meeting specific conditions.",
     "sections": [

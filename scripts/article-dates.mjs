@@ -10,6 +10,10 @@ if (git("rev-parse", "--is-shallow-repository") === "true") {
 const files = [
   ...readdirSync("src/pages/glossary_data").map((f) => `src/pages/glossary_data/${f}`),
   "src/pages/data/commodity-guides.ts",
+  "scripts/generate-seo-pages.mjs",
+  "src/pages/resources/shipping-glossary.tsx",
+  "src/pages/resources/hts-code-finder.tsx",
+  "src/pages/tools/incoterms.tsx",
 ];
 const dates = {};
 for (const file of files) {

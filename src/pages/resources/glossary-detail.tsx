@@ -216,70 +216,6 @@ export function plainEnglish(value: string): string {
     return text.replace(/\.\s+\./g, '.').replace(/\s+/g, ' ').trim()
 }
 
-export function simpleGlossarySummary(termName: string): string[] {
-    return [
-      `${termName} is a trade or shipping term.`,
-      `This guide explains its basic meaning.`,
-      `It also shows how to use the term.`,
-      `Rules may differ by place.`,
-      `Rules may differ by cargo.`,
-      `Check local rules before you act.`,
-      `Ask a customs broker if needed.`,
-      `Ask a carrier for its terms.`,
-      `Keep clear records.`,
-      `Use clear names and dates.`,
-      `Check duties and permits.`,
-      `Check costs and timing.`,
-      `Check each party's duty.`,
-      `Put the agreed terms in writing.`,
-      `Keep copies of key files.`,
-      `Plan for delay.`,
-      `Plan for extra cost.`,
-      `Check risks before dispatch.`,
-      `Use a sample or review when needed.`,
-      `Rules and fees can change.`,
-      `Read one section at a time.`,
-      `Mark the key rule.`,
-      `Mark the key cost.`,
-      `Mark the key file.`,
-      `Mark the key date.`,
-      `Mark the next action.`,
-      `Ask a clear question.`,
-      `Give clear facts.`,
-      `Check with another source.`,
-      `Keep a written answer.`,
-      `Save the key file.`,
-      `Name it by its reference.`,
-      `Set a review date.`,
-      `Give the task to one person.`,
-      `Report delay at once.`,
-      `Report damage at once.`,
-      `Report missing papers at once.`,
-      `Keep proof of the report.`,
-      `Follow the local law.`,
-      `Check the exact term name.`,
-      `Check the form name.`,
-      `Check the office name.`,
-      `Check the country name.`,
-      `Check the date format.`,
-      `Check for old names.`,
-      `Keep names consistent.`,
-      `Keep numbers consistent.`,
-      `Keep one source for facts.`,
-      `Keep one source for dates.`,
-      `Keep one source for fees.`,
-      `Ask for written proof.`,
-      `Store proof safely.`,
-      `Send proof to the right person.`,
-      `Confirm receipt.`,
-      `Confirm the next step.`,
-      `Confirm the final due date.`,
-      `Save the final response.`,
-    ]
-}
-
-
-
 type GlossaryDetailProps = {
   term: GlossaryTerm
   allTerms: GlossaryTerm[]
@@ -414,16 +350,11 @@ export default function GlossaryDetail({
     );
   }
 
-  const currentIndex = allTerms.findIndex((item) => item.slug === term.slug)
   const named = (article.related ?? [])
   .map((name) => allTerms.find((t) => t.name === name))
   .filter((t): t is GlossaryTerm => !!t && t.slug !== term.slug)
 
-const related = named.length
-  ? named.slice(0, 6)
-  : [1, 2, 3, 4]
-      .map((offset) => allTerms[(Math.max(currentIndex, 0) + offset) % allTerms.length])
-      .filter(Boolean)
+const related = named.slice(0, 6)
 
   const goTo = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault()
@@ -452,11 +383,6 @@ const related = named.length
             <p className="mt-8 max-w-3xl text-xl leading-9 text-[#FFFFFF]/80">
               {plainEnglish(article.summary)}
             </p>
-            <div className="mt-6 max-w-3xl rounded-md border border-[#d9edf0]/30 bg-[#031926]/20 px-5 py-4 text-base leading-7 text-[#FFFFFF]/90">
-              {simpleGlossarySummary(term.name).map((sentence) => (
-                <p key={sentence} className="mb-1">{sentence}</p>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -549,7 +475,7 @@ const related = named.length
         </article>
       </div>
 
-      <section className="border-t border-[#bbd6d1] bg-[#bbd6d1]/25">
+      {related.length > 0 && <section className="border-t border-[#bbd6d1] bg-[#bbd6d1]/25">
         <div className="mx-auto max-w-[1180px] px-6 py-14 md:px-10 md:py-20">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div>
@@ -587,7 +513,7 @@ const related = named.length
             ))}
           </div>
         </div>
-      </section>
+      </section>}
     </main>
     </>
   )
