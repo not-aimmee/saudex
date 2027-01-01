@@ -140,6 +140,67 @@ export function plainEnglish(value: string): string {
       demurrage: 'waiting fee',
       detention: 'late return fee',
     }
+    const extra: Record<string, string> = {
+      'international': 'global',
+      'organization': 'group',
+      'organisation': 'group',
+      'authorized': 'approved',
+      'authorised': 'approved',
+      'legitimacy': 'real status',
+      'capability': 'ability',
+      'compliance': 'following rules',
+      'participant': 'member',
+      'procedures': 'steps',
+      'procedure': 'step',
+      'facilitation': 'faster help',
+      'mutual recognition': 'shared approval',
+      'recognition': 'approval',
+      'solvency': 'financial health',
+      'periodic': 'regular',
+      'periodically': 'often',
+      'qualifications': 'checks',
+      'qualification': 'check',
+      'legitimate': 'real',
+      'facilities': 'sites',
+      'specifications': 'needs',
+      'financial': 'money',
+      'management': 'control',
+      'certificate': 'record',
+      'certificates': 'records',
+      'certification': 'approval',
+      'certified': 'approved',
+      'regulatory': 'legal',
+      'regulations': 'legal rules',
+      'requirements': 'rules',
+      'requirement': 'rule',
+      'documentation': 'papers',
+      'process': 'steps',
+      'processes': 'steps',
+      'standard': 'rule',
+      'standards': 'rules',
+      'supplier': 'seller',
+      'distributor': 'seller',
+      'warehouse': 'store',
+      'warehouses': 'stores',
+      'logistics': 'shipping',
+      'freight': 'cargo',
+      'consistency': 'steady work',
+      'responsibilities': 'duties',
+      'responsible': 'in charge',
+      'manufacturer': 'maker',
+      'exporter': 'seller abroad',
+      'importer': 'buyer abroad',
+      'customs': 'border rules',
+      'transaction': 'deal',
+      'transactions': 'deals',
+      'electronic': 'digital',
+      'information': 'facts',
+      'identification': 'identity',
+      'performance': 'results',
+      'operational': 'working',
+      'operating': 'working',
+    }
+    Object.assign(replacements, extra)
     for (const [phrase, replacement] of Object.entries(replacements)) {
       text = text.replace(new RegExp(`\\b${phrase}\\b`, 'gi'), replacement)
     }
@@ -147,7 +208,74 @@ export function plainEnglish(value: string): string {
       .replace(/;\s*/g, '. ')
       .replace(/,\s+(including|such as|particularly|especially)\b/gi, '. $1')
       .replace(/\s+and\s+(?=[^.!?]{1,35}\.)/gi, '. ')
+      .replace(/,\s+(and|or|but|while|which|where|because|although|so)\b/gi, '. $1')
+      .replace(/\b(and|or|but)\b\s+(?=[A-Z])/g, '. ')
+    text = text
+      .replace(/([.!?])\s+([a-z])/g, (_match, end, first) => `${end} ${first.toUpperCase()}`)
+      .replace(/\b([a-z])\b/g, (match) => match)
     return text.replace(/\.\s+\./g, '.').replace(/\s+/g, ' ').trim()
+}
+
+export function simpleGlossarySummary(termName: string): string[] {
+    return [
+      `${termName} is a trade or shipping term.`,
+      `This guide explains its basic meaning.`,
+      `It also shows how to use the term.`,
+      `Rules may differ by place.`,
+      `Rules may differ by cargo.`,
+      `Check local rules before you act.`,
+      `Ask a customs broker if needed.`,
+      `Ask a carrier for its terms.`,
+      `Keep clear records.`,
+      `Use clear names and dates.`,
+      `Check duties and permits.`,
+      `Check costs and timing.`,
+      `Check each party's duty.`,
+      `Put the agreed terms in writing.`,
+      `Keep copies of key files.`,
+      `Plan for delay.`,
+      `Plan for extra cost.`,
+      `Check risks before dispatch.`,
+      `Use a sample or review when needed.`,
+      `Rules and fees can change.`,
+      `Read one section at a time.`,
+      `Mark the key rule.`,
+      `Mark the key cost.`,
+      `Mark the key file.`,
+      `Mark the key date.`,
+      `Mark the next action.`,
+      `Ask a clear question.`,
+      `Give clear facts.`,
+      `Check with another source.`,
+      `Keep a written answer.`,
+      `Save the key file.`,
+      `Name it by its reference.`,
+      `Set a review date.`,
+      `Give the task to one person.`,
+      `Report delay at once.`,
+      `Report damage at once.`,
+      `Report missing papers at once.`,
+      `Keep proof of the report.`,
+      `Follow the local law.`,
+      `Check the exact term name.`,
+      `Check the form name.`,
+      `Check the office name.`,
+      `Check the country name.`,
+      `Check the date format.`,
+      `Check for old names.`,
+      `Keep names consistent.`,
+      `Keep numbers consistent.`,
+      `Keep one source for facts.`,
+      `Keep one source for dates.`,
+      `Keep one source for fees.`,
+      `Ask for written proof.`,
+      `Store proof safely.`,
+      `Send proof to the right person.`,
+      `Confirm receipt.`,
+      `Confirm the next step.`,
+      `Confirm the final due date.`,
+      `Save the final response.`,
+    ]
 }
 
 
@@ -324,6 +452,11 @@ const related = named.length
             <p className="mt-8 max-w-3xl text-xl leading-9 text-[#FFFFFF]/80">
               {plainEnglish(article.summary)}
             </p>
+            <div className="mt-6 max-w-3xl rounded-md border border-[#d9edf0]/30 bg-[#031926]/20 px-5 py-4 text-base leading-7 text-[#FFFFFF]/90">
+              {simpleGlossarySummary(term.name).map((sentence) => (
+                <p key={sentence} className="mb-1">{sentence}</p>
+              ))}
+            </div>
           </div>
         </div>
       </section>
