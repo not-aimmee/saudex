@@ -212,7 +212,7 @@ export default function Products() {
   return (
     <>
       <SEO
-        title="Our Products | Saudex Global"
+        title="Logistics Products and Solutions | SAUDEX GLOBAL"
         description="Explore the Saudex Global product catalogue by category."
         canonical="https://saudexglobal.com/products/"
       />

@@ -110,7 +110,7 @@ export const aboutUsMeta: PageMeta = {
 };
 
 export const careersMeta: PageMeta = {
-  title: "Careers | SAUDEX GLOBAL",
+  title: "Careers at SAUDEX GLOBAL | Logistics Jobs",
   description:
     "Explore career opportunities at Saudex Global and help build smarter, more reliable logistics and supply chain solutions.",
   keywords: "Saudex Global careers, logistics jobs, supply chain careers",
@@ -226,7 +226,7 @@ export const heavyMachineryMeta: PageMeta = {
    ════════════════════════════════════════════ */
 
 export const distributionLogisticsMeta: PageMeta = {
-  title: "Transportation Services & Last Mile Delivery | SAUDEX GLOBAL",
+  title: "Distribution and Last-Mile Logistics | SAUDEX GLOBAL",
   description:
     "Transportation services by SAUDEX GLOBAL for reliable distribution, last mile delivery, scheduled routes and regional logistics support.",
   keywords:
@@ -293,7 +293,7 @@ export const supplyChainLogisticsMeta: PageMeta = {
 };
 
 export const warehousingLogisticsMeta: PageMeta = {
-  title: "Warehousing Services & Inventory Solutions | SAUDEX GLOBAL",
+  title: "Warehousing and Inventory Services | SAUDEX GLOBAL",
   description:
     "Warehousing services by SAUDEX GLOBAL with flexible storage, inventory management, real-time stock reporting and secure facilities.",
   keywords:

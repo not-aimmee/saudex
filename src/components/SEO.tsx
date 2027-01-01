@@ -28,15 +28,15 @@ export function truncateAtWord(value: string, maxLength: number) {
 }
 
 export function seoTitle(title: string) {
-  if (title.length <= 60) return title;
+  if (title.length <= 55) return title;
   const suffix = title.match(/\s\|\s[^|]+$/)?.[0] ?? "";
   const brandSuffix = suffix && suffix.length < 24 ? suffix : " | Saudex Global";
-  const base = truncateAtWord(title.replace(/\s\|\s[^|]+$/, ""), 60 - brandSuffix.length - 3);
-  return `${base.replace(/\.\.\.$/, "")}${brandSuffix}`.slice(0, 60);
+  const base = truncateAtWord(title.replace(/\s\|\s[^|]+$/, ""), 55 - brandSuffix.length - 3);
+  return `${base.replace(/\.\.\.$/, "")}${brandSuffix}`.slice(0, 55);
 }
 
 export function seoDescription(description: string) {
-  return truncateAtWord(description, 160);
+  return truncateAtWord(description, 140);
 }
 
 export function SEO({

@@ -1,10 +1,11 @@
 import { mkdir } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import sharp from "sharp";
 
 const images = ["in32", "horeca", "s33", "i1", "retail", "i37"];
 const sourceDirectory = join(process.cwd(), "public", "images");
 const outputDirectory = join(sourceDirectory, "marquee");
+
 
 await mkdir(outputDirectory, { recursive: true });
 
