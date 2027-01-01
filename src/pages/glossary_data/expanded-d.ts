@@ -679,7 +679,7 @@ export const articles: Record<string, Article> = {
         "id": "definition",
         "title": "What is a Distributor?",
         "paragraphs": [
-          "Distributors take ownership of goods, hold stock, sell to retailers or customers and often provide after-sales service. They operate under a distribution agreement that sets territory, pricing, targets and exclusivity. Manufacturers use distributors to reach markets without building their own sales and logistics networks."
+          "A distributor buys goods and sells them to retailers or customers. It holds stock and may offer support or repairs. A distribution agreement sets its area, prices, targets and exclusivity. Manufacturers use distributors to enter markets without building a full sales network."
         ]
       },
       {

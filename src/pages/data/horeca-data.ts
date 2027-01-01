@@ -5,7 +5,7 @@ export const horecaData: IndustryPageData = {
   heroEyebrow: "Industry Solutions",
   heroHeading: "Supply That Keeps the Kitchen Moving.",
   heroBody:
-    "Hotels, restaurants, and catering operations run on precision timing and unbroken supply. We deliver to kitchens, buffet lines, and event venues with the consistency that Michelin-starred chefs and stadium caterers both depend on.",
+    "Hotels, restaurants and caterers need reliable deliveries. We serve kitchens, buffet lines and event venues. Our plans keep supplies ready for every service.",
   heroImage: "/images/horeca.webp",
   heroImageAlt: "Professional kitchen in full service, chefs plating dishes under hot lamps",
   heroStats: [
@@ -19,7 +19,7 @@ export const horecaData: IndustryPageData = {
       tag: "Procurement",
       heading: "Unified Sourcing for Every Menu",
       body:
-        "Dry goods, fresh produce, dairy, proteins, and non-food consumables, all from a single supplier relationship. One invoice, one account manager, and one delivery window per day. Your purchasing team stops chasing multiple vendors.",
+        "Buy dry goods, fresh produce, dairy, proteins and non-food supplies from one supplier. Receive one invoice and one delivery window. This saves your team time.",
       image: "/images/s23.webp",
       imageAlt: "Commercial kitchen storage room with organised shelving of HoReCa supplies",
       stats: [
@@ -34,7 +34,7 @@ export const horecaData: IndustryPageData = {
       tag: "Delivery",
       heading: "Pre-Dawn Delivery,\nEvery Day",
       body:
-        "Our HoReCa fleet operates from 2 AM to service the earliest breakfast service. Contactless dock delivery, chilled and ambient separated, with a digital proof of delivery your receiving team signs off on before the first guest arrives.",
+        "Our fleet starts deliveries at 2 AM. We keep chilled and ambient goods apart. We provide proof of delivery before breakfast service begins.",
       image: "/images/in22.webp",
       imageAlt: "Early morning delivery of produce crates at a hotel service entrance",
       stats: [

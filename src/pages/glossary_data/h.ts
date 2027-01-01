@@ -33,7 +33,7 @@ export const articles: Record<string, Article> = {
     summary: 'Halal Malaysia certification is issued under the authority of JAKIM for products and premises that meet applicable Malaysian halal standards.',
     sections: [
       { id: 'definition', title: 'What is Halal Malaysia Certification (JAKIM)?',
-        paragraphs: ['JAKIM, the Department of Islamic Development Malaysia, works with state Islamic authorities in administering Malaysia’s halal certification and logo. Foreign certification bodies may need JAKIM recognition for their certificates to be accepted in Malaysia.'] },
+        paragraphs: ['JAKIM is the Department of Islamic Development Malaysia. It works with state Islamic authorities to manage halal certification and the halal logo. A foreign certification body may need JAKIM recognition for its certificates to be accepted in Malaysia.'] },
       { id: 'how-it-works', title: 'How Halal Malaysia Certification works',
         paragraphs: ['A company submits an application and product, ingredient and facility information for assessment. The relevant authority reviews compliance and may conduct audits before certification.'],
         bullets: ['Who is responsible: the applicant company and the relevant Malaysian authority.',

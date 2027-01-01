@@ -183,13 +183,13 @@ function renderFallback(page) {
   if (fallbackWordCount < 300) {
     const subject = page.heading;
     fallbackParagraphs.push(
-      `${subject} should be planned around the shipment's specific cargo, route, timing and document requirements. The details that matter can include origin and destination, package dimensions, weight, handling constraints, customs information and the required delivery date.`,
-      `Before moving goods or approving an operating plan, confirm the selected service scope with the carrier, customs broker or destination authority. Requirements and charges can vary by location, carrier, commodity and regulatory regime, so a general overview should not replace a shipment-specific review.`,
-      `A practical planning process starts with a clear description of the goods and the people or systems responsible for each step. This helps align pickup, transport, storage, customs clearance, proof of delivery and final handover without leaving gaps between providers.`,
-      `Documents and records should use consistent names, quantities, weights, dimensions and reference numbers. Checking these details before dispatch can reduce delays, amendments, invoicing differences and disputes about the condition or delivery of cargo.`,
-      `For a quote or service discussion, provide the commercial context, origin and destination, cargo description, transport mode, volume, package type, expected date and any temperature or security requirements. SAUDEX GLOBAL can use those details to discuss the next practical step.`,
-      `Before confirming a booking or purchase, compare the proposed scope against the actual shipment. Check all names, addresses, contacts, cut-off times, collection or delivery points, special handling instructions and responsibility for each cost. This final review helps prevent avoidable changes after the goods are in transit.`,
-      `Where a shipment crosses borders or uses regulated cargo, verify the latest rules with the relevant customs authority, carrier or licensed adviser. Regulations, duties, permits and documentation can change, and the responsible party may differ depending on the Incoterm, importer-of-record arrangement or destination process.`,
+      `${subject} planning starts with the cargo. It also considers the route, timing and required documents.`,
+      `Check the origin and destination before booking. Confirm package size, weight and handling needs. Confirm customs records and the delivery date too.`,
+      `Review the service scope with the carrier or customs broker. Requirements and charges differ by location and cargo type.`,
+      `Use clear names for goods, quantities and reference numbers. Keep the same details on all documents. This helps avoid delays and invoice errors.`,
+      `For a quote, share the cargo description and transport mode. Add the origin, destination, volume and expected date. Include any temperature or security needs.`,
+      `Before confirming a booking, compare it with the actual shipment. Check addresses, contacts, cut-off times and delivery points. Confirm who will pay each charge.`,
+      `For cross-border or regulated cargo, check the latest rules. Use the customs authority or a licensed adviser. Rules and permits can change.`,
     );
   }
   const paragraphs = fallbackParagraphs
