@@ -135,6 +135,57 @@ function shortHeading(value) {
   return truncateAtWord(value, 65);
 }
 
+function plainEnglish(value) {
+  let text = String(value).replace(/\s+/g, " ").trim();
+  const replacements = {
+    responsibilities: "duties",
+    responsibility: "duty",
+    requirements: "rules",
+    requirement: "rule",
+    documentation: "documents",
+    regulatory: "legal",
+    regulations: "legal rules",
+    compliance: "following rules",
+    applicable: "relevant",
+    authorities: "officials",
+    authorization: "approval",
+    certification: "approval",
+    certificates: "records",
+    certificate: "record",
+    "customs clearance": "clearing goods",
+    "distribution agreement": "supply contract",
+    exclusivity: "sole rights",
+    "intellectual property": "ownership rights",
+    confidentiality: "privacy",
+    "governing law": "court rules",
+    dispute: "disagreement",
+    sanctions: "trade bans",
+    consignment: "shipment",
+    valuation: "value check",
+    declaration: "filing",
+    examination: "check",
+    warehousing: "storage",
+    inventory: "stock",
+    logistics: "shipping",
+    freight: "cargo shipping",
+    manufacturer: "maker",
+    territory: "area",
+    liability: "risk",
+    consignee: "receiver",
+    demurrage: "waiting fee",
+    detention: "late return fee",
+  };
+  for (const [phrase, replacement] of Object.entries(replacements)) {
+    text = text.replace(new RegExp(`\\b${phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"), replacement);
+  }
+  return text
+    .replace(/;\s*/g, ". ")
+    .replace(/,\s+(including|such as|particularly|especially)\b/gi, ". $1")
+    .replace(/\.\s+\./g, ".")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function seoTitle(title) {
   if (title.length <= 55) return title;
   const suffix = title.match(/\s\|\s[^|]+$/)?.[0] ?? "";
@@ -399,9 +450,9 @@ function generatedPage(route) {
       heading: term,
       subheading: `${term}: meaning and shipping use`,
       paragraphs: [
-        article.summary,
-        ...article.sections.flatMap((s) => [...text(s), ...(s.subsections ?? []).flatMap(text)]),
-        ...(article.faqs ?? []).flatMap((f) => [f.question, f.answer]),
+        plainEnglish(article.summary),
+        ...article.sections.flatMap((s) => text(s).map(plainEnglish).concat((s.subsections ?? []).flatMap(text).map(plainEnglish))),
+        ...(article.faqs ?? []).flatMap((f) => [plainEnglish(f.question), plainEnglish(f.answer)]),
       ],
     };
   }

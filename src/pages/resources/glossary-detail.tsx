@@ -99,6 +99,57 @@ export const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
 
+export function plainEnglish(value: string): string {
+    let text = value.replace(/\s+/g, ' ').trim()
+    const replacements: Record<string, string> = {
+      responsibilities: 'duties',
+      responsibility: 'duty',
+      requirements: 'rules',
+      requirement: 'rule',
+      documentation: 'documents',
+      regulatory: 'legal',
+      regulations: 'legal rules',
+      compliance: 'following rules',
+      applicable: 'relevant',
+      authorities: 'officials',
+      authorization: 'approval',
+      certification: 'approval',
+      certificates: 'records',
+      certificate: 'record',
+      'customs clearance': 'clearing goods',
+      'distribution agreement': 'supply contract',
+      exclusivity: 'sole rights',
+      'intellectual property': 'ownership rights',
+      confidentiality: 'privacy',
+      'governing law': 'court rules',
+      dispute: 'disagreement',
+      sanctions: 'trade bans',
+      'anti-bribery': 'anti-gift',
+      consignment: 'shipment',
+      valuation: 'value check',
+      declaration: 'filing',
+      examination: 'check',
+      warehousing: 'storage',
+      inventory: 'stock',
+      logistics: 'shipping',
+      freight: 'cargo shipping',
+      manufacturer: 'maker',
+      territory: 'area',
+      liability: 'risk',
+      consignee: 'receiver',
+      demurrage: 'waiting fee',
+      detention: 'late return fee',
+    }
+    for (const [phrase, replacement] of Object.entries(replacements)) {
+      text = text.replace(new RegExp(`\\b${phrase}\\b`, 'gi'), replacement)
+    }
+    text = text
+      .replace(/;\s*/g, '. ')
+      .replace(/,\s+(including|such as|particularly|especially)\b/gi, '. $1')
+      .replace(/\s+and\s+(?=[^.!?]{1,35}\.)/gi, '. ')
+    return text.replace(/\.\s+\./g, '.').replace(/\s+/g, ' ').trim()
+}
+
 
 
 type GlossaryDetailProps = {
@@ -112,7 +163,7 @@ function BulletList({ items }: { items: string[] }) {
       {items.map((item) => (
         <li key={item} className="grid grid-cols-[12px_1fr] gap-4 text-[16px] leading-7 text-[#254D58]">
           <span aria-hidden="true" className="mt-[10px] h-1.5 w-1.5 rounded-full bg-[#468189]" />
-          <span>{item}</span>
+          <span>{plainEnglish(item)}</span>
         </li>
       ))}
     </ul>
@@ -127,7 +178,7 @@ function StepList({ items }: { items: string[] }) {
           <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#254D58] text-xs font-semibold text-[#FFFFFF]">
             {i + 1}
           </span>
-          <span>{item}</span>
+          <span>{plainEnglish(item)}</span>
         </li>
       ))}
     </ol>
@@ -271,7 +322,7 @@ const related = named.length
               {term.name}
             </h1>
             <p className="mt-8 max-w-3xl text-xl leading-9 text-[#FFFFFF]/80">
-              {article.summary}
+              {plainEnglish(article.summary)}
             </p>
           </div>
         </div>
@@ -289,7 +340,7 @@ const related = named.length
                 href={`#${section.id}`}
                 className="block border-l-2 border-transparent py-2.5 pl-4 text-sm leading-5 text-[#254D58] transition hover:border-[#254D58] hover:bg-[#bbd6d1]/30 hover:text-[#031926]"
               >
-                {section.title}
+                {plainEnglish(section.title)}
               </a>
             ))}
             {article.faqs && article.faqs.length > 0 && (
@@ -306,7 +357,7 @@ const related = named.length
         <article>
           {article.note && (
             <div className="mb-14 rounded-md border border-[#bbd6d1] border-l-4 border-l-[#468189] bg-[#FFFFFF] px-6 py-5 text-[15px] leading-7 text-[#254D58]">
-              {article.note}
+              {plainEnglish(article.note)}
             </div>
           )}
 
@@ -317,23 +368,23 @@ const related = named.length
               className={`scroll-mt-10 ${index ? 'border-t border-[#bbd6d1] pt-12' : ''} mb-14`}
             >
               <h2 className="mb-6 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#031926] md:text-4xl">
-                {section.title}
+                {plainEnglish(section.title)}
               </h2>
               {section.paragraphs?.map((paragraph) => (
                 <p
                   key={paragraph}
                   className="mb-5 text-[17px] leading-8 text-[#254D58]"
                 >
-                  {paragraph}
+                  {plainEnglish(paragraph)}
                 </p>
               ))}
               {section.bullets && <BulletList items={section.bullets} />}
               {section.steps && <StepList items={section.steps} />}
               {section.subsections?.map((sub) => (
                 <div key={sub.title} className="mt-10">
-                  <h3 className="mb-4 text-xl font-semibold text-[#031926]">{sub.title}</h3>
+                  <h3 className="mb-4 text-xl font-semibold text-[#031926]">{plainEnglish(sub.title)}</h3>
                   {sub.paragraphs?.map((p) => (
-                    <p key={p} className="mb-5 text-[17px] leading-8 text-[#254D58]">{p}</p>
+                    <p key={p} className="mb-5 text-[17px] leading-8 text-[#254D58]">{plainEnglish(p)}</p>
                   ))}
                   {sub.bullets && <BulletList items={sub.bullets} />}
                   {sub.steps && <StepList items={sub.steps} />}
@@ -350,8 +401,8 @@ const related = named.length
     <div className="space-y-8">
       {article.faqs.map((faq) => (
         <div key={faq.question}>
-          <h3 className="mb-2 text-xl font-semibold text-[#031926]">{faq.question}</h3>
-          <p className="text-[17px] leading-8 text-[#254D58]">{faq.answer}</p>
+          <h3 className="mb-2 text-xl font-semibold text-[#031926]">{plainEnglish(faq.question)}</h3>
+          <p className="text-[17px] leading-8 text-[#254D58]">{plainEnglish(faq.answer)}</p>
         </div>
       ))}
     </div>

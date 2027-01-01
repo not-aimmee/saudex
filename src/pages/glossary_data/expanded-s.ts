@@ -2616,13 +2616,13 @@ export const articles: Record<string, Article> = {
     "eyebrow": "Freight glossary",
     "title": "Supplier Qualification: Steps, Checklist and How to Verify an Overseas Supplier | Saudex Global",
     "metaDescription": "Supplier qualification verifies that a supplier can meet your requirements before you order. Learn the steps, a practical checklist, red flags and how to avoid fake factories and trading company mix-ups.",
-    "summary": "Supplier qualification is the process of checking and approving a supplier's legitimacy, capability, quality systems and compliance before placing orders.",
+    "summary": "Supplier qualification checks a seller before an order. It reviews identity, skills, quality, money and legal rules.",
     "sections": [
       {
         "id": "definition",
         "title": "What is Supplier Qualification?",
         "paragraphs": [
-          "Before you commit money and orders, you need to know that the supplier is real, capable and trustworthy. Qualification collects evidence about the supplier's identity, ownership, facilities, products, quality management, financial health and compliance. It reduces the risk of fraud, poor quality and supply failure. It is usually done at the start of a relationship and repeated periodically for important suppliers."
+          "Check that the supplier is real. Check that it can make or source the goods. Review its identity, tools, staff, quality and money. This helps avoid fraud and poor goods. Repeat the check for key suppliers."
         ]
       },
       {

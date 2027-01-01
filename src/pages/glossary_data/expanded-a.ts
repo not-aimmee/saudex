@@ -395,13 +395,14 @@ export const articles: Record<string, Article> = {
     "eyebrow": "Freight glossary",
     "title": "Authorized Economic Operator (AEO): Benefits, Requirements, Mutual Recognition and AEO Programmes by Country | Saudex Global",
     "metaDescription": "An AEO is a business certified by customs as a secure and compliant trader. Learn the benefits, how certification works, mutual recognition arrangements, and how AEO programmes in Singapore, Malaysia, the Gulf, India, the EU and the US compare.",
-    "summary": "An Authorized Economic Operator (AEO) is a business certified by customs as a secure and compliant participant in the international supply chain.",
+    "summary": "An Authorized Economic Operator is a business approved by customs. It follows security and trade rules. It takes part in cross-border shipping.",
     "sections": [
       {
         "id": "definition",
         "title": "What is an Authorized Economic Operator?",
         "paragraphs": [
-          "AEO programmes are based on the World Customs Organization's SAFE Framework of Standards. Customs authorities recognise approved companies as lower risk. In return, certified businesses may receive facilitation benefits such as fewer inspections, priority clearance and simplified procedures. Programmes exist in most major trading countries under different names."
+          "An AEO is a company customs has approved as low risk. It follows trade and security rules. It may face fewer checks. It may also get faster cargo release.",
+          "The World Customs Organization sets a global AEO framework. Each country runs its own AEO programme."
         ]
       },
       {
@@ -411,66 +412,64 @@ export const articles: Record<string, Article> = {
           {
             "title": "Who can apply",
             "paragraphs": [
-              "Manufacturers, importers, exporters, freight forwarders, customs brokers, carriers, warehouse operators and others in the supply chain, depending on the programme."
+              "A maker, buyer, seller or carrier may apply. A broker or warehouse firm may apply too. The exact rules depend on the country."
             ]
           },
           {
             "title": "Typical requirements",
             "bullets": [
-              "A good record of compliance with customs and other laws",
-              "Satisfactory record-keeping and management systems",
-              "Financial solvency",
-              "Security and safety standards for premises, cargo, people and business partners",
-              "Documented procedures and risk assessment"
+              "A clean record with customs",
+              "Clear books and records",
+              "A sound money position",
+              "Safe sites and cargo steps",
+              "A written security and risk plan"
             ]
           },
           {
             "title": "Step by step",
             "steps": [
-              "Assess your processes against the programme's criteria.",
-              "Prepare a self-assessment and supporting documents.",
-              "Submit the application to the customs authority.",
-              "Customs reviews documents and may audit premises.",
-              "If approved, the company is certified, often for a fixed period.",
-              "The company maintains standards and undergoes periodic reviews."
+              "Check the local criteria.",
+              "Prepare the self-check and records.",
+              "Send the application.",
+              "Answer customs questions.",
+              "Allow a site audit if needed.",
+              "Keep the standards after approval."
             ]
           },
           {
             "title": "Typical benefits",
             "bullets": [
-              "Lower inspection rates and faster release",
-              "Priority treatment when controls are needed",
-              "Possible simplified procedures",
-              "Recognition by other countries under mutual recognition arrangements",
-              "Better security and compliance processes",
-              "Competitive advantage with customers"
+              "Fewer cargo checks",
+              "Faster cargo release",
+              "Priority at a control point",
+              "Safer daily processes",
+              "More trust from customers"
             ]
           },
           {
             "title": "Mutual recognition arrangements",
             "paragraphs": [
-              "Countries sign mutual recognition arrangements (MRAs) so that AEOs certified in one country receive benefits in another. Existing MRAs differ and change, so check the current list for your trade lanes."
+              "Two countries may accept each other's AEO status. This is a mutual recognition deal. Check the current rules for each trade lane."
             ]
           },
           {
             "title": "AEO programmes in different countries",
             "bullets": [
-              "Singapore: the Secure Trade Partnership (STP).",
-              "Malaysia: an AEO programme run by the Royal Malaysian Customs Department.",
-              "Gulf countries: several have AEO or similar trusted trader programmes, such as in the UAE and Saudi Arabia.",
-              "India: the AEO programme has tiers for different levels of compliance.",
-              "European Union: the AEO programme with customs simplification and security certificates.",
-              "United States: the Customs Trade Partnership Against Terrorism (C-TPAT).",
-              "China, Japan, Korea and others: national AEO programmes."
+              "Singapore uses the Secure Trade Partnership.",
+              "Malaysia runs an AEO programme.",
+              "The UAE and Saudi Arabia run trusted trader programmes.",
+              "India has AEO tiers.",
+              "The EU has AEO status.",
+              "The US uses C-TPAT."
             ],
             "paragraphs": [
-              "Names, tiers and benefits differ, so check the details of each programme."
+              "Names and benefits differ. Check the rules before applying."
             ]
           },
           {
             "title": "Country notes",
             "paragraphs": [
-              "Companies serving customers across Asia, the Gulf, Europe and the Americas may benefit from certification in more than one programme, especially if MRAs exist between the countries."
+              "A firm with trade across several regions may need more than one approval."
             ]
           }
         ]
@@ -479,7 +478,7 @@ export const articles: Record<string, Article> = {
         "id": "why-it-matters",
         "title": "Why an Authorized Economic Operator matters",
         "paragraphs": [
-          "Certification signals trust and can make supply chains faster and more predictable. It is voluntary, but customers increasingly ask for it, especially in security-sensitive trades."
+          "AEO status shows trust. It can make cargo move faster. It is usually voluntary. Some buyers may require it."
         ]
       },
       {
