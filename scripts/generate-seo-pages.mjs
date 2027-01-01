@@ -139,14 +139,6 @@ function plainEnglish(value) {
   return String(value).replace(/\s+/g, " ").trim();
 }
 
-function seoTitle(title) {
-  if (title.length <= 55) return title;
-  const suffix = title.match(/\s\|\s[^|]+$/)?.[0] ?? "";
-  const brandSuffix = suffix && suffix.length < 24 ? suffix : " | Saudex Global";
-  const base = truncateAtWord(title.replace(/\s\|\s[^|]+$/, ""), 55 - brandSuffix.length - 3);
-  return `${base.replace(/\.\.\.$/, "")}${brandSuffix}`.slice(0, 55);
-}
-
 function seoDescription(description) {
   return truncateAtWord(description, 140);
 }
@@ -389,6 +381,7 @@ function titleFromRoute(route) {
 // Load the real glossary articles so each static page has its own content.
 // The "expanded-" files are loaded last, so they win, as they do in the app.
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom" });
+const { seoTitle } = await vite.ssrLoadModule("/src/components/SEO.tsx");
 const articles = {};
 const articleFiles = {};
 const { GUIDES } = await vite.ssrLoadModule("/src/pages/data/commodity-guides.ts");

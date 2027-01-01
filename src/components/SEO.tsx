@@ -28,11 +28,27 @@ export function truncateAtWord(value: string, maxLength: number) {
 }
 
 export function seoTitle(title: string) {
-  if (title.length <= 55) return title;
-  const suffix = title.match(/\s\|\s[^|]+$/)?.[0] ?? "";
+  const normalized = title.replace(/\s+/g, " ").trim();
+  if (normalized.length <= 55) return normalized;
+  const suffixMatch = normalized.match(/\s\|\s[^|]+$/);
+  const suffix = suffixMatch?.[0] ?? "";
   const brandSuffix = suffix && suffix.length < 24 ? suffix : " | Saudex Global";
-  const base = truncateAtWord(title.replace(/\s\|\s[^|]+$/, ""), 55 - brandSuffix.length - 3);
-  return `${base.replace(/\.\.\.$/, "")}${brandSuffix}`.slice(0, 55);
+  const titlePrefix = normalized.slice(0, suffixMatch?.index ?? normalized.length).trim();
+  const maxPrefixLength = 55 - brandSuffix.length;
+  let base = titlePrefix.slice(0, maxPrefixLength);
+  if (
+    titlePrefix.length > maxPrefixLength &&
+    !/\s/.test(titlePrefix[maxPrefixLength] ?? "")
+  ) {
+    const lastSpace = base.lastIndexOf(" ");
+    if (lastSpace > 0) base = base.slice(0, lastSpace);
+  }
+  base = base
+    .trim()
+    .replace(/[\s&,:;-]+$/, "")
+    .replace(/\s+(?:and|or|for|with|to|of|the|a|an)$/i, "")
+    .replace(/[\s&,:;-]+$/, "");
+  return `${base}${brandSuffix}`;
 }
 
 export function seoDescription(description: string) {
