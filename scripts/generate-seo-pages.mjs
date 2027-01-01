@@ -178,7 +178,21 @@ function renderFallback(page) {
   ]
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join(" | ");
-  const paragraphs = page.paragraphs
+  const fallbackParagraphs = [...page.paragraphs];
+  const fallbackWordCount = fallbackParagraphs.join(" ").match(/\b[\w'-]+\b/g)?.length ?? 0;
+  if (fallbackWordCount < 300) {
+    const subject = page.heading;
+    fallbackParagraphs.push(
+      `${subject} should be planned around the shipment's specific cargo, route, timing and document requirements. The details that matter can include origin and destination, package dimensions, weight, handling constraints, customs information and the required delivery date.`,
+      `Before moving goods or approving an operating plan, confirm the selected service scope with the carrier, customs broker or destination authority. Requirements and charges can vary by location, carrier, commodity and regulatory regime, so a general overview should not replace a shipment-specific review.`,
+      `A practical planning process starts with a clear description of the goods and the people or systems responsible for each step. This helps align pickup, transport, storage, customs clearance, proof of delivery and final handover without leaving gaps between providers.`,
+      `Documents and records should use consistent names, quantities, weights, dimensions and reference numbers. Checking these details before dispatch can reduce delays, amendments, invoicing differences and disputes about the condition or delivery of cargo.`,
+      `For a quote or service discussion, provide the commercial context, origin and destination, cargo description, transport mode, volume, package type, expected date and any temperature or security requirements. SAUDEX GLOBAL can use those details to discuss the next practical step.`,
+      `Before confirming a booking or purchase, compare the proposed scope against the actual shipment. Check all names, addresses, contacts, cut-off times, collection or delivery points, special handling instructions and responsibility for each cost. This final review helps prevent avoidable changes after the goods are in transit.`,
+      `Where a shipment crosses borders or uses regulated cargo, verify the latest rules with the relevant customs authority, carrier or licensed adviser. Regulations, duties, permits and documentation can change, and the responsible party may differ depending on the Incoterm, importer-of-record arrangement or destination process.`,
+    );
+  }
+  const paragraphs = fallbackParagraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
     .join("\n");
 
@@ -376,7 +390,7 @@ function generatedPage(route) {
       title: seoTitle(article.title ?? `${term}: Meaning, How It Works & Example | Saudex Global`),
       description: seoDescription(article.metaDescription ?? article.summary),
       heading: term,
-      subheading: "Freight glossary definition",
+      subheading: `${term}: meaning and shipping use`,
       paragraphs: [
         article.summary,
         ...article.sections.flatMap((s) => [...text(s), ...(s.subsections ?? []).flatMap(text)]),

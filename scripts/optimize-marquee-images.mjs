@@ -1,5 +1,5 @@
-import { mkdir } from "node:fs/promises";
-import { join } from "node:path";
+import { copyFile, mkdir, readdir, stat, unlink } from "node:fs/promises";
+import { extname, join } from "node:path";
 import sharp from "sharp";
 
 const images = ["in32", "horeca", "s33", "i1", "retail", "i37"];
@@ -29,3 +29,33 @@ await sharp(join(sourceDirectory, "indus.webp"))
   .toFile(join(sourceDirectory, "indus-hero.webp"));
 
 console.log("Optimized indus.webp for the homepage video poster.");
+
+async function optimizeLargeImages(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await optimizeLargeImages(path);
+      continue;
+    }
+    if (extname(entry.name).toLowerCase() !== ".webp") continue;
+
+    const file = await stat(path);
+    if (file.size < 300 * 1024) continue;
+
+    const temporary = `${path}.optimized.webp`;
+    try {
+      await sharp(path)
+        .resize({ width: 1600, withoutEnlargement: true })
+        .webp({ quality: 76, effort: 6 })
+        .toFile(temporary);
+      await copyFile(temporary, path);
+      await unlink(temporary);
+      console.log(`Optimized large image ${path.replace(process.cwd(), "")}.`);
+    } catch (error) {
+      await unlink(temporary).catch(() => undefined);
+      console.warn(`Skipped locked image ${path.replace(process.cwd(), "")}.`);
+    }
+  }
+}
+
+await optimizeLargeImages(sourceDirectory);
