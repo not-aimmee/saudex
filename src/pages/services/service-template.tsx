@@ -312,7 +312,7 @@ export function ServicePage({ data }: { data: ServicePageData }) {
       <SEO
         title={`${data.heading.replace(/\n/g, " ")} | SAUDEX GLOBAL`}
         description={data.subheading}
-        ogImage="https://saudexglobal.com/images/indus.webp"
+        ogImage="https://saudexglobal.com/images/indus-hero.webp"
         schemaMarkup={faqSchema}
       />
 

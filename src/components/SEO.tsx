@@ -17,7 +17,7 @@ interface SEOProps {
 
 const SITE_NAME = "Saudex Global";           // ← change this
 const BASE_URL  = "https://saudexglobal.com";    // ← change this
-const DEFAULT_OG_IMAGE = `${BASE_URL}/images/indus.webp`;
+const DEFAULT_OG_IMAGE = `${BASE_URL}/images/indus-hero.webp`;
 
 export function truncateAtWord(value: string, maxLength: number) {
   const normalized = value.replace(/\s+/g, " ").trim();

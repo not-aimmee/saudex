@@ -50,7 +50,7 @@ export const ecommerceData: IndustryPageData = {
       heading: "Reverse Logistics That Builds Loyalty",
       body:
         "A frictionless return converts a refund into a repurchase. Our returns portal generates prepaid labels, routes items back to the correct inspection line, and triggers restocking or disposal based on your rules, all without a support ticket.",
-      image: "/images/indus.webp",
+      image: "/images/indus-hero.webp",
       imageAlt: "Returns sorting station with items being inspected and re-packaged",
       stats: [
         { value: "72hrs", label: "Average restock time" },

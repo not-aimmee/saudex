@@ -11,7 +11,7 @@ export interface PageMeta {
 }
 
 const BASE_URL = "https://saudexglobal.com";
-const OG       = `${BASE_URL}/images/indus.webp`;
+const OG       = `${BASE_URL}/images/indus-hero.webp`;
 
 /* Home Page */
 export const homeMeta: PageMeta = {
