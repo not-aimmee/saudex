@@ -288,29 +288,12 @@ function renderFallback(page) {
   ]
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join(" | ");
-  const fallbackParagraphs = [...page.paragraphs];
-  const fallbackWordCount = fallbackParagraphs.join(" ").match(/\b[\w'-]+\b/g)?.length ?? 0;
-  if (fallbackWordCount < 300) {
-    const subject = page.heading;
-    fallbackParagraphs.push(
-      `${subject} planning starts with the cargo. It also considers the route, timing and required documents.`,
-      `Check the origin and destination before booking. Confirm package size, weight and handling needs. Confirm customs records and the delivery date too.`,
-      `Review the service scope with the carrier or customs broker. Requirements and charges differ by location and cargo type.`,
-      `Use clear names for goods, quantities and reference numbers. Keep the same details on all documents. This helps avoid delays and invoice errors.`,
-      `For a quote, share the cargo description and transport mode. Add the origin, destination, volume and expected date. Include any temperature or security needs.`,
-      `Before confirming a booking, compare it with the actual shipment. Check addresses, contacts, cut-off times and delivery points. Confirm who will pay each charge.`,
-      `For cross-border or regulated cargo, check the latest rules. Use the customs authority or a licensed adviser. Rules and permits can change.`,
-      `Keep one clear record of decisions made at each step. Record the carrier or broker used, the quote reference, the booking status and the person approving dispatch. This record helps the sender, receiver and service provider resolve questions quickly.`,
-      `Check the next handover before goods leave the current location. Confirm that the receiving team can accept the load and that transport, documents and storage are ready. A timely handover review reduces waiting, missed collections and avoidable storage charges.`,
-      `Plan for exceptions as well as normal service. Agree how delays, damage, shortages or document changes will be reported and approved. Clear contact points and response times help teams act before an issue affects the next delivery.`,
-    );
-  }
-  const paragraphs = fallbackParagraphs
+  const paragraphs = page.paragraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
     .join("\n");
   const relatedTerms = page.related ?? [];
   const relatedLinks = relatedTerms.length
-    ? `<section aria-labelledby="related-glossary-terms"><h2 id="related-glossary-terms">Related terms</h2><ul>${relatedTerms
+    ? `<section aria-labelledby="related-glossary-terms"><h2 id="related-glossary-terms">Terms related to ${escapeHtml(page.heading)}</h2><ul>${relatedTerms
         .map(({ name, slug }) => `<li><a href="/glossary/${slug}/">${escapeHtml(name)}</a></li>`)
         .join("")}</ul></section>`
     : "";

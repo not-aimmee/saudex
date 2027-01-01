@@ -483,7 +483,7 @@ const related = named.slice(0, 6)
                 Keep reading
               </p>
               <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#031926]">
-                Related terms
+                Terms related to {term.name}
               </h2>
             </div>
             <a
